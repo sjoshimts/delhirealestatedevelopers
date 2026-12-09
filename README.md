@@ -13,6 +13,7 @@ Every push to `main` rebuilds and redeploys. Add the custom domain under Workers
 - `data/blog.mjs`: blog posts and authors.
 - `data/cities.mjs`, `data/site.mjs`: cities, RERA authorities, contact email.
 - `assets/photos/`: project photos (`{project}-1.webp`, `{project}-2.webp`, plus `-sm` 800px versions).
+- `assets/logos/`: developer logos (`{developer-slug}.webp`). Add the pixel size to `LOGOS` in `data/developers.mjs`.
 
 ## Built-in SEO
 - XML sitemap, HTML sitemap, robots.txt, llms.txt, /ai-info/, /entitymap/ and /entitymap.json are generated on every build.

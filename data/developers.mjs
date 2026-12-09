@@ -88,18 +88,33 @@ export const DEVELOPERS = [
   }),
   blank('dlf', 'DLF', { officialSite: 'https://www.dlf.in/', listed: { exchange: 'NSE and BSE', symbol: 'DLF (NSE), 532868 (BSE)' },
     sources: [{ label: 'DLF official website', url: 'https://dlf.in/about-us', accessed: CHECKED }, { label: 'DLF on BSE', url: 'https://bseindia.com/stock-share-price/dlf-ltd/dlf/532868/corp-information', accessed: CHECKED }] }),
-  blank('godrej-properties', 'Godrej Properties'),
+  blank('godrej-properties', 'Godrej Properties', { officialSite: 'https://www.godrejproperties.com/',
+    sources: [{ label: 'Godrej Properties official website', url: 'https://www.godrejproperties.com/know-us/about', accessed: CHECKED }] }),
   blank('m3m', 'M3M India', { officialSite: 'https://m3mindia.com/', listed: false,
     sources: [{ label: 'M3M India official website', url: 'https://m3mindia.com/about-us.php', accessed: CHECKED }] }),
   blank('signature-global', 'Signature Global', { listed: { exchange: 'NSE and BSE', symbol: 'SIGNATURE (NSE), 543990 (BSE)' },
     sources: [{ label: 'Signatureglobal (India) Limited on NSE', url: 'https://zerodha.com/markets/stocks/NSE/SIGNATURE/', accessed: CHECKED }] }),
   blank('tata-housing', 'Tata Housing', { officialSite: 'https://www.tatahousing.com/',
     sources: [{ label: 'Tata Housing official website', url: 'https://www.tatahousing.com/board-of-directors', accessed: CHECKED }] }),
-  blank('sobha', 'Sobha'),
-  blank('lodha', 'Lodha'),
+  blank('sobha', 'Sobha', { officialSite: 'https://www.sobha.com/',
+    sources: [{ label: 'Sobha official website', url: 'https://sobha.com/', accessed: CHECKED }] }),
+  blank('lodha', 'Lodha', { officialSite: 'https://www.lodhagroup.com/',
+    sources: [{ label: 'Lodha official website', url: 'https://www.lodhagroup.com/our-story', accessed: CHECKED }] }),
+  blank('tata-realty', 'Tata Realty and Infrastructure', { officialSite: 'https://tatarealty.in/',
+    sources: [{ label: 'Tata Realty and Infrastructure official website', url: 'https://tatarealty.in/about-us', accessed: CHECKED }] }),
+  blank('birla-estates', 'Birla Estates', {
+    sources: [{ label: 'Aditya Birla Real Estate on adityabirla.com', url: 'https://www.adityabirla.com/businesses/companies/aditya-birla-real-estate/', accessed: CHECKED }] }),
+  blank('emaar-india', 'Emaar India', { officialSite: 'https://in.emaar.com/en/',
+    sources: [{ label: 'Emaar India official website', url: 'https://in.emaar.com/en/', accessed: CHECKED }] }),
   blank('experion', 'Experion Developers'),
   blank('smartworld', 'Smartworld Developers'),
   blank('elan', 'Elan Group'),
   blank('whiteland', 'Whiteland Corporation', { officialSite: 'https://whiteland.co.in/',
     sources: [{ label: 'Whiteland Corporation official website', url: 'https://whiteland.co.in', accessed: CHECKED }] }),
 ];
+
+// Logos supplied by the site owner (assets/logos/). Width and height are the file's pixel size.
+const LOGOS = { 'birla-estates': [421, 200], dlf: [520, 187], 'emaar-india': [512, 200], 'godrej-properties': [520, 107], lodha: [520, 82],
+  m3m: [406, 200], 'max-estates': [418, 200], 'signature-global': [520, 135], sobha: [172, 200], 'tata-realty': [298, 16] };
+for (const d of DEVELOPERS) if (LOGOS[d.slug]) d.logo = { src: `/assets/logos/${d.slug}.webp`, w: LOGOS[d.slug][0], h: LOGOS[d.slug][1] };
+
