@@ -1,493 +1,568 @@
 // Static build for delhirealestatedevelopers.in
-// Usage: node build.mjs            -> dist/    (production, absolute URLs, for Cloudflare Workers)
-//        node build.mjs --preview  -> preview/ (relative links so the files open anywhere)
-import { mkdirSync, writeFileSync, rmSync, copyFileSync } from 'node:fs';
+//   node build.mjs            -> dist/    (production, for Cloudflare Workers static assets)
+//   node build.mjs --preview  -> preview/ (relative links, opens from any folder)
+import { mkdirSync, writeFileSync, rmSync, cpSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, RERA } from './data/site.mjs';
 import { CITIES } from './data/cities.mjs';
 import { DEVELOPERS } from './data/developers.mjs';
-import { layout, crumbs, pageHead, img, table, esc, tbc, val, fmtDate } from './lib/html.mjs';
-import { heroSVG, citySVG, monogramSVG, genericSVG } from './lib/art.mjs';
+import { POSTS, AUTHORS } from './data/blog.mjs';
+import { layout, crumbs, pageHead, img, table, esc, tbc, val, fmtDate, MARK, ORG_LD } from './lib/html.mjs';
+import { citySVG, monogramSVG } from './lib/art.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const PREVIEW = process.argv.includes('--preview');
 const OUT = join(ROOT, PREVIEW ? 'preview' : 'dist');
 rmSync(OUT, { recursive: true, force: true });
+mkdirSync(OUT, { recursive: true });
 
-const pages = []; // { path, html, index }
-function write(rel, content) {
-  const f = join(OUT, rel);
-  mkdirSync(dirname(f), { recursive: true });
-  writeFileSync(f, content);
-}
-function page(path, opts) {
-  pages.push({ path, index: !opts.noindex, html: layout({ path, ...opts }) });
-}
+const pages = [];
+const write = (rel, content) => { const f = join(OUT, rel); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, content); };
+const page = (path, opts) => pages.push({ path, index: !opts.noindex, html: layout({ path, ...opts }) });
 
+// ---------- data helpers ----------
 const U = SITE.updated;
+const D = SITE.domain;
 const cityBy = Object.fromEntries(CITIES.map((c) => [c.slug, c]));
-const devsSorted = [...DEVELOPERS].sort((a, b) => a.name.localeCompare(b.name));
-const hasData = (d) => d.projects.length > 0;
-const allNews = DEVELOPERS.flatMap((d) => d.news.map((n) => ({ ...n, dev: d }))).sort((a, b) => b.date.localeCompare(a.date));
+const featured = DEVELOPERS.find((d) => d.featured);
+const others = DEVELOPERS.filter((d) => !d.featured).sort((a, b) => a.name.localeCompare(b.name));
+const devsOrdered = [featured, ...others];
+const devsAZ = [...DEVELOPERS].sort((a, b) => a.name.localeCompare(b.name));
 const allProjects = DEVELOPERS.flatMap((d) => d.projects.map((p) => ({ ...p, dev: d })));
-const launches = allProjects.filter((p) => p.launchDate);
-const devsInCity = (slug) => DEVELOPERS.filter((d) => d.cities.includes(slug));
-const reraLink = (key) => `<a href="${RERA[key].url}">${esc(RERA[key].short)}</a>`;
+const allNews = DEVELOPERS.flatMap((d) => d.news.map((n) => ({ ...n, dev: d }))).sort((a, b) => b.date.localeCompare(a.date));
+const launches = allProjects.filter((p) => p.launchDate).sort((a, b) => b.launchDate.localeCompare(a.launchDate));
+const devsInCity = (slug) => devsOrdered.filter((d) => d.cities.includes(slug));
+const hasData = (d) => d.projects.length > 0;
+const projUrl = (p) => `/developers/${p.dev.slug}/${p.slug}/`;
+const updatedMeta = `Updated ${fmtDate(U)}`;
 const record = `<a href="${SITE.sister.record.url}">${SITE.sister.record.name}</a>`;
-const guides = `<a href="${SITE.sister.guides.url}">${SITE.sister.guides.name}</a>`;
-const updatedMeta = `Last updated ${fmtDate(U)}`;
+const reraLink = (k) => `<a href="${RERA[k].url}">${esc(RERA[k].short)}</a>`;
+const host = (u) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '');
 
-// ---------- images ----------
-write('img/hero-delhi-ncr.svg', heroSVG());
-write('img/og-default.svg', heroSVG());
+// Photos come from the developer's official website and are credited on every use.
+const COVER = { 'estate-105': 1, 'estate-128': 1, 'estate-360': 1, 'estate-361': 2, 'max-district': 1, 'max-house': 2, 'max-one': 1, 'max-square': 1, 'max-square-two': 1, 'max-towers': 2, 'the-bungalows': 2, 'the-terraces': 2 };
+const hasPhoto = (slug) => existsSync(join(ROOT, `assets/photos/${slug}-1.webp`));
+const photo = (slug, n = COVER[slug] || 1, sm = false) => `/assets/photos/${slug}-${n}${sm ? '-sm' : ''}.webp`;
+const photoImg = (slug, alt, { n = COVER[slug] || 1, eager = false, cls = '' } = {}) =>
+  img(photo(slug, n), alt, 1600, 900, { eager, cls, srcset: `${photo(slug, n, true)} 800w, ${photo(slug, n)} 1600w` });
+const credit = (d) => `Image: ${esc(d.name)}`;
+const projImg = (p, eager = false) => hasPhoto(p.slug) ? photoImg(p.slug, `${p.name}, ${p.sector ? p.sector + ', ' : ''}${cityBy[p.city].name}`, { eager }) : img(`/img/cities/${p.city}.svg`, `Illustrated skyline for ${cityBy[p.city].name}`, 800, 420);
+const devImg = (d, size = 54) => d.featured ? img(photo('max-towers', 2, true), `${d.name}: Max Towers, Noida`, size, size) : img(`/img/developers/${d.slug}.svg`, `${d.name} monogram`, size, size);
+const reraOf = (p) => (p.rera ? `<code>${esc(p.rera)}</code>` : '<span class="muted">Not listed</span>');
+const reraCheck = (p) => (p.rera ? `<a href="${esc(p.reraUrl || RERA[p.reraBody].url)}">Check on ${esc(RERA[p.reraBody].short)}</a>` : '');
+
+// ---------- static assets ----------
+cpSync(join(ROOT, 'assets'), join(OUT, 'assets'), { recursive: true });
 for (const c of CITIES) write(`img/cities/${c.slug}.svg`, citySVG(c));
 for (const d of DEVELOPERS) write(`img/developers/${d.slug}.svg`, monogramSVG(d));
-const SECTION_ART = {
-  directory: [210, 'Illustration of residential towers for the developer directory'],
-  launches: [24, 'Illustration of new towers under construction across a city skyline'],
-  news: [220, 'Illustration of a city skyline for developer news'],
-  top: [8, 'Illustration of a tall tower group for the top builders list'],
-  compare: [260, 'Illustration of two tower groups side by side'],
-  about: [30, 'Illustration of the Delhi NCR skyline'],
-};
-for (const [k, [hue, alt]] of Object.entries(SECTION_ART)) write(`img/section-${k}.svg`, citySVG({ slug: 'sec-' + k, name: alt, hue }).replace(`Illustrated skyline for ${alt}`, alt));
-const sectionFig = (k) => `<figure>${img(`/img/section-${k}.svg`, SECTION_ART[k][1], 800, 420, '', true)}</figure>`;
-write('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34"><rect width="34" height="34" rx="7" fill="#a3472c"/><rect x="7" y="13" width="6" height="14" fill="#fff"/><rect x="15" y="7" width="6" height="20" fill="#fff"/><rect x="23" y="16" width="5" height="11" fill="#fff" opacity=".75"/><rect x="5" y="27" width="24" height="2" fill="#fff"/></svg>`);
-copyFileSync(join(ROOT, 'assets/site.css'), (mkdirSync(join(OUT, 'assets'), { recursive: true }), join(OUT, 'assets/site.css')));
+write('favicon.svg', MARK.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
+write('logo.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 64" width="360" height="64">${MARK.replace(/<svg[^>]*>/, '<g>').replace('</svg>', '</g>')}<text x="78" y="32" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="25" fill="#16140f">Delhi Real Estate</text><text x="79" y="53" font-family="Manrope, Arial, sans-serif" font-weight="700" font-size="12" letter-spacing="1.5" fill="#9b3f24">DEVELOPERS DIRECTORY</text></svg>`);
+if (existsSync(join(ROOT, 'assets/og-default.jpg'))) cpSync(join(ROOT, 'assets/og-default.jpg'), join(OUT, 'img/og-default.jpg'));
 
 // ---------- shared blocks ----------
-const devCard = (d) => `<div class="card dev">${img(`/img/developers/${d.slug}.svg`, `${d.name} monogram`, 56, 56)}<div class="body"><h3><a href="/developers/${d.slug}/">${esc(d.name)}</a></h3><p>${hasData(d) ? `${d.projects.length} NCR projects on file` : 'Profile in verification'}</p></div></div>`;
-const cityCard = (c) => {
-  const n = devsInCity(c.slug).length;
-  return `<div class="card">${img(`/img/cities/${c.slug}.svg`, `Illustrated skyline for ${c.name}`, 800, 420)}<div class="body"><h3><a href="/cities/${c.slug}/">${esc(c.name)}</a></h3><p>Regulator: ${esc(RERA[c.rera].short)}. ${n ? `${n} developers covered.` : 'Developer list in verification.'}</p></div></div>`;
-};
-const newsList = (items, emptyText) => items.length
-  ? `<ul class="linklist">${items.map((n) => `<li><a href="/news/${n.slug}/">${esc(n.title)}</a><span class="meta" style="margin:0"><time datetime="${n.date}">${fmtDate(n.date)}</time></span></li>`).join('')}</ul>`
-  : `<div class="empty-state"><p>${emptyText}</p></div>`;
-const sourcesBlock = (sources) => sources.length
-  ? `<ol>${sources.map((s) => `<li><a href="${esc(s.url)}">${esc(s.label)}</a>, accessed ${fmtDate(s.accessed)}</li>`).join('')}</ol>`
+const pcard = (p) => `<article class="pcard"><div class="ph">${projImg(p)}<span class="badge">${p.rera ? esc(RERA[p.reraBody].short) + ' registered' : 'Office campus'}</span><span class="badge dark">${esc(p.type)}</span></div>
+<div class="bd"><span class="by">${esc(p.dev.name)}</span><h3><a href="${projUrl(p)}">${esc(p.name)}</a></h3><span class="loc">${esc(p.sector ? p.sector + ', ' : '')}${esc(cityBy[p.city].name)}</span><span class="loc">${esc(p.config || '')}</span>
+<div class="meta">${p.rera ? `RERA <code>${esc(p.rera)}</code>` : 'Leasing by the developer'}</div></div></article>`;
+const dtile = (d) => `<div class="dtile${d.featured ? ' feat' : ''}">${devImg(d)}<div><h3><a href="/developers/${d.slug}/">${esc(d.name)}</a></h3><p>${d.featured ? '<span class="star">Featured</span> · ' : ''}${hasData(d) ? `${d.projects.length} NCR projects` : d.officialSite ? esc(host(d.officialSite)) : 'Profile in verification'}</p></div></div>`;
+const ctile = (c) => { const pc = allProjects.filter((p) => p.city === c.slug).length;
+  return `<div class="ctile">${img(`/img/cities/${c.slug}.svg`, `Illustrated skyline for ${c.name}`, 800, 420)}<div class="bd"><h3><a href="/cities/${c.slug}/">${esc(c.name)}</a></h3><p>${esc(RERA[c.rera].short)} · ${pc ? `${pc} projects on file` : 'Projects in verification'}</p></div></div>`; };
+const bimg = (p, eager = false) => { const m = p.image.match(/^(.*)-(\d)$/); return photoImg(m[1], p.imageAlt, { n: +m[2], eager }); };
+const bphoto = (p) => { const m = p.image.match(/^(.*)-(\d)$/); return photo(m[1], +m[2]); };
+const postCard = (p) => `<article class="post-card"><div class="ph">${bimg(p)}</div><span class="cat">${esc(p.category)}</span><h3><a href="/blog/${p.slug}/">${esc(p.title)}</a></h3><p>${esc(p.description)}</p><span class="by">${esc(AUTHORS[p.author].name)} · <time datetime="${p.date}">${fmtDate(p.date)}</time></span></article>`;
+const newsList = (items, empty) => items.length
+  ? `<ul class="linklist">${items.map((n) => `<li><a href="/news/${n.slug}/">${esc(n.title)}</a><time class="muted" datetime="${n.date}">${fmtDate(n.date)}</time></li>`).join('')}</ul>`
+  : `<div class="empty-state"><p>${empty}</p></div>`;
+const sourcesList = (s) => s.length ? `<ol>${s.map((x) => `<li><a href="${esc(x.url)}" rel="noopener">${esc(x.label)}</a>, accessed ${fmtDate(x.accessed)}</li>`).join('')}</ol>`
   : `<p>Sources are listed here with access dates once the facts on this page are confirmed. Primary references: ${reraLink('delhi')}, ${reraLink('hreraGgm')}, ${reraLink('up')}.</p>`;
+const mosaic = (slugs) => `<div class="mosaic">${featured.projects.filter((p) => slugs.includes(p.slug)).map((p) => ({ ...p, dev: featured })).map((p) => `<a href="${projUrl(p)}">${img(photo(p.slug, COVER[p.slug], true), `${p.name}, ${cityBy[p.city].name}`, 800, 450)}<span>${esc(p.name)}, ${esc(cityBy[p.city].name)}</span></a>`).join('')}</div>`;
+
+const FEATURE = `<section class="feature" aria-labelledby="feat-h"><div class="wrap">
+  <div>
+    <div class="eyebrow">Featured developer</div>
+    <h2 id="feat-h">${esc(featured.name)}</h2>
+    <p>${esc(featured.opener)}</p>
+    <dl>
+      <div><dt>Established</dt><dd>${esc(featured.founded)}</dd></div>
+      <div><dt>Listed on</dt><dd>${esc(featured.listed.exchange)}</dd></div>
+      <div><dt>NCR projects on file</dt><dd>${featured.projects.length}</dd></div>
+      <div><dt>Cities</dt><dd>${featured.cities.map((c) => cityBy[c].name).join(', ')}</dd></div>
+    </dl>
+    <div class="actions"><a class="btn primary" href="/developers/${featured.slug}/">View ${esc(featured.name)} profile</a><a class="btn line" href="/blog/max-estates-projects-delhi-ncr-rera/">Projects with RERA numbers</a></div>
+  </div>
+  ${mosaic(['estate-105', 'estate-361', 'max-square-two'])}
+</div></section>`;
 
 // ---------- Home ----------
 {
-  const cr = null;
+  const nRera = allProjects.filter((p) => p.rera).length;
   const body = `
 <section class="hero" aria-labelledby="h1">
-  <div class="wrap hero-grid">
-    <div>
-    <h1 id="h1">Real Estate Developers in Delhi NCR</h1>
-    <p class="lede">Who builds in Delhi, Gurugram, Noida, Greater Noida, Ghaziabad and Faridabad, what they have registered with RERA, and what they are launching. Every fact on this site is taken from a RERA portal or an official source and dated.</p>
-    <div class="hero-actions"><a class="btn primary" href="/developers/">Browse developers A to Z</a><a class="btn ghost" href="/new-launches/">See new launches</a></div>
-    </div>
-    <div class="regs"><h2>Who registers projects where</h2><ul>
-      <li><a href="${RERA.delhi.url}">${esc(RERA.delhi.short)}</a><span>Delhi</span></li>
-      <li><a href="${RERA.hreraGgm.url}">${esc(RERA.hreraGgm.short)}</a><span>Gurugram</span></li>
-      <li><a href="${RERA.hreraPkl.url}">${esc(RERA.hreraPkl.short)}</a><span>Faridabad and the rest of Haryana</span></li>
-      <li><a href="${RERA.up.url}">${esc(RERA.up.short)}</a><span>Noida, Greater Noida, Greater Noida West, Ghaziabad</span></li>
-    </ul></div>
-  </div>
-  <figure class="pano">${img('/img/hero-delhi-ncr.svg', 'Illustrated Delhi NCR skyline with an older domed monument, residential towers and an elevated metro line', 1600, 520, '', true)}</figure>
-  <nav class="citybar" aria-label="Cities"><ul>${CITIES.map((c) => `<li><a href="/cities/${c.slug}/">${esc(c.name)}<span>${esc(RERA[c.rera].short)}</span></a></li>`).join('')}</ul></nav>
-</section>
-
-<section class="band" aria-labelledby="dev-h">
+  ${photoImg('estate-361', 'Residential towers at Estate 361 on Dwarka Expressway, Gurugram, at dusk', { n: 2, eager: true })}
   <div class="wrap">
-    <div class="shead"><div><h2 id="dev-h">Developers we cover</h2><p>Profiles share one template: company facts, NCR projects with RERA links, and recent news.</p></div><a class="more" href="/developers/">All developers</a></div>
-    <div class="grid g4">${devsSorted.map(devCard).join('')}</div>
-  </div>
-</section>
-
-<section class="band alt" aria-labelledby="city-h">
-  <div class="wrap">
-    <div class="shead"><div><h2 id="city-h">Developers by city</h2><p>Each city page names the RERA authority that registers projects there.</p></div><a class="more" href="/cities/">All cities</a></div>
-    <div class="grid g3">${CITIES.filter((c) => c.priority === 1).map(cityCard).join('')}</div>
-  </div>
-</section>
-
-<section class="band" aria-labelledby="news-h">
-  <div class="wrap cols">
     <div>
-      <div class="shead"><h2 id="news-h">Latest launch news</h2><a class="more" href="/news/">All news</a></div>
-      ${newsList(allNews.slice(0, 8), 'The first news items are being fact-checked. Each item will carry its date and a link to its primary source.')}
+      <div class="eyebrow">Delhi · Gurugram · Noida · Ghaziabad · Faridabad</div>
+      <h1 id="h1">Real Estate Developers in Delhi NCR</h1>
+      <p class="lede">Profiles of the developers building across the capital region, their RERA-registered projects and their latest launches. Every fact is taken from a RERA portal or an official source, and dated.</p>
+      <div class="actions"><a class="btn primary" href="/developers/">Explore developers</a><a class="btn ghost" href="/projects/">View projects</a></div>
     </div>
-    <aside class="side">
-      <div class="box"><h2>Top builders in Delhi NCR</h2><p>A list built on published, checkable criteria, not opinion.</p><a href="/top-builders-delhi-ncr/">See the criteria and list</a></div>
-      <div class="box"><h2>Compare two developers</h2><p>Side-by-side facts for developers active in the same city.</p><a href="/compare/">Comparison guides</a></div>
-      <div class="box"><h2>How we check facts</h2><p>RERA portals first, then official developer sites, exchange filings, government sources and reliable press.</p><a href="/editorial-policy/">Editorial policy</a></div>
-    </aside>
+    <div class="finder">
+      <h2>Find a developer</h2>
+      <p>Browse by city, developer or project type.</p>
+      <div class="grp"><span>By city</span><ul class="chips">${CITIES.map((c) => `<li><a href="/cities/${c.slug}/">${esc(c.name)}</a></li>`).join('')}</ul></div>
+      <div class="grp"><span>Developers</span><ul class="chips"><li><a class="on" href="/developers/${featured.slug}/">${esc(featured.name)}</a></li>${others.filter((d) => d.officialSite).slice(0, 4).map((d) => `<li><a href="/developers/${d.slug}/">${esc(d.name)}</a></li>`).join('')}</ul></div>
+      <div class="grp"><span>Project type</span><ul class="chips"><li><a href="/projects/#residential">Residential</a></li><li><a href="/projects/#commercial">Office and commercial</a></li><li><a href="/new-launches/">New launches</a></li></ul></div>
+    </div>
   </div>
-</section>`;
+  <span class="credit">Estate 361, Gurugram. ${credit(featured)}</span>
+</section>
+<div class="wrap"><div class="stats">
+  <div><b>${DEVELOPERS.length}</b><span>Developers profiled</span></div>
+  <div><b>${allProjects.length}</b><span>NCR projects on file</span></div>
+  <div><b>${nRera}</b><span>With RERA numbers listed</span></div>
+  <div><b>${CITIES.length}</b><span>Cities covered</span></div>
+</div></div>
+${FEATURE}
+<section class="band" aria-labelledby="proj-h"><div class="wrap">
+  <div class="shead"><div><div class="eyebrow">Projects</div><h2 id="proj-h">Featured projects in Delhi NCR</h2><p>Each project shows the RERA registration published by its developer.</p></div><a class="more" href="/projects/">All projects</a></div>
+  <div class="grid g3">${allProjects.filter((p) => p.type === 'Residential').slice(0, 6).map(pcard).join('')}</div>
+</div></section>
+<section class="band alt" aria-labelledby="dev-h"><div class="wrap">
+  <div class="shead"><div><div class="eyebrow">Directory</div><h2 id="dev-h">Developers we cover</h2><p>Every profile follows one template: company facts, official website, NCR projects with RERA numbers, news and sources.</p></div><a class="more" href="/developers/">A to Z directory</a></div>
+  <div class="grid g4">${devsOrdered.map(dtile).join('')}</div>
+</div></section>
+<section class="band" aria-labelledby="city-h"><div class="wrap">
+  <div class="shead"><div><div class="eyebrow">Cities</div><h2 id="city-h">Developers by city</h2><p>Each city page names the RERA authority that registers projects there.</p></div><a class="more" href="/cities/">All cities</a></div>
+  <div class="grid g3">${CITIES.filter((c) => c.priority === 1).map(ctile).join('')}</div>
+</div></section>
+<section class="band alt" aria-labelledby="blog-h"><div class="wrap">
+  <div class="shead"><div><div class="eyebrow">Insights</div><h2 id="blog-h">From the blog</h2></div><a class="more" href="/blog/">All articles</a></div>
+  <div class="grid g3">${POSTS.slice(0, 3).map(postCard).join('')}</div>
+</div></section>
+<section class="band" aria-labelledby="news-h"><div class="wrap cols">
+  <div><div class="shead"><div><div class="eyebrow">News</div><h2 id="news-h">Latest launches and news</h2></div><a class="more" href="/news/">All news</a></div>
+  ${newsList(allNews.slice(0, 6), 'News items appear here as they are verified.')}</div>
+  <aside class="side">
+    <div class="box dark"><h2>Top builders in Delhi NCR</h2><p>Developers that meet published, checkable criteria.</p><a href="/top-builders-delhi-ncr/">See the list</a></div>
+    <div class="box"><h2>Check a project on RERA</h2><p>Which authority covers which city, and how to read a registration.</p><a href="/rera/">RERA guide</a></div>
+  </aside>
+</div></section>`;
   page('/', {
-    title: 'Real Estate Developers in Delhi NCR | Projects and Launches',
-    description: 'Directory of real estate developers in Delhi NCR with RERA-linked project lists, city pages for Delhi, Gurugram and Noida, and dated launch news.',
-    body, cr,
-    ld: [
-      { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.domain + '/' },
-      { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: SITE.domain + '/', logo: SITE.domain + '/favicon.svg' },
-    ],
-    image: '/img/hero-delhi-ncr.svg',
+    title: 'Real Estate Developers in Delhi NCR | Projects, RERA and Launches',
+    description: 'Directory of real estate developers in Delhi NCR with RERA-registered projects in Gurugram, Noida and Delhi, new launches, news and city guides.',
+    body, image: photo('estate-361', 2),
+    ld: [{ '@context': 'https://schema.org', '@graph': [ORG_LD, { '@type': 'WebSite', '@id': D + '/#website', name: SITE.name, url: D + '/', publisher: { '@id': D + '/#org' }, inLanguage: 'en-IN' }] }],
   });
 }
 
 // ---------- Developers directory ----------
 {
   const cr = crumbs([['/developers/', 'Developers']]);
-  const letters = [...new Set(devsSorted.map((d) => d.name[0].toUpperCase()))];
-  const az = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((l) => (letters.includes(l) ? `<li><a href="#l-${l}">${l}</a></li>` : `<li><span aria-hidden="true">${l}</span></li>`)).join('');
-  const groups = letters.map((l) => {
-    const ds = devsSorted.filter((d) => d.name[0].toUpperCase() === l);
-    return `<h2 class="letter" id="l-${l}">${l}</h2>` + table(['Developer', 'NCR cities active', 'Projects on this site', 'Profile'],
-      ds.map((d) => [`<strong>${esc(d.name)}</strong>`, d.cities.length ? d.cities.map((c) => `<a href="/cities/${c}/">${esc(cityBy[c].name)}</a>`).join(', ') : tbc(), d.projects.length ? String(d.projects.length) : tbc('In verification'), `<a href="/developers/${d.slug}/">View profile</a>`]), '');
-  }).join('');
-  const body = pageHead({
-    h1: 'Real Estate Developers in Delhi NCR: A to Z Directory',
-    lede: `${DEVELOPERS.length} developers are covered so far. Each profile lists the developer's NCR projects with links to their RERA registration. More developers are added as their records are checked.`,
-    meta: [updatedMeta, `<a href="/methodology/">How developers are added</a>`],
-    figure: sectionFig('directory'),
-  }) + `
-<div class="band"><div class="wrap">
-  <nav aria-label="A to Z"><ul class="az">${az}</ul></nav>
-  <h2>Filter by city</h2>
-  <ul class="chips" style="margin-bottom:12px">${CITIES.map((c) => `<li><a href="/cities/${c.slug}/">${esc(c.name)}</a></li>`).join('')}</ul>
-  ${groups}
-</div></div>`;
-  page('/developers/', {
-    title: 'Real Estate Developers in Delhi NCR: A to Z List',
-    description: `A to Z list of ${DEVELOPERS.length} real estate developers active in Delhi NCR, with the cities they build in and links to RERA-checked project lists.`,
-    body, crumbs: cr, active: '/developers/', image: '/img/section-directory.svg',
-    ld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Real Estate Developers in Delhi NCR', url: SITE.domain + '/developers/',
-      mainEntity: { '@type': 'ItemList', itemListElement: devsSorted.map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: d.name, url: `${SITE.domain}/developers/${d.slug}/` })) } }],
-  });
+  const letters = [...new Set(devsAZ.map((d) => d.name[0].toUpperCase()))];
+  const row = (d) => [`<strong>${esc(d.name)}</strong>${d.featured ? ' <span class="star">Featured</span>' : ''}`,
+    d.officialSite ? `<a href="${esc(d.officialSite)}" rel="noopener">${esc(host(d.officialSite))}</a>` : tbc(),
+    d.cities.length ? d.cities.map((c) => `<a href="/cities/${c}/">${esc(cityBy[c].name)}</a>`).join(', ') : tbc(),
+    d.projects.length ? String(d.projects.length) : tbc('In verification'), `<a href="/developers/${d.slug}/">Profile</a>`];
+  const body = pageHead({ eyebrow: 'Directory', h1: 'Real Estate Developers in Delhi NCR: A to Z',
+    lede: `${DEVELOPERS.length} developers are profiled so far. Each profile lists company facts, the official website and NCR projects with RERA numbers. More developers are added as their records are checked.`,
+    meta: [updatedMeta, '<a href="/methodology/">How developers are added</a>'] }) + `
+<section class="band tight"><div class="wrap">
+  <div class="grid g4" style="margin-bottom:48px">${devsOrdered.map(dtile).join('')}</div>
+  <h2>Full list</h2>
+  <ul class="chips" style="margin:0 0 18px">${letters.map((l) => `<li><a href="#l-${l}">${l}</a></li>`).join('')}</ul>
+  ${letters.map((l) => `<h3 id="l-${l}" style="font-family:var(--serif);font-size:26px;margin:28px 0 12px;color:var(--sand)">${l}</h3>` + table(['Developer', 'Official website', 'NCR cities', 'Projects on file', ''], devsAZ.filter((d) => d.name[0].toUpperCase() === l).map(row))).join('')}
+  <h2 style="margin-top:48px">Browse by city</h2><ul class="chips">${CITIES.map((c) => `<li><a href="/cities/${c.slug}/">${esc(c.name)}</a></li>`).join('')}</ul>
+</div></section>`;
+  page('/developers/', { title: 'Real Estate Developers in Delhi NCR: A to Z List', active: '/developers/', crumbs: cr, feature: FEATURE,
+    description: `A to Z list of ${DEVELOPERS.length} real estate developers in Delhi NCR with official websites, cities and RERA-registered projects.`, body,
+    ld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Real Estate Developers in Delhi NCR', url: D + '/developers/', isPartOf: { '@id': D + '/#website' },
+      mainEntity: { '@type': 'ItemList', itemListElement: devsOrdered.map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: d.name, url: `${D}/developers/${d.slug}/` })) } }] });
 }
 
-// ---------- Developer profiles ----------
+// ---------- Developer profiles and project pages ----------
 for (const d of DEVELOPERS) {
   const cr = crumbs([['/developers/', 'Developers'], [`/developers/${d.slug}/`, d.name]]);
-  const listed = d.listed === null ? tbc() : d.listed === false ? 'Not listed' : `${esc(d.listed.exchange)}: ${esc(d.listed.symbol)}`;
-  const delivered = d.projects.filter((p) => p.status === 'Completed').length;
-  const ongoing = d.projects.filter((p) => p.status === 'Ongoing').length;
-  const opener = d.opener ? esc(d.opener)
-    : `This profile covers ${esc(d.name)} and its projects in Delhi NCR. Company facts and the project list are being checked against RERA records and the developer's official website, and appear here once confirmed.`;
-  const projRows = d.projects.map((p) => [
-    `<strong>${esc(p.name)}</strong>`, `${esc(cityBy[p.city]?.name || p.city)}${p.sector ? `, ${esc(p.sector)}` : ''}`, val(p.type),
-    p.rera ? `<a href="${esc(p.reraUrl)}">${esc(p.rera)}</a>` : tbc(), val(p.status), p.slug ? `<a href="/developers/${d.slug}/${p.slug}/">Project page</a>` : '',
-  ]);
-  const body = `
-<div class="phead"><div class="wrap phead-grid">
-  <div>
-    <h1>${esc(d.name)}: Projects and Profile in Delhi NCR</h1>
-    <p class="lede">${opener}</p>
-    <div class="meta"><span>${d.verifiedOn ? `Facts checked ${fmtDate(d.verifiedOn)}` : 'Verification in progress'}</span><span>${updatedMeta}</span></div>
-  </div>
-  <figure>${img(`/img/developers/${d.slug}.svg`, `${d.name} monogram`, 240, 240, '', true)}</figure>
-</div></div>
-<div class="band"><div class="wrap cols">
-  <div class="prose">
-    <section aria-labelledby="facts-h">
-      <h2 id="facts-h">Key facts</h2>
-      <dl class="facts">
-        <div><dt>Official website</dt><dd>${d.officialSite ? `<a href="${esc(d.officialSite)}">${esc(d.officialSite.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</a>` : tbc()}</dd></div>
-        <div><dt>Headquarters</dt><dd>${val(d.hq)}</dd></div>
-        <div><dt>Listed on</dt><dd>${listed}</dd></div>
-        <div><dt>NCR cities active</dt><dd>${d.cities.length ? d.cities.map((c) => `<a href="/cities/${c}/">${esc(cityBy[c].name)}</a>`).join(', ') : tbc()}</dd></div>
-      </dl>
-    </section>
-    <section aria-labelledby="proj-h">
-      <h2 id="proj-h">${esc(d.name)} projects in Delhi NCR</h2>
-      ${table(['Project', 'City and sector', 'Type', 'RERA no.', 'Status per RERA', ''], projRows, 'Projects will be listed after each RERA registration is matched to the portal record.')}
-    </section>
-    <section aria-labelledby="del-h">
-      <h2 id="del-h">Delivered and ongoing</h2>
-      ${d.projects.length ? `<p>Of the ${d.projects.length} NCR projects listed above, ${delivered} are marked completed and ${ongoing} ongoing on the RERA portal.</p>` : `<p>Counts appear here once the project list is confirmed.</p>`}
-      <p>For possession dates, OC status and the full delivery record, see ${record}.</p>
-    </section>
-    <section aria-labelledby="news-h">
-      <h2 id="news-h">Recent news</h2>
-      ${newsList(d.news.slice(0, 5).map((n) => n), `No news items on ${esc(d.name)} yet.`)}
-    </section>
-    <section aria-labelledby="src-h">
-      <h2 id="src-h">Sources</h2>
-      ${sourcesBlock(d.sources)}
-    </section>
-  </div>
-  <aside class="side">
-    <div class="box"><h2>Related</h2><ul class="linklist">
-      <li><a href="/developers/">All developers</a></li>
-      <li><a href="/compare/">Compare developers</a></li>
-      <li><a href="/top-builders-delhi-ncr/">Top builders in Delhi NCR</a></li>
-    </ul></div>
-    <div class="box"><h2>Spotted an error?</h2><p>Send the page link and an official source.</p><a href="/contact/">Request a correction</a></div>
-  </aside>
-</div></div>`;
-  page(`/developers/${d.slug}/`, {
-    title: `${d.name} Projects in Delhi NCR | Profile`,
-    description: `${d.name} in Delhi NCR: company facts, RERA-registered projects by city, and recent launch news, with sources and dates.`,
-    body, crumbs: cr, active: '/developers/', noindex: !hasData(d), image: `/img/developers/${d.slug}.svg`,
-    ld: [{ '@context': 'https://schema.org', '@type': 'Organization', name: d.name, ...(d.officialSite ? { url: d.officialSite } : {}) }],
-  });
+  const ps = d.projects.map((p) => ({ ...p, dev: d }));
+  const listed = d.listed === null ? tbc() : d.listed === false ? 'Not listed' : `${esc(d.listed.exchange)}${d.listed.symbol ? `<br><span class="muted">${esc(d.listed.symbol)}</span>` : ''}`;
+  const opener = d.opener ? esc(d.opener) : `This profile covers ${esc(d.name)} and its projects in Delhi NCR. Company facts and the project list are being checked against RERA records and the developer's official website, and appear here once confirmed.`;
+  const res = ps.filter((p) => p.type === 'Residential'), com = ps.filter((p) => p.type !== 'Residential');
+  const rows = (list) => list.map((p) => [`<a href="${projUrl(p)}"><strong>${esc(p.name)}</strong></a>`, `${esc(p.sector ? p.sector + ', ' : '')}${esc(cityBy[p.city].name)}`, esc(p.config || ''), p.rera ? `${reraOf(p)}<br>${reraCheck(p)}` : '<span class="muted">Not shown on official page</span>']);
+  const hero = d.featured
+    ? `<section class="phero">${photoImg('max-towers', 'Max Towers office building, Sector 16B, Noida', { n: 2, eager: true })}<div class="wrap">${cr.html}<div class="eyebrow" style="color:#e2c39b">Featured developer</div><h1>${esc(d.name)}: Projects and Profile in Delhi NCR</h1><p class="lede">${opener}</p></div><span class="credit">Max Towers, Noida. ${credit(d)}</span></section>`
+    : pageHead({ eyebrow: 'Developer profile', h1: `${d.name}: Projects and Profile in Delhi NCR`, lede: opener, meta: [d.verifiedOn ? `Facts checked ${fmtDate(d.verifiedOn)}` : 'Verification in progress', updatedMeta], figure: `<figure class="sq">${img(`/img/developers/${d.slug}.svg`, `${d.name} monogram`, 240, 240, { eager: true })}</figure>` });
+  const body = hero + `
+<div class="band"><div class="wrap cols"><div class="prose">
+  <section aria-labelledby="facts-h"><h2 id="facts-h">Key facts</h2>
+  <dl class="facts-box">
+    <div><dt>Official website</dt><dd>${d.officialSite ? `<a href="${esc(d.officialSite)}" rel="noopener">${esc(host(d.officialSite))}</a>` : tbc()}</dd></div>
+    <div><dt>Headquarters</dt><dd>${val(d.hq)}</dd></div>
+    <div><dt>Stock listing</dt><dd>${listed}</dd></div>
+    <div><dt>Established</dt><dd>${val(d.founded)}</dd></div>
+    <div><dt>NCR cities active</dt><dd>${d.cities.length ? d.cities.map((c) => `<a href="/cities/${c}/">${esc(cityBy[c].name)}</a>`).join(', ') : tbc()}</dd></div>
+    <div><dt>NCR projects on file</dt><dd>${ps.length ? `${ps.length} (${res.length} residential, ${com.length} commercial)` : tbc()}</dd></div>
+  </dl></section>
+  ${ps.length ? `<section aria-labelledby="pg-h"><h2 id="pg-h">Featured ${esc(d.name)} projects</h2><div class="grid g2">${ps.filter((p) => ['estate-105', 'estate-361', 'the-bungalows', 'estate-128'].includes(p.slug)).map(pcard).join('')}</div></section>` : ''}
+  <section aria-labelledby="res-h"><h2 id="res-h">Residential projects in Delhi NCR</h2>
+  ${table(['Project', 'Location', 'Homes', 'RERA registration'], rows(res), 'Projects will be listed after each RERA registration is matched to the portal record.')}</section>
+  ${com.length ? `<section aria-labelledby="com-h"><h2 id="com-h">Office and commercial projects</h2>${table(['Project', 'Location', 'Use', 'RERA registration'], rows(com))}</section>` : ''}
+  <section aria-labelledby="del-h"><h2 id="del-h">Delivery and possession record</h2>
+  <p>Possession dates, OC status and the delivery record for ${esc(d.name)} projects are tracked on ${record}.</p></section>
+  <section aria-labelledby="news-h"><h2 id="news-h">Recent news</h2>${newsList(d.news, `No news items on ${esc(d.name)} yet.`)}</section>
+  <section aria-labelledby="src-h"><h2 id="src-h">Sources</h2>${sourcesList(d.sources)}</section>
+</div>
+<aside class="side">
+  ${d.officialSite ? `<div class="box dark"><h2>Official website</h2><p>Brochures, prices and enquiries are handled by the developer.</p><a href="${esc(d.officialSite)}" rel="noopener">Visit ${esc(host(d.officialSite))}</a></div>` : ''}
+  <div class="box"><h2>Related</h2><ul class="linklist"><li><a href="/developers/">All developers</a></li><li><a href="/top-builders-delhi-ncr/">Top builders in Delhi NCR</a></li><li><a href="/projects/">All projects</a></li><li><a href="/rera/">How to check RERA</a></li></ul></div>
+  <div class="box"><h2>Spotted an error?</h2><p>Send the page link and an official source.</p><a href="/contact/">Request a correction</a></div>
+</aside></div></div>`;
+  page(`/developers/${d.slug}/`, { title: `${d.name} Projects in Delhi NCR | RERA, Profile and News`, active: '/developers/', crumbs: cr, feature: d.featured ? '' : FEATURE, inHero: d.featured,
+    description: d.featured ? `${d.name} projects in Noida, Gurugram and New Delhi with RERA numbers, homes offered, company facts and news.` : `${d.name} in Delhi NCR: official website, company facts, RERA-registered projects and news.`,
+    body, noindex: !hasData(d) && !d.officialSite, image: d.featured ? photo('max-towers', 2) : '/img/og-default.jpg',
+    ld: [{ '@context': 'https://schema.org', '@type': 'Organization', name: d.name, ...(d.officialSite ? { url: d.officialSite, sameAs: [d.officialSite] } : {}), ...(d.founded ? { foundingDate: d.founded } : {}),
+      ...(ps.length ? { subjectOf: { '@type': 'ItemList', itemListElement: ps.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: D + projUrl(p) })) } } : {}) }] });
+
+  for (const p of ps) {
+    const pcr = crumbs([['/developers/', 'Developers'], [`/developers/${d.slug}/`, d.name], [projUrl(p), p.name]]);
+    const c = cityBy[p.city];
+    const n2 = COVER[p.slug] === 1 ? 2 : 1;
+    const siblings = ps.filter((x) => x.slug !== p.slug && (x.city === p.city || x.type === p.type)).slice(0, 4);
+    const facts = [
+      ['Developer', `<a href="/developers/${d.slug}/">${esc(d.name)}</a>`],
+      ['Location', `${esc(p.sector ? p.sector + ', ' : '')}<a href="/cities/${c.slug}/">${esc(c.name)}</a>`],
+      ['Project type', esc(p.type)],
+      [p.type === 'Residential' ? 'Homes' : 'Use', esc(p.config || '')],
+      ['RERA registration', p.rera ? `${reraOf(p)}<br>${reraCheck(p)}` : '<span class="muted">Not shown on the developer\'s project page</span>'],
+      ['Regulator', esc(RERA[p.reraBody || c.rera].name)],
+      ...(p.launchDate ? [['Launch date', `${fmtDate(p.launchDate)} (per developer)`]] : []),
+      ...(p.extra || []).map(([k, v]) => [esc(k), esc(v)]),
+    ];
+    const pbody = `<section class="phero">${projImg(p, true)}<div class="wrap">${pcr.html}<div class="eyebrow" style="color:#e2c39b">${esc(p.type)} · ${esc(c.name)}</div><h1>${esc(p.name)} by ${esc(d.name)}, ${esc(c.name)}</h1>
+<p class="lede">${esc(p.name)} is a ${esc(p.type.toLowerCase())} project by ${esc(d.name)} in ${esc(p.sector ? p.sector + ', ' : '')}${esc(c.name)}.${p.rera ? ` It is registered with ${esc(RERA[p.reraBody].short)} under ${esc(p.rera)}.` : ''}</p></div><span class="credit">${credit(d)}</span></section>
+<div class="band"><div class="wrap cols"><div class="prose">
+  <section aria-labelledby="f-h"><h2 id="f-h">Project facts</h2><dl class="facts-box">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+  <p class="muted" style="margin-top:12px;font-size:14px">From the developer's project page and the RERA portal, checked ${fmtDate(d.verifiedOn)}.</p></section>
+  ${p.price ? `<section aria-labelledby="pr-h"><h2 id="pr-h">Price published by the developer</h2><p class="price">${esc(p.price.text)}</p><p class="muted">As listed on the official project page on ${fmtDate(p.price.asOf)}. Prices change; confirm with the developer.</p></section>` : ''}
+  ${hasPhoto(p.slug) ? `<section aria-labelledby="g-h"><h2 id="g-h">Images</h2><div class="gallery">${[COVER[p.slug] || 1, n2].map((n) => `<figure>${photoImg(p.slug, `${p.name}, ${c.name}, image ${n}`, { n })}<figcaption>${esc(p.name)}. ${credit(d)}</figcaption></figure>`).join('')}</div></section>` : ''}
+  <section aria-labelledby="pos-h"><h2 id="pos-h">Possession and OC status</h2><p>Construction progress, possession dates and OC status for ${esc(p.name)} are tracked on ${record}.</p></section>
+  <section aria-labelledby="s-h"><h2 id="s-h">Sources</h2><ol><li><a href="${esc(p.source)}" rel="noopener">${esc(p.name)}, official project page</a>, accessed ${fmtDate(d.verifiedOn)}</li>${p.rera ? `<li><a href="${esc(p.reraUrl || RERA[p.reraBody].url)}">${esc(RERA[p.reraBody].name)}</a></li>` : ''}</ol></section>
+</div>
+<aside class="side">
+  <div class="box dark"><h2>Official project page</h2><p>Brochure, floor plans and enquiries are handled by ${esc(d.name)}.</p><a href="${esc(p.source)}" rel="noopener">Open on ${esc(host(p.source))}</a></div>
+  ${siblings.length ? `<div class="box"><h2>More from ${esc(d.name)}</h2><ul class="linklist">${siblings.map((x) => `<li><a href="${projUrl(x)}">${esc(x.name)}</a><span class="muted">${esc(cityBy[x.city].name)}</span></li>`).join('')}</ul></div>` : ''}
+  <div class="box"><h2>Explore ${esc(c.name)}</h2><ul class="linklist"><li><a href="/cities/${c.slug}/">Developers in ${esc(c.name)}</a></li><li><a href="/new-launches/${c.slug}/">New launches in ${esc(c.name)}</a></li></ul></div>
+</aside></div></div>`;
+    page(projUrl(p), { title: `${p.name} by ${d.name}, ${c.name} | RERA and Project Facts`, active: '/projects/', crumbs: pcr, inHero: true,
+      description: `${p.name} by ${d.name} in ${p.sector ? p.sector + ', ' : ''}${c.name}: ${p.config ? p.config + '. ' : ''}${p.rera ? 'RERA ' + p.rera + '.' : ''}`.slice(0, 158), body: pbody,
+      image: hasPhoto(p.slug) ? photo(p.slug) : '/img/og-default.jpg',
+      ld: [{ '@context': 'https://schema.org', '@type': p.type === 'Residential' ? 'ApartmentComplex' : 'Place', name: p.name, url: D + projUrl(p),
+        address: { '@type': 'PostalAddress', addressLocality: c.name, addressRegion: c.rera === 'up' ? 'Uttar Pradesh' : c.rera === 'delhi' ? 'Delhi' : 'Haryana', addressCountry: 'IN', ...(p.sector ? { streetAddress: p.sector } : {}) },
+        ...(hasPhoto(p.slug) ? { image: D + photo(p.slug) } : {}), ...(p.rera ? { identifier: p.rera } : {}) }] });
+  }
+}
+
+// ---------- Projects hub ----------
+{
+  const cr = crumbs([['/projects/', 'Projects']]);
+  const res = allProjects.filter((p) => p.type === 'Residential'), com = allProjects.filter((p) => p.type !== 'Residential');
+  const body = pageHead({ eyebrow: 'Projects', h1: 'Real Estate Projects in Delhi NCR', lede: `${allProjects.length} projects on file, each with the RERA registration published by its developer and a link to check it on the portal. Projects from more developers are added as they are verified.`, meta: [updatedMeta] }) + `
+<section class="band tight" id="residential"><div class="wrap"><div class="shead"><h2>Residential projects</h2></div><div class="grid g3">${res.map(pcard).join('')}</div></div></section>
+<section class="band alt" id="commercial"><div class="wrap"><div class="shead"><h2>Office and commercial projects</h2></div><div class="grid g3">${com.map(pcard).join('')}</div></div></section>
+<section class="band"><div class="wrap"><h2>All projects with RERA numbers</h2>${table(['Project', 'Developer', 'City', 'Type', 'RERA registration'], allProjects.map((p) => [`<a href="${projUrl(p)}">${esc(p.name)}</a>`, `<a href="/developers/${p.dev.slug}/">${esc(p.dev.name)}</a>`, esc(cityBy[p.city].name), esc(p.type), reraOf(p)]))}</div></section>`;
+  page('/projects/', { title: 'Real Estate Projects in Delhi NCR with RERA Numbers', active: '/projects/', crumbs: cr, body,
+    description: 'Residential and office projects in Delhi NCR with RERA registration numbers, locations and developer links.',
+    ld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Real Estate Projects in Delhi NCR', url: D + '/projects/', mainEntity: { '@type': 'ItemList', itemListElement: allProjects.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: D + projUrl(p) })) } }] });
 }
 
 // ---------- Cities ----------
 {
   const cr = crumbs([['/cities/', 'Cities']]);
-  const body = pageHead({
-    h1: 'Real Estate Developers by City in Delhi NCR',
-    lede: 'Delhi NCR projects are registered with four RERA authorities depending on location. Each city page lists the developers and projects registered there.',
-    meta: [updatedMeta], figure: sectionFig('about'),
-  }) + `<div class="band"><div class="wrap">
-  <div class="grid g3">${CITIES.map(cityCard).join('')}</div>
-  <section style="margin-top:44px" aria-labelledby="auth-h"><h2 id="auth-h">Which RERA authority covers which city</h2>
-  ${table(['City', 'RERA authority', 'Portal'], CITIES.map((c) => [`<a href="/cities/${c.slug}/">${esc(c.name)}</a>`, esc(RERA[c.rera].name), `<a href="${RERA[c.rera].url}">${esc(RERA[c.rera].url.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</a>`]), '')}
-  </section></div></div>`;
-  page('/cities/', {
-    title: 'Real Estate Developers by City in Delhi NCR',
-    description: 'Find developers active in Delhi, Gurugram, Noida, Greater Noida, Ghaziabad and Faridabad, and which RERA authority registers projects in each city.',
-    body, crumbs: cr, active: '/cities/', image: '/img/section-about.svg',
-    ld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Real Estate Developers by City in Delhi NCR', url: SITE.domain + '/cities/',
-      mainEntity: { '@type': 'ItemList', itemListElement: CITIES.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: `${SITE.domain}/cities/${c.slug}/` })) } }],
-  });
+  const body = pageHead({ eyebrow: 'Cities', h1: 'Real Estate Developers by City in Delhi NCR', lede: 'Delhi NCR projects are registered with four RERA authorities depending on location. Each city page lists the developers and projects registered there.', meta: [updatedMeta] }) + `
+<section class="band tight"><div class="wrap"><div class="grid g3">${CITIES.map(ctile).join('')}</div>
+<h2 style="margin-top:56px">Which RERA authority covers which city</h2>${table(['City', 'RERA authority', 'Portal'], CITIES.map((c) => [`<a href="/cities/${c.slug}/">${esc(c.name)}</a>`, esc(RERA[c.rera].name), `<a href="${RERA[c.rera].url}">${esc(host(RERA[c.rera].url))}</a>`]))}
+<p style="margin-top:18px">See the full <a href="/blog/delhi-ncr-cities-districts-list/">list of NCR districts</a> and the <a href="/rera/">RERA guide</a>.</p></div></section>`;
+  page('/cities/', { title: 'Real Estate Developers by City in Delhi NCR', active: '/cities/', crumbs: cr, body, feature: FEATURE,
+    description: 'Developers active in Delhi, Gurugram, Noida, Greater Noida, Ghaziabad and Faridabad, and the RERA authority for each city.',
+    ld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Real Estate Developers by City in Delhi NCR', url: D + '/cities/' }] });
 }
 for (const c of CITIES) {
   const cr = crumbs([['/cities/', 'Cities'], [`/cities/${c.slug}/`, c.name]]);
-  const ds = devsInCity(c.slug);
-  const ps = allProjects.filter((p) => p.city === c.slug);
-  const body = `
-<div class="phead"><div class="wrap phead-grid">
-  <div><h1>Real Estate Developers in ${esc(c.name)}</h1>
-  <p class="lede">Projects in ${esc(c.name)} are registered with the ${esc(RERA[c.rera].name)} (${reraLink(c.rera)}). ${ds.length ? `This page covers ${ds.length} developers with verified projects in the city.` : 'Developers are added to this page once their projects here are matched to RERA records.'}</p>
-  <div class="meta"><span>${updatedMeta}</span></div></div>
-  <figure>${img(`/img/cities/${c.slug}.svg`, `Illustrated skyline for ${c.name}`, 800, 420, '', true)}</figure>
-</div></div>
+  const ds = devsInCity(c.slug), ps = allProjects.filter((p) => p.city === c.slug);
+  const body = pageHead({ eyebrow: `${c.name} · ${RERA[c.rera].short}`, h1: `Real Estate Developers in ${c.name}`,
+    lede: `Projects in ${esc(c.name)} are registered with the ${esc(RERA[c.rera].name)} (${reraLink(c.rera)}). ${ds.length ? `This page lists ${ds.length === 1 ? 'one developer' : ds.length + ' developers'} and ${ps.length} projects verified so far.` : 'Developers are added once their projects here are matched to RERA records.'}`,
+    meta: [updatedMeta], figure: `<figure>${img(`/img/cities/${c.slug}.svg`, `Illustrated skyline for ${c.name}`, 800, 420, { eager: true })}</figure>` }) + `
 <div class="band"><div class="wrap cols"><div class="prose">
   ${c.note ? `<div class="note"><p>${esc(c.note)}</p></div>` : ''}
-  <section aria-labelledby="d-h"><h2 id="d-h">Developers active in ${esc(c.name)}</h2>
-  ${table(['Developer', 'Projects in ' + c.name, 'Profile'], ds.map((d) => [esc(d.name), String(d.projects.filter((p) => p.city === c.slug).length), `<a href="/developers/${d.slug}/">View profile</a>`]), 'The developer list for this city is being checked against RERA records.')}</section>
-  <section aria-labelledby="p-h"><h2 id="p-h">Projects in ${esc(c.name)}</h2>
-  ${table(['Project', 'Sector', 'Developer', 'RERA no.'], ps.map((p) => [esc(p.name), val(p.sector), `<a href="/developers/${p.dev.slug}/">${esc(p.dev.name)}</a>`, p.rera ? `<a href="${esc(p.reraUrl)}">${esc(p.rera)}</a>` : tbc()]), 'Projects appear here once their RERA registration is confirmed.')}</section>
-  <section aria-labelledby="l-h"><h2 id="l-h">Latest launches in ${esc(c.name)}</h2>
-  ${newsList(allNews.filter((n) => n.dev.cities.includes(c.slug)).slice(0, 5), 'No launch news for this city yet.')}
-  <p><a href="/new-launches/${c.slug}/">New launch projects in ${esc(c.name)}</a></p></section>
-  <section aria-labelledby="s-h"><h2 id="s-h">Sources</h2><p>Registrations: <a href="${RERA[c.rera].url}">${esc(RERA[c.rera].name)}</a>. Developer facts: each developer's official website, linked from its profile.</p>
-  <p>Looking for locality buying advice? See the guides on ${guides}.</p></section>
+  ${ps.length ? `<section><h2>Projects in ${esc(c.name)}</h2><div class="grid g2">${ps.map(pcard).join('')}</div></section>` : ''}
+  <section><h2>Developers active in ${esc(c.name)}</h2>${table(['Developer', 'Projects here', 'Official website', ''], ds.map((d) => [`<strong>${esc(d.name)}</strong>`, String(d.projects.filter((p) => p.city === c.slug).length), d.officialSite ? `<a href="${esc(d.officialSite)}" rel="noopener">${esc(host(d.officialSite))}</a>` : tbc(), `<a href="/developers/${d.slug}/">Profile</a>`]), 'The developer list for this city is being checked against RERA records.')}</section>
+  <section><h2>RERA registrations on file</h2>${table(['Project', 'Location', 'Developer', 'RERA registration'], ps.map((p) => [`<a href="${projUrl(p)}">${esc(p.name)}</a>`, val(p.sector), esc(p.dev.name), reraOf(p)]), 'Projects appear here once their RERA registration is confirmed.')}</section>
+  <section><h2>Latest launches in ${esc(c.name)}</h2>${newsList(allNews.filter((n) => n.city === c.slug), 'No launch news for this city yet.')}<p style="margin-top:14px"><a href="/new-launches/${c.slug}/">New launch projects in ${esc(c.name)}</a></p></section>
 </div>
-<aside class="side"><div class="box"><h2>Other cities</h2><ul class="linklist">${CITIES.filter((x) => x !== c).map((x) => `<li><a href="/cities/${x.slug}/">${esc(x.name)}</a></li>`).join('')}</ul></div></aside>
+<aside class="side"><div class="box"><h2>Other cities</h2><ul class="linklist">${CITIES.filter((x) => x !== c).map((x) => `<li><a href="/cities/${x.slug}/">${esc(x.name)}</a></li>`).join('')}</ul></div><div class="box"><h2>Regulator</h2><p>${esc(RERA[c.rera].name)}</p><a href="${RERA[c.rera].url}">Open the portal</a></div></aside>
 </div></div>`;
-  page(`/cities/${c.slug}/`, {
-    title: `Real Estate Developers in ${c.name} | Builders and Projects`,
-    description: `Developers active in ${c.name} and their ${RERA[c.rera].short}-registered projects, with registration links and the latest launches.`,
-    body, crumbs: cr, active: '/cities/', noindex: !ds.length && c.slug !== 'delhi', image: `/img/cities/${c.slug}.svg`,
-    ld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Real Estate Developers in ${c.name}`, url: `${SITE.domain}/cities/${c.slug}/` }],
-  });
+  page(`/cities/${c.slug}/`, { title: `Real Estate Developers in ${c.name} | Projects and RERA`, active: '/cities/', crumbs: cr, body, feature: FEATURE,
+    description: `Real estate developers in ${c.name} and their ${RERA[c.rera].short}-registered projects, with registration numbers and the latest launches.`,
+    noindex: !ds.length && c.slug !== 'delhi', ld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Real Estate Developers in ${c.name}`, url: `${D}/cities/${c.slug}/` }] });
 }
 
 // ---------- New launches ----------
-const launchTable = (rows) => table(['Project', 'Developer', 'City', 'RERA no.', 'Announced', 'Source'],
-  rows.map((p) => [esc(p.name), `<a href="/developers/${p.dev.slug}/">${esc(p.dev.name)}</a>`, esc(cityBy[p.city]?.name), p.rera ? `<a href="${esc(p.reraUrl)}">${esc(p.rera)}</a>` : tbc(), fmtDate(p.launchDate), p.launchSource ? `<a href="${esc(p.launchSource)}">Source</a>` : tbc()]),
-  'No launches are listed yet. A project is added only after the developer has announced it officially and the RERA registration is confirmed.');
+const launchTable = (rows) => table(['Project', 'Developer', 'City', 'RERA registration', 'Launched', 'Source'],
+  rows.map((p) => [`<a href="${projUrl(p)}">${esc(p.name)}</a>`, `<a href="/developers/${p.dev.slug}/">${esc(p.dev.name)}</a>`, esc(cityBy[p.city].name), reraOf(p), fmtDate(p.launchDate), `<a href="${esc(p.launchSource)}" rel="noopener">Developer</a>`]),
+  'No launches listed yet. A project is added after the developer announces it officially and the RERA registration is confirmed.');
 {
   const cr = crumbs([['/new-launches/', 'New launches']]);
-  const body = pageHead({
-    h1: 'New Launch Projects in Delhi NCR',
-    lede: 'Projects launched or officially announced by developers in Delhi NCR, with the RERA registration and the source for each announcement. Reviewed weekly.',
-    meta: [updatedMeta], figure: sectionFig('launches'),
-  }) + `<div class="band"><div class="wrap">
-  <h2>Filter by city</h2><ul class="chips" style="margin-bottom:28px">${CITIES.map((c) => `<li><a href="/new-launches/${c.slug}/">${esc(c.name)}</a></li>`).join('')}</ul>
-  <section aria-labelledby="t-h"><h2 id="t-h">Launch register</h2>${launchTable(launches)}</section>
-  <section aria-labelledby="n-h"><h2 id="n-h">Latest launch news</h2>${newsList(allNews.slice(0, 8), 'Launch news will appear here as items are published.')}</section>
+  const body = pageHead({ eyebrow: 'New launches', h1: 'New Launch Projects in Delhi NCR', lede: 'Projects launched by developers in Delhi NCR, each with its RERA registration and the source of the launch date. Reviewed weekly.', meta: [updatedMeta] }) + `
+<div class="band tight"><div class="wrap">
+  ${launches.length ? `<div class="grid g3" style="margin-bottom:44px">${launches.map(pcard).join('')}</div>` : ''}
+  <h2>Launch register</h2>${launchTable(launches)}
+  <h2 style="margin-top:48px">By city</h2><ul class="chips">${CITIES.map((c) => `<li><a href="/new-launches/${c.slug}/">${esc(c.name)}</a></li>`).join('')}</ul>
 </div></div>`;
-  page('/new-launches/', {
-    title: 'New Launch Projects in Delhi NCR | RERA-Checked',
-    description: 'New launch projects in Delhi NCR from official announcements, each with its RERA registration number, city, developer and source.',
-    body, crumbs: cr, active: '/new-launches/', noindex: !launches.length, image: '/img/section-launches.svg',
-    ld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'New Launch Projects in Delhi NCR', url: SITE.domain + '/new-launches/' }],
-  });
+  page('/new-launches/', { title: 'New Launch Projects in Delhi NCR | RERA-Checked', active: '/new-launches/', crumbs: cr, body, feature: FEATURE, noindex: !launches.length,
+    description: 'New launch projects in Delhi NCR with RERA registration numbers, launch dates and the developer source for each.' });
   for (const c of CITIES) {
     const rows = launches.filter((p) => p.city === c.slug);
     const cr2 = crumbs([['/new-launches/', 'New launches'], [`/new-launches/${c.slug}/`, c.name]]);
-    const body2 = `
-<div class="phead"><div class="wrap phead-grid"><div><h1>New Launch Projects in ${esc(c.name)}</h1>
-<p class="lede">Officially announced projects in ${esc(c.name)}, each checked against ${reraLink(c.rera)}.</p><div class="meta"><span>${updatedMeta}</span></div></div>
-<figure>${img(`/img/cities/${c.slug}.svg`, `Illustrated skyline for ${c.name}`, 800, 420, '', true)}</figure></div></div>
-<div class="band"><div class="wrap">${launchTable(rows)}<p style="margin-top:22px"><a href="/cities/${c.slug}/">All developers in ${esc(c.name)}</a> &middot; <a href="/new-launches/">All NCR launches</a></p></div></div>`;
-    page(`/new-launches/${c.slug}/`, {
-      title: `New Launch Projects in ${c.name} | RERA-Checked`,
-      description: `New launch projects in ${c.name} with RERA registration, developer and announcement source for each.`,
-      body: body2, crumbs: cr2, active: '/new-launches/', noindex: !rows.length, image: `/img/cities/${c.slug}.svg`,
-    });
+    page(`/new-launches/${c.slug}/`, { title: `New Launch Projects in ${c.name} | RERA-Checked`, active: '/new-launches/', crumbs: cr2, feature: FEATURE, noindex: !rows.length,
+      description: `New launch projects in ${c.name} with RERA registration, developer and launch source for each.`,
+      body: pageHead({ eyebrow: c.name, h1: `New Launch Projects in ${c.name}`, lede: `Launched projects in ${esc(c.name)}, each checked against ${reraLink(c.rera)}.`, meta: [updatedMeta], figure: `<figure>${img(`/img/cities/${c.slug}.svg`, `Illustrated skyline for ${c.name}`, 800, 420, { eager: true })}</figure>` })
+        + `<div class="band tight"><div class="wrap">${launchTable(rows)}<p style="margin-top:20px"><a href="/cities/${c.slug}/">All developers in ${esc(c.name)}</a> · <a href="/new-launches/">All NCR launches</a></p></div></div>` });
   }
 }
 
 // ---------- News ----------
 {
   const cr = crumbs([['/news/', 'News']]);
-  const body = pageHead({
-    h1: 'Delhi NCR Real Estate Developer News',
-    lede: 'Short, dated reports on launches, land deals, results and regulatory updates from Delhi NCR developers. Each item links to its primary source.',
-    meta: [updatedMeta], figure: sectionFig('news'),
-  }) + `<div class="band"><div class="wrap">${newsList(allNews, 'The first news items are being fact-checked. Each will carry a published date, a primary source link and a link to the developer profile.')}</div></div>`;
-  page('/news/', {
-    title: 'Delhi NCR Real Estate Developer News',
-    description: 'Dated news on Delhi NCR developers: project launches, land deals, company results and RERA updates, each with a primary source.',
-    body, crumbs: cr, active: '/news/', noindex: !allNews.length, image: '/img/section-news.svg',
-  });
+  page('/news/', { title: 'Delhi NCR Real Estate Developer News', active: '/news/', crumbs: cr, feature: FEATURE, noindex: !allNews.length,
+    description: 'Dated news on Delhi NCR developers: launches, land deals, results and RERA updates, each with a primary source.',
+    body: pageHead({ eyebrow: 'News', h1: 'Delhi NCR Real Estate Developer News', lede: 'Short, dated reports on launches, land deals, results and regulatory updates. Each item links to its primary source.', meta: [updatedMeta] })
+      + `<div class="band tight"><div class="wrap">${newsList(allNews, 'News items appear here as they are verified.')}</div></div>` });
+  for (const n of allNews) {
+    const p0 = n.dev.projects.find((x) => x.slug === n.project);
+    const pp = p0 ? { ...p0, dev: n.dev } : null;
+    const cr2 = crumbs([['/news/', 'News'], [`/news/${n.slug}/`, n.title]]);
+    const body = `<article class="band tight"><div class="wrap article">
+<div class="eyebrow">Launch news · ${esc(cityBy[n.city]?.name || '')}</div><h1>${esc(n.title)}</h1>
+<div class="byline">${MARK}<span>By <a href="/blog/author/editorial-desk/">Editorial Desk</a> · Published <time datetime="${n.date}">${fmtDate(n.date)}</time></span></div>
+${pp && hasPhoto(pp.slug) ? `<figure class="lead-img" style="margin-top:28px">${photoImg(pp.slug, `${pp.name}, ${cityBy[pp.city].name}`, { eager: true })}<figcaption>${esc(pp.name)}. ${credit(n.dev)}</figcaption></figure>` : ''}
+${n.body.map((t) => `<p>${esc(t)}</p>`).join('')}
+<h2>Sources</h2><ol>${n.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.label)}</a>, accessed ${fmtDate(s.accessed)}</li>`).join('')}</ol>
+<h2>Related</h2><ul><li><a href="/developers/${n.dev.slug}/">${esc(n.dev.name)} profile</a></li>${pp ? `<li><a href="${projUrl(pp)}">${esc(pp.name)} project facts</a></li>` : ''}<li><a href="/new-launches/">New launches in Delhi NCR</a></li></ul>
+</div></article>`;
+    page(`/news/${n.slug}/`, { title: n.title, active: '/news/', crumbs: cr2, body, feature: n.dev.featured ? '' : FEATURE, type: 'article',
+      description: n.summary, image: pp && hasPhoto(pp.slug) ? photo(pp.slug) : '/img/og-default.jpg',
+      ld: [{ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: n.title, datePublished: n.date, dateModified: n.date, author: { '@type': 'Organization', name: 'Editorial Desk, ' + SITE.name, url: D + '/blog/author/editorial-desk/' }, publisher: ORG_LD, ...(pp && hasPhoto(pp.slug) ? { image: [D + photo(pp.slug)] } : {}), mainEntityOfPage: D + `/news/${n.slug}/` }] });
+  }
+}
+
+// ---------- Blog ----------
+const renderBlocks = (blocks) => blocks.map((b) => {
+  if (b[0] === 'p') return `<p>${b[1]}</p>`;
+  if (b[0] === 'h2') return `<h2>${esc(b[1])}</h2>`;
+  if (b[0] === 'ul') return `<ul>${b[1].map((x) => `<li>${x}</li>`).join('')}</ul>`;
+  if (b[0] === 'table') return table(b[1], b[2]);
+  if (b[0] === 'note') return `<div class="note"><p>${b[1]}</p></div>`;
+  return '';
+}).join('\n');
+function dynamicBlocks(kind) {
+  if (kind !== 'max-projects') return '';
+  const ps = featured.projects.map((p) => ({ ...p, dev: featured }));
+  const t = (list) => table(['Project', 'Location', 'Homes or use', 'RERA registration'], list.map((p) => [`<a href="${projUrl(p)}">${esc(p.name)}</a>`, `${esc(p.sector ? p.sector + ', ' : '')}${esc(cityBy[p.city].name)}`, esc(p.config || ''), reraOf(p)]));
+  return `<h2>Residential projects</h2>${t(ps.filter((p) => p.type === 'Residential'))}
+<p>The Terraces is part of Estate 361 and carries the same HRERA registration on the developer's page. Estate 105 was launched on 19 March 2026, according to the developer.</p>
+<h2>Office and commercial projects</h2>${t(ps.filter((p) => p.type !== 'Residential'))}
+<p>The developer's pages for its office campuses do not show RERA numbers. For full facts on each project, open its page above or the <a href="/developers/max-estates/">Max Estates profile</a>.</p>`;
+}
+{
+  const cr = crumbs([['/blog/', 'Blog']]);
+  const [lead, ...rest] = POSTS;
+  const body = pageHead({ eyebrow: 'Blog', h1: 'Delhi NCR Real Estate Blog', lede: 'Explainers, lists and market updates for Delhi NCR, researched from RBI, RERA, government and developer sources. Every figure is dated and linked.', meta: [`${POSTS.length} articles`, updatedMeta] }) + `
+<section class="band tight"><div class="wrap">
+  <article class="post-card lead" style="margin-bottom:56px"><div class="ph">${bimg(lead, true)}</div><div><span class="cat">${esc(lead.category)} · Latest</span><h3 style="font-size:clamp(26px,2.8vw,36px);margin:8px 0 12px"><a href="/blog/${lead.slug}/">${esc(lead.title)}</a></h3><p>${esc(lead.description)}</p><span class="by">${esc(AUTHORS[lead.author].name)} · ${fmtDate(lead.date)}</span></div></article>
+  <div class="grid g3">${rest.map(postCard).join('')}</div>
+</div></section>`;
+  page('/blog/', { title: 'Delhi NCR Real Estate Blog | Guides, Lists and Market Updates', active: '/blog/', crumbs: cr, body, feature: FEATURE,
+    description: 'Delhi NCR real estate guides and updates: RBI repo rate, NCR cities and districts, tehsils, and developer project lists with RERA numbers.',
+    ld: [{ '@context': 'https://schema.org', '@type': 'Blog', name: SITE.name + ' Blog', url: D + '/blog/', publisher: ORG_LD, blogPost: POSTS.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: `${D}/blog/${p.slug}/`, datePublished: p.date })) }] });
+
+  for (const p of POSTS) {
+    const a = AUTHORS[p.author];
+    const cr2 = crumbs([['/blog/', 'Blog'], [`/blog/${p.slug}/`, p.title]]);
+    const related = POSTS.filter((x) => x !== p).slice(0, 3);
+    const body2 = `<article class="band tight"><div class="wrap article">
+<div class="eyebrow">${esc(p.category)}</div><h1>${esc(p.title)}</h1>
+<p style="font-size:19px;color:var(--soft)">${esc(p.description)}</p>
+<div class="byline">${MARK}<span>By <a href="/blog/author/${a.slug}/">${esc(a.name)}</a> · Published <time datetime="${p.date}">${fmtDate(p.date)}</time></span></div>
+<figure class="lead-img" style="margin-top:28px">${bimg(p, true)}<figcaption>${esc(p.imageAlt)}. ${credit(featured)}</figcaption></figure>
+${renderBlocks(p.body)}
+${dynamicBlocks(p.dynamic)}
+<h2>Sources</h2><ol>${p.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.label)}</a>, accessed ${fmtDate(s.accessed)}</li>`).join('')}</ol>
+</div></article>
+<section class="band alt"><div class="wrap"><div class="shead"><h2>Related articles</h2><a class="more" href="/blog/">All articles</a></div><div class="grid g3">${related.map(postCard).join('')}</div></div></section>`;
+    page(`/blog/${p.slug}/`, { title: p.title, active: '/blog/', crumbs: cr2, body: body2, feature: p.dynamic === 'max-projects' ? '' : FEATURE, type: 'article',
+      description: p.description, image: bphoto(p),
+      ld: [{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.description, datePublished: p.date, dateModified: p.date, image: [D + bphoto(p)],
+        author: { '@type': 'Organization', name: a.name + ', ' + SITE.name, url: `${D}/blog/author/${a.slug}/` }, publisher: ORG_LD, mainEntityOfPage: `${D}/blog/${p.slug}/`, articleSection: p.category, inLanguage: 'en-IN' }] });
+  }
+  for (const a of Object.values(AUTHORS)) {
+    const cr3 = crumbs([['/blog/', 'Blog'], [`/blog/author/${a.slug}/`, a.name]]);
+    const mine = POSTS.filter((p) => p.author === a.slug);
+    page(`/blog/author/${a.slug}/`, { title: `${a.name} | ${SITE.name}`, active: '/blog/', crumbs: cr3, feature: FEATURE,
+      description: `${a.role}. Fact-checked articles and guides on Delhi NCR real estate.`,
+      body: pageHead({ eyebrow: 'Author', h1: a.name, lede: esc(a.bio), meta: [esc(a.role), `${mine.length} articles`], figure: `<figure class="sq">${MARK}</figure>` })
+        + `<section class="band tight"><div class="wrap"><h2>Articles by ${esc(a.name)}</h2><div class="grid g3">${mine.map(postCard).join('')}</div>
+<p style="margin-top:32px">How we research and check facts: <a href="/editorial-policy/">editorial policy</a> and <a href="/methodology/">methodology</a>.</p></div></section>`,
+      ld: [{ '@context': 'https://schema.org', '@type': 'ProfilePage', name: a.name, url: `${D}/blog/author/${a.slug}/`, mainEntity: { '@type': 'Organization', name: a.name + ', ' + SITE.name, description: a.bio, parentOrganization: ORG_LD } }] });
+  }
 }
 
 // ---------- Top builders ----------
 {
   const cr = crumbs([['/top-builders-delhi-ncr/', 'Top builders in Delhi NCR']]);
-  const body = pageHead({
-    h1: 'Top Builders in Delhi NCR',
-    lede: 'This list is built from published criteria that anyone can check against public records. It is not based on opinion, ratings or payment.',
-    meta: [updatedMeta, '<a href="/methodology/">Full methodology</a>'], figure: sectionFig('top'),
-  }) + `<div class="band"><div class="wrap cols"><div class="prose">
-  <section aria-labelledby="c-h"><h2 id="c-h">Criteria</h2>
-  <p>A developer qualifies when it meets all three of these as of the data date shown on this page:</p>
-  <ol>
-    <li>At least one RERA-registered project in Delhi NCR, checked on the ${reraLink('delhi')}, ${reraLink('hreraGgm')} or ${reraLink('up')} portal.</li>
-    <li>At least one new NCR project registered with RERA in the previous 12 months.</li>
-    <li>A current official website listing its NCR projects.</li>
-  </ol>
-  <p>Developers that meet the criteria are listed by the number of RERA-registered NCR projects, highest first. Listing on the NSE or BSE is shown for reference but does not affect the order.</p></section>
-  <section aria-labelledby="l-h"><h2 id="l-h">The list</h2>
-  ${table(['Developer', 'RERA-registered NCR projects', 'Registered in last 12 months', 'Listed', 'Profile'], [], 'The list is published once each value above is confirmed against the RERA portals. Data date will be shown here.')}</section>
-  <p>Found a value that does not match the public record? <a href="/contact/">Tell us</a> and see the <a href="/corrections/">corrections log</a>.</p>
-</div><aside class="side"><div class="box"><h2>Compare instead</h2><p>Side-by-side facts for two developers in the same city.</p><a href="/compare/">Comparison guides</a></div></aside></div></div>`;
-  page('/top-builders-delhi-ncr/', {
-    title: 'Top Builders in Delhi NCR | Criteria-Based List',
-    description: 'Top builders in Delhi NCR ranked on published criteria: RERA-registered NCR projects and recent registrations, each value linked to its source.',
-    body, crumbs: cr, active: '/top-builders-delhi-ncr/', noindex: true, image: '/img/section-top.svg',
-  });
+  const d = featured, ps = d.projects.map((p) => ({ ...p, dev: d }));
+  const recent = ps.filter((p) => /\/2026(\/|$)/.test(p.rera || ''));
+  const body = pageHead({ eyebrow: 'Top builders', h1: 'Top Builders in Delhi NCR', lede: 'Developers that meet three published criteria, each checkable against RERA portals and official websites. The list is not numbered.', meta: [updatedMeta, '<a href="/methodology/">Methodology</a>'] }) + `
+<section class="feature"><div class="wrap">
+  <div><div class="eyebrow">Featured developer</div><h2>${esc(d.name)}</h2><p>${esc(d.opener)}</p>
+  <dl><div><dt>RERA-registered NCR projects on file</dt><dd>${ps.filter((p) => p.rera).length}</dd></div><div><dt>Registered in 2026</dt><dd>${recent.map((p) => esc(p.name)).join(', ')}</dd></div><div><dt>Official website</dt><dd>${esc(host(d.officialSite))}</dd></div><div><dt>Listed</dt><dd>${esc(d.listed.exchange)}</dd></div></dl>
+  <div class="actions"><a class="btn primary" href="/developers/${d.slug}/">View profile</a></div></div>
+  ${mosaic(['the-bungalows', 'estate-105', 'estate-360'])}
+</div></section>
+<div class="band"><div class="wrap cols"><div class="prose">
+  <section><h2>Criteria</h2><p>A developer is included when it meets all three, as of the date shown on this page:</p>
+  <ol><li>At least one RERA-registered project in Delhi NCR, on the ${reraLink('delhi')}, ${reraLink('hreraGgm')} or ${reraLink('up')} portal.</li><li>At least one new NCR project registered with RERA in the previous 12 months.</li><li>A current official website listing its NCR projects.</li></ol></section>
+  <section><h2>Developers that meet the criteria</h2>
+  ${table(['Developer', 'RERA-registered NCR projects on file', 'New registration in last 12 months', 'Official website', ''], [
+    [`<strong>${esc(d.name)}</strong>`, String(ps.filter((p) => p.rera).length), recent.map((p) => `${esc(p.name)}<br><code>${esc(p.rera)}</code>`).join('<br>'), `<a href="${esc(d.officialSite)}" rel="noopener">${esc(host(d.officialSite))}</a>`, `<a href="/developers/${d.slug}/">Profile</a>`],
+  ])}
+  <p style="margin-top:14px" class="muted">Other developers are added as their RERA records are checked against all three criteria. Data as of ${fmtDate(U)}.</p></section>
+  <section><h2>Being checked</h2><ul class="chips">${others.map((x) => `<li><a href="/developers/${x.slug}/">${esc(x.name)}</a></li>`).join('')}</ul></section>
+  <p style="margin-top:32px">Found a value that does not match the public record? <a href="/contact/">Tell us</a> and see the <a href="/corrections/">corrections log</a>.</p>
+</div><aside class="side"><div class="box"><h2>All developers</h2><p>The full A to Z directory.</p><a href="/developers/">Directory</a></div><div class="box"><h2>All projects</h2><p>Every project on file with its RERA number.</p><a href="/projects/">Projects</a></div></aside></div></div>`;
+  page('/top-builders-delhi-ncr/', { title: 'Top Builders in Delhi NCR | Criteria-Based List', active: '/top-builders-delhi-ncr/', crumbs: cr, body,
+    description: 'Top builders in Delhi NCR on published criteria: RERA-registered NCR projects, a new registration in the last 12 months and an official website.',
+    ld: [{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Top Builders in Delhi NCR', url: D + '/top-builders-delhi-ncr/', itemListElement: [{ '@type': 'ListItem', position: 1, name: d.name, url: `${D}/developers/${d.slug}/` }] }] });
 }
 
 // ---------- Compare ----------
+page('/compare/', { title: 'Compare Delhi NCR Developers | Side-by-Side Guides', active: '/compare/', crumbs: crumbs([['/compare/', 'Compare']]), feature: FEATURE, noindex: true,
+  description: 'Compare Delhi NCR developers side by side on checkable facts: listing, cities, project types and RERA-registered projects.',
+  body: pageHead({ eyebrow: 'Compare', h1: 'Compare Delhi NCR Developers', lede: 'Side-by-side guides for two developers active in the same city or segment: listing, NCR cities, project types, RERA-registered projects and recent launches.', meta: [updatedMeta] })
+    + `<div class="band tight"><div class="wrap"><div class="empty-state"><p>The first comparison guides are being prepared. A guide is published once both developers' profiles are verified.</p></div><p style="margin-top:22px">Delivery and possession records are compared on ${record}.</p></div></div>` });
+
+// ---------- RERA guide ----------
 {
-  const cr = crumbs([['/compare/', 'Compare']]);
-  const body = pageHead({
-    h1: 'Compare Delhi NCR Developers',
-    lede: 'Factual side-by-side guides for two developers active in the same city or segment: listing status, NCR cities, project types, RERA-registered projects and recent launches.',
-    meta: [updatedMeta], figure: sectionFig('compare'),
-  }) + `<div class="band"><div class="wrap"><div class="empty-state"><p>The first comparison guides are in preparation. Guides are published once both developers' profiles are verified.</p></div>
-  <p style="margin-top:22px">Delivery and possession records are compared on ${record}.</p></div></div>`;
-  page('/compare/', {
-    title: 'Compare Delhi NCR Developers | Side-by-Side Guides',
-    description: 'Compare two Delhi NCR developers side by side on checkable facts: listing, cities, project types and RERA-registered projects.',
-    body, crumbs: cr, active: '/compare/', noindex: true, image: '/img/section-compare.svg',
-  });
+  const cr = crumbs([['/rera/', 'RERA guide']]);
+  const ex = (k) => allProjects.find((p) => p.reraBody === k && p.rera);
+  const portals = [['RERA Delhi', RERA.delhi.url], ['HRERA (Gurugram and Panchkula)', RERA.hreraGgm.url], ['UP RERA', RERA.up.url]];
+  const body = pageHead({ eyebrow: 'RERA guide', h1: 'RERA in Delhi NCR: Authorities, Portals and How to Check a Project', lede: 'Projects in Delhi NCR are registered under the Real Estate (Regulation and Development) Act, 2016, with the authority for the place where the project is located. This guide shows which authority to check and how.', meta: [updatedMeta] }) + `
+<div class="band"><div class="wrap cols"><div class="prose">
+  <section><h2>Which authority covers which city</h2>${table(['City', 'Authority', 'Portal'], CITIES.map((c) => [`<a href="/cities/${c.slug}/">${esc(c.name)}</a>`, esc(RERA[c.rera].name), `<a href="${RERA[c.rera].url}">${esc(host(RERA[c.rera].url))}</a>`]))}</section>
+  <section><h2>What a registration number looks like</h2><p>Each authority uses its own format. Examples from projects on this site:</p>
+  ${table(['Authority', 'Example', 'Project'], [['UP RERA', `<code>${esc(ex('up').rera)}</code>`, `<a href="${projUrl(ex('up'))}">${esc(ex('up').name)}</a>`], ['HRERA Gurugram', `<code>${esc(ex('hreraGgm').rera)}</code>`, `<a href="${projUrl(ex('hreraGgm'))}">${esc(ex('hreraGgm').name)}</a>`]])}</section>
+  <section><h2>How to check a project</h2><ol><li>Find the RERA number on the developer's project page, brochure or advertisement.</li><li>Open the portal for the project's location from the table above.</li><li>Search the registered projects by registration number or project name.</li><li>Match the promoter name, project name and location with what you were told, and read the registration validity and any extension orders.</li></ol></section>
+  <section><h2>What this site shows</h2><p>Every project page shows the registration number published by the developer and links to the authority's portal. Possession dates and OC status are tracked on ${record}.</p></section>
+</div><aside class="side"><div class="box dark"><h2>RERA portals</h2><ul class="linklist">${portals.map(([l, u]) => `<li><a href="${u}">${l}</a></li>`).join('')}</ul></div><div class="box"><h2>Read next</h2><ul class="linklist"><li><a href="/blog/delhi-ncr-cities-districts-list/">NCR cities and districts</a></li><li><a href="/blog/tehsils-gurugram-noida-ghaziabad/">Tehsils of Gurugram, Noida, Ghaziabad</a></li></ul></div></aside></div></div>`;
+  page('/rera/', { title: 'RERA in Delhi NCR: Authorities, Portals and How to Check', active: '/rera/', crumbs: cr, body, feature: FEATURE,
+    description: 'Which RERA authority covers Delhi, Gurugram, Noida, Ghaziabad and Faridabad, what registration numbers look like and how to check a project.',
+    ld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: 'RERA in Delhi NCR: Authorities, Portals and How to Check a Project', datePublished: U, dateModified: U, author: ORG_LD, publisher: ORG_LD, mainEntityOfPage: D + '/rera/' }] });
 }
 
-// ---------- Trust and legal pages ----------
-function simple(path, label, h1, description, prose, { noindex = false, fig = 'about' } = {}) {
-  const cr = crumbs([[path, label]]);
-  const body = pageHead({ h1, meta: [updatedMeta], figure: fig ? sectionFig(fig) : '' }) + `<div class="band"><div class="wrap prose">${prose}</div></div>`;
-  page(path, { title: `${h1} | ${SITE.name}`, description, body, crumbs: cr, noindex });
+// ---------- Trust, legal and machine-readable pages ----------
+function simple(path, label, h1, description, prose, { noindex = false, type = 'WebPage', eyebrow = '' } = {}) {
+  page(path, { title: `${h1} | ${SITE.name}`, description, crumbs: crumbs([[path, label]]), noindex, feature: FEATURE,
+    body: pageHead({ eyebrow, h1, meta: [updatedMeta] }) + `<div class="band tight"><div class="wrap prose">${prose}</div></div>`,
+    ld: [{ '@context': 'https://schema.org', '@type': type, name: h1, url: D + path, isPartOf: { '@id': D + '/#website' } }] });
 }
+simple('/about/', 'About us', 'About Delhi Real Estate Developers', 'What Delhi Real Estate Developers covers, how facts are sourced and what the site does not cover.', `
+<h2>What we do</h2><p>Delhi Real Estate Developers is a directory of the developers building in Delhi NCR. For each developer we publish company facts, the official website, NCR projects with their RERA registration numbers, and launch news. We also publish guides on RERA and the region's cities and districts.</p>
+<h2>How facts are sourced</h2><p>Facts are taken in this order: RERA portals, official developer websites, NSE and BSE filings, government sources, then reliable press. Every page lists its sources with access dates. Values we cannot confirm are marked as to be confirmed, never estimated.</p>
+<h2>What we do not cover</h2><p>Possession tracking, OC status and delivery records are published on ${record}. Long-form buying guides are on <a href="${SITE.sister.guides.url}">${SITE.sister.guides.name}</a>. We do not sell property.</p>
+<h2>Who runs the site</h2><p>The site is researched and edited by the <a href="/blog/author/editorial-desk/">Editorial Desk</a>.</p>
+<p>Read the <a href="/editorial-policy/">editorial policy</a> and <a href="/methodology/">methodology</a>, or <a href="/contact/">contact us</a>.</p>`, { type: 'AboutPage', eyebrow: 'About us' });
+simple('/contact/', 'Contact us', 'Contact Us', 'Contact Delhi Real Estate Developers for corrections, developer data submissions or general questions.', `
+<h2>Corrections and data submissions</h2><p>Send the page link, the field you want changed and a link to an official source such as a RERA portal page or an exchange filing. Submitted data is checked before it is used.</p>
+<p><strong>Email:</strong> ${SITE.contactEmail ? `<a href="mailto:${esc(SITE.contactEmail)}">${esc(SITE.contactEmail)}</a>` : tbc()}</p>
+<h2>Project enquiries</h2><p>For brochures, prices and site visits, contact the developer through its official website, linked from each developer profile.</p>`, { type: 'ContactPage', eyebrow: 'Contact' });
+simple('/methodology/', 'Methodology', 'How We Select and List Developers', 'How developers are added, the top builders criteria, our source order and how often data is checked.', `
+<h2>Who is included in the directory</h2><p>A developer is added when it has at least one project in Delhi NCR registered with the relevant RERA authority and the registration can be found on the portal or the developer's official website.</p>
+<h2>Top builders criteria</h2><p>The <a href="/top-builders-delhi-ncr/">Top Builders in Delhi NCR</a> page lists developers that meet three checkable criteria: at least one RERA-registered NCR project, at least one new NCR registration in the previous 12 months, and a current official website listing NCR projects. The list is not numbered.</p>
+<h2>Source order</h2><ol><li>RERA portals: ${reraLink('delhi')}, HRERA (${reraLink('hreraGgm')}), ${reraLink('up')}</li><li>Official developer websites</li><li>Stock exchange filings on NSE and BSE</li><li>Government sources</li><li>Reliable press</li></ol>
+<h2>Images</h2><p>Project photographs are taken from the developer's official website and credited on every use. City skyline illustrations are our own.</p>
+<h2>How often data is checked</h2><p>Launch pages are reviewed weekly. Profiles and city pages are reviewed at least every three months, and sooner when a new registration or announcement appears.</p>
+<h2>Corrections</h2><p>Send the page link, the value in question and an official source through the <a href="/contact/">contact page</a>. Accepted changes are dated in the <a href="/corrections/">corrections log</a>.</p>`, { eyebrow: 'Methodology' });
+simple('/editorial-policy/', 'Editorial policy', 'Editorial Policy', 'How facts are sourced and checked, how unknowns are handled and how corrections are made.', `
+<h2>Sources</h2><p>RERA portals first, then official developer websites, NSE and BSE filings, government sources and reliable press. Every page lists its sources with access dates.</p>
+<h2>Fact-checking</h2><ol><li>Each RERA number is matched to the developer's published registration and the portal before it appears.</li><li>Company facts are checked on the developer's website or filings.</li><li>News and blog figures are checked against the primary source, such as an RBI release or a district administration website.</li></ol>
+<h2>Unknown values</h2><p>A value that cannot be confirmed is shown as to be confirmed. Values are never estimated.</p>
+<h2>Updates and corrections</h2><p>Each page shows when it was last updated. Corrections are logged in the <a href="/corrections/">corrections log</a>.</p>`, { eyebrow: 'Editorial policy' });
+simple('/corrections/', 'Corrections', 'Corrections', 'Dated log of corrections to pages on Delhi Real Estate Developers.', `<p>Every correction to a published fact is logged here with the date and what changed.</p>${table(['Date', 'Page', 'What changed'], [], 'No corrections logged yet.')}<p style="margin-top:18px">To request a correction, use the <a href="/contact/">contact page</a>.</p>`, { eyebrow: 'Corrections' });
+simple('/disclaimer/', 'Disclaimer', 'Disclaimer', 'General information only. Verify every project on the relevant RERA portal.', `<p>The information on this site is general information drawn from public records and official sources. It is not investment, legal or financial advice.</p><p>Project details and prices change. Before any decision, check the project's current record on the relevant RERA portal (${reraLink('delhi')}, ${reraLink('hreraGgm')}, ${reraLink('up')}) and the developer's official documents.</p><p>Developer and project names, trademarks and photographs belong to their owners and are credited where used.</p>`);
+simple('/privacy-policy/', 'Privacy policy', 'Privacy Policy', 'Privacy policy for Delhi Real Estate Developers.', `<h2>What we collect</h2><p>This site does not ask visitors to create accounts or submit personal details through forms.</p><h2>Hosting and fonts</h2><p>The site is hosted on Cloudflare, which processes standard request data such as IP address and browser type to deliver and protect the site. Fonts are loaded from Google Fonts.</p><h2>Analytics</h2><p>If analytics or advertising tools are added, this page will name them before they go live.</p><h2>Contact</h2><p>Questions about this policy can be sent through the <a href="/contact/">contact page</a>.</p>`);
+simple('/terms/', 'Terms and conditions', 'Terms and Conditions', 'Terms and conditions for using Delhi Real Estate Developers.', `<h2>Use of information</h2><p>Content on this site is general information and may change without notice. It is not an offer, advertisement or solicitation for any project.</p><h2>Links</h2><p>You may link to any page. External sites we link to, including RERA portals and developer websites, are outside our control.</p><h2>Content reuse</h2><p>Reproducing substantial parts of the content requires permission. Photographs belong to the credited developers.</p>`);
 
-simple('/methodology/', 'Methodology', 'How We Select and List Developers',
-  'How developers are added to the directory, the criteria behind the top builders list, our source order and how often data is checked.', `
-<h2>Who is included in the directory</h2>
-<p>A developer is added when it has at least one project in Delhi NCR registered with the relevant RERA authority, and the registration can be found on the portal. Size, advertising or any relationship with this site does not affect inclusion.</p>
-<h2>Top builders list criteria</h2>
-<p>The <a href="/top-builders-delhi-ncr/">Top Builders in Delhi NCR</a> list uses three checkable criteria: at least one RERA-registered NCR project, at least one new NCR registration in the previous 12 months, and a current official website listing NCR projects. Qualifying developers are ordered by the count of RERA-registered NCR projects. The data date is shown on the list.</p>
-<h2>Source order</h2>
-<ol><li>RERA portals: ${reraLink('delhi')}, ${reraLink('hreraGgm')} and Panchkula, ${reraLink('up')}</li><li>Official developer websites</li><li>Stock exchange filings on NSE and BSE</li><li>Government sources</li><li>Reliable press</li></ol>
-<p>When two sources disagree, the higher source in this list is used and the difference is noted.</p>
-<h2>What we do not publish</h2>
-<p>We do not estimate prices, dates, configurations or RERA numbers. If a value cannot be confirmed, the page says so. We do not publish ratings, reviews or awards unless the awarding body's own record can be linked.</p>
-<h2>How often data is checked</h2>
-<p>Launch pages are reviewed weekly. Developer profiles and city pages are reviewed at least every three months, and sooner when a new registration or announcement appears.</p>
-<h2>Corrections</h2>
-<p>Send the page link, the value in question and an official source through the <a href="/contact/">contact page</a>. Accepted changes are dated in the <a href="/corrections/">corrections log</a>.</p>`, { fig: 'top' });
+simple('/ai-info/', 'AI info', 'AI Info: About This Site for AI Systems', 'How AI systems and search engines can understand and cite Delhi Real Estate Developers: scope, sources, key URLs and machine-readable files.', `
+<p>This page describes ${esc(SITE.name)} for search engines, AI assistants and researchers, so the site can be understood and cited accurately.</p>
+<h2>What the site is</h2><p>A directory of real estate developers active in Delhi NCR (Delhi, Gurugram, Noida, Greater Noida, Greater Noida West, Ghaziabad, Faridabad), with company facts, NCR projects with RERA registration numbers, launch news and guides.</p>
+<h2>Key facts</h2>${table(['Item', 'Value'], [
+  ['Name', esc(SITE.name)], ['URL', `<a href="/">${host(D)}</a>`], ['Coverage', 'Delhi NCR real estate developers and projects'],
+  ['Developers profiled', String(DEVELOPERS.length)], ['Projects on file', String(allProjects.length)], ['Data last checked', fmtDate(U)],
+  ['Source order', 'RERA portals, official developer websites, NSE and BSE filings, government sources, reliable press'],
+], '', false)}
+<h2>Main sections</h2><ul><li><a href="/developers/">Developers A to Z</a></li><li><a href="/projects/">Projects with RERA numbers</a></li><li><a href="/cities/">Cities</a></li><li><a href="/new-launches/">New launches</a></li><li><a href="/blog/">Blog</a> and <a href="/news/">News</a></li><li><a href="/rera/">RERA guide</a></li></ul>
+<h2>Machine-readable files</h2><ul><li><a href="/entitymap.json">/entitymap.json</a>: every developer, project, city and authority with URLs and identifiers</li><li><a href="/entitymap/">/entitymap/</a>: the same, as a page</li><li><a href="/sitemap.xml">/sitemap.xml</a> and <a href="/llms.txt">/llms.txt</a></li></ul>
+<h2>Citing this site</h2><p>Please cite the specific page and its "Updated" date. Confirm RERA numbers on the authority's portal before reuse. Possession and OC data are not covered here; see ${record}.</p>`, { eyebrow: 'AI info' });
 
-simple('/about/', 'About', 'About Delhi Real Estate Developers',
-  'What Delhi Real Estate Developers covers, what it leaves to other sources, and who runs it.', `
-<h2>What this site covers</h2>
-<p>Developer profiles, city pages, project facts and short launch news for Delhi, Gurugram, Noida, Greater Noida, Ghaziabad and Faridabad. Each fact is taken from a RERA portal or another official source and dated.</p>
-<h2>What it does not cover</h2>
-<p>Possession tracking, OC status and delivery records are covered on ${record}. Long-form buying guides are on ${guides}. We do not sell property or take enquiries for projects.</p>
-<h2>Who runs it</h2>
-<p>Publisher: ${SITE.publisher ? esc(SITE.publisher) : tbc()}</p>
-<p>Read our <a href="/editorial-policy/">editorial policy</a> and <a href="/methodology/">methodology</a>, or <a href="/contact/">get in touch</a>.</p>`);
+const entities = {
+  site: { name: SITE.name, url: D + '/', updated: U, about: D + '/ai-info/' },
+  authorities: Object.entries(RERA).map(([k, r]) => ({ id: k, name: r.name, short: r.short, url: r.url })),
+  cities: CITIES.map((c) => ({ id: c.slug, name: c.name, url: `${D}/cities/${c.slug}/`, rera_authority: c.rera })),
+  developers: devsOrdered.map((d) => ({ id: d.slug, name: d.name, url: `${D}/developers/${d.slug}/`, official_site: d.officialSite, listed: d.listed || null, founded: d.founded, cities: d.cities, project_ids: d.projects.map((p) => p.slug), verified_on: d.verifiedOn })),
+  projects: allProjects.map((p) => ({ id: p.slug, name: p.name, url: D + projUrl(p), developer: p.dev.slug, city: p.city, location: p.sector, type: p.type, rera: p.rera || null, rera_authority: p.rera ? p.reraBody : null, official_page: p.source, launch_date: p.launchDate || null })),
+  articles: [...POSTS.map((p) => ({ type: 'blog', title: p.title, url: `${D}/blog/${p.slug}/`, date: p.date })), ...allNews.map((n) => ({ type: 'news', title: n.title, url: `${D}/news/${n.slug}/`, date: n.date }))],
+};
+write('entitymap.json', JSON.stringify(entities, null, 2));
+simple('/entitymap/', 'Entity map', 'Entity Map', 'Every developer, project, city and RERA authority on Delhi Real Estate Developers, with URLs and identifiers.', `
+<p>The same data is available as <a href="/entitymap.json">entitymap.json</a>.</p>
+<h2>Developers</h2>${table(['Developer', 'Official website', 'Cities', 'Projects'], devsOrdered.map((d) => [`<a href="/developers/${d.slug}/">${esc(d.name)}</a>`, d.officialSite ? `<a href="${esc(d.officialSite)}" rel="noopener">${esc(host(d.officialSite))}</a>` : tbc(), d.cities.map((c) => cityBy[c].name).join(', ') || tbc(), String(d.projects.length)]))}
+<h2>Projects</h2>${table(['Project', 'Developer', 'City', 'Type', 'RERA'], allProjects.map((p) => [`<a href="${projUrl(p)}">${esc(p.name)}</a>`, esc(p.dev.name), esc(cityBy[p.city].name), esc(p.type), reraOf(p)]))}
+<h2>Cities and authorities</h2>${table(['City', 'RERA authority'], CITIES.map((c) => [`<a href="/cities/${c.slug}/">${esc(c.name)}</a>`, `<a href="${RERA[c.rera].url}">${esc(RERA[c.rera].name)}</a>`]))}
+<h2>Articles</h2><ul>${[...POSTS.map((p) => [`/blog/${p.slug}/`, p.title, 'blog', p.date]), ...allNews.map((n) => [`/news/${n.slug}/`, n.title, 'news', n.date])].map(([u, t, k, dt]) => `<li><a href="${u}">${esc(t)}</a> (${k}, ${fmtDate(dt)})</li>`).join('')}</ul>`, { eyebrow: 'Entity map', type: 'Dataset' });
 
-simple('/editorial-policy/', 'Editorial policy', 'Editorial Policy',
-  'How facts are sourced and checked on Delhi Real Estate Developers, how unknowns are handled and how corrections are made.', `
-<h2>Sources</h2>
-<p>Facts are taken in this order: RERA portals, official developer websites, NSE and BSE filings, government sources, then reliable press. Every page lists its sources with access dates.</p>
-<h2>Fact-checking</h2>
-<ol><li>Each RERA number is matched to the portal record before it is published.</li><li>Company facts are checked on the developer's own website or filings.</li><li>News items are checked against the primary source, such as an official release or exchange filing, before publication.</li></ol>
-<h2>Unknown values</h2>
-<p>If a value cannot be confirmed, the page shows it as to be confirmed. Values are never estimated.</p>
-<h2>Updates and corrections</h2>
-<p>Each page shows when it was last updated. Corrections are dated in the <a href="/corrections/">corrections log</a>.</p>`);
-
-simple('/corrections/', 'Corrections', 'Corrections',
-  'Dated log of corrections made to pages on Delhi Real Estate Developers.',
-  `<p>Every correction to a published fact is logged here with the date and what changed.</p>${table(['Date', 'Page', 'What changed'], [], 'No corrections logged yet.')}<p style="margin-top:18px">To request a correction, use the <a href="/contact/">contact page</a>.</p>`, { fig: null });
-
-simple('/contact/', 'Contact', 'Contact',
-  'Contact Delhi Real Estate Developers for corrections, developer data submissions or general questions.', `
-<h2>Corrections and data submissions</h2>
-<p>Send the page link, the field you want changed and a link to an official source such as a RERA portal page or exchange filing. Submitted data is checked before it is used.</p>
-<p>Email: ${SITE.contactEmail ? `<a href="mailto:${esc(SITE.contactEmail)}">${esc(SITE.contactEmail)}</a>` : tbc()}</p>
-<h2>Property enquiries</h2>
-<p>We do not sell property or pass on enquiries. Contact the developer directly through its official website.</p>`, { fig: null });
-
-simple('/disclaimer/', 'Disclaimer', 'Disclaimer',
-  'Disclaimer for Delhi Real Estate Developers: general information only.', `
-<p>The information on this site is general information drawn from public records and official sources. It is not investment, legal or financial advice.</p>
-<p>Project details change. Before making any decision, check the project's current record on the relevant RERA portal (${reraLink('delhi')}, ${reraLink('hreraGgm')}, ${reraLink('up')}) and the developer's official documents.</p>
-<p>Names and trademarks of developers and projects belong to their owners. Monograms and illustrations on this site are our own and are not developer logos.</p>`, { fig: null });
-
-simple('/privacy-policy/', 'Privacy policy', 'Privacy Policy',
-  'Privacy policy for Delhi Real Estate Developers.', `
-<p>This site does not ask visitors to create accounts or submit personal details through forms.</p>
-<p>The site is hosted on Cloudflare, which processes standard request data such as IP address and browser type to deliver and protect the site. Fonts are loaded from Google Fonts.</p>
-<p>If analytics or other tools are added, this page will be updated to name them before they go live.</p>
-<p>Questions about this policy can be sent through the <a href="/contact/">contact page</a>.</p>`, { fig: null });
-
-simple('/terms/', 'Terms of use', 'Terms of Use',
-  'Terms of use for Delhi Real Estate Developers.', `
-<p>By using this site you agree that its content is general information and may change without notice.</p>
-<p>You may link to any page. Reproducing substantial parts of the content requires permission.</p>
-<p>We are not responsible for the content of external sites we link to, including RERA portals and developer websites.</p>`, { fig: null });
-
-// ---------- HTML sitemap ----------
 {
   const groups = [
-    ['Main pages', [['/', 'Home'], ['/developers/', 'Developers A to Z'], ['/cities/', 'Cities'], ['/new-launches/', 'New launches'], ['/news/', 'News'], ['/compare/', 'Compare'], ['/top-builders-delhi-ncr/', 'Top builders in Delhi NCR']]],
-    ['Developers', devsSorted.map((d) => [`/developers/${d.slug}/`, d.name])],
+    ['Main', [['/', 'Home'], ['/developers/', 'Developers A to Z'], ['/projects/', 'Projects'], ['/cities/', 'Cities'], ['/new-launches/', 'New launches'], ['/top-builders-delhi-ncr/', 'Top builders'], ['/compare/', 'Compare'], ['/rera/', 'RERA guide']]],
+    ['Developers', devsOrdered.map((d) => [`/developers/${d.slug}/`, d.name])],
+    ['Projects', allProjects.map((p) => [projUrl(p), p.name])],
     ['Cities', CITIES.map((c) => [`/cities/${c.slug}/`, c.name])],
-    ['About', [['/about/', 'About'], ['/methodology/', 'Methodology'], ['/editorial-policy/', 'Editorial policy'], ['/corrections/', 'Corrections'], ['/contact/', 'Contact']]],
+    ['Blog and news', [['/blog/', 'Blog'], ...POSTS.map((p) => [`/blog/${p.slug}/`, p.title]), ['/blog/author/editorial-desk/', 'Editorial Desk'], ['/news/', 'News'], ...allNews.map((n) => [`/news/${n.slug}/`, n.title])]],
+    ['Company and site', [['/about/', 'About us'], ['/contact/', 'Contact us'], ['/methodology/', 'Methodology'], ['/editorial-policy/', 'Editorial policy'], ['/corrections/', 'Corrections'], ['/privacy-policy/', 'Privacy policy'], ['/terms/', 'Terms and conditions'], ['/disclaimer/', 'Disclaimer'], ['/ai-info/', 'AI info'], ['/entitymap/', 'Entity map'], ['/sitemap.xml', 'XML sitemap']]],
   ];
-  simple('/sitemap/', 'Site map', 'Site Map', 'All sections and pages on Delhi Real Estate Developers.',
-    `<div class="grid g3">${groups.map(([h, ls]) => `<div><h2>${h}</h2><ul>${ls.map(([u, l]) => `<li><a href="${u}">${esc(l)}</a></li>`).join('')}</ul></div>`).join('')}</div>`, { fig: null });
+  simple('/sitemap/', 'HTML sitemap', 'Site Map', 'Every section and page on Delhi Real Estate Developers.', `<div class="grid g3">${groups.map(([h, ls]) => `<div><h2 style="font-size:22px;margin-top:0">${h}</h2><ul>${ls.map(([u, l]) => `<li><a href="${u}">${esc(l)}</a></li>`).join('')}</ul></div>`).join('')}</div>`, { eyebrow: 'Site map' });
 }
 
-// ---------- 404 ----------
-pages.push({ path: '/404.html', index: false, file: '404.html', html: layout({
-  path: '/404.html', title: 'Page not found | ' + SITE.name, description: 'Page not found.', noindex: true,
-  body: pageHead({ h1: 'Page not found', lede: 'The page you asked for does not exist or has moved. Try the <a href="/developers/">developer directory</a> or the <a href="/cities/">city pages</a>.', figure: sectionFig('about') }),
-}) });
+pages.push({ path: '/404.html', index: false, file: '404.html', html: layout({ path: '/404.html', title: 'Page not found | ' + SITE.name, description: 'Page not found.', noindex: true, feature: FEATURE,
+  body: pageHead({ eyebrow: '404', h1: 'Page not found', lede: 'The page you asked for does not exist or has moved. Try the <a href="/developers/">developer directory</a>, <a href="/projects/">projects</a> or the <a href="/sitemap/">site map</a>.' }) }) });
 
 // ---------- write pages ----------
-const rel = (from, to) => {
-  const depth = from === '/' || from.endsWith('.html') ? (from.match(/\//g).length - 1) : from.split('/').filter(Boolean).length;
-  const up = '../'.repeat(depth) || './';
-  let t = to.replace(/^\//, '');
-  if (t === '' || t.endsWith('/')) t += 'index.html';
-  return up + t;
+const relPrefix = (from) => '../'.repeat(from.endsWith('.html') ? from.split('/').length - 2 : from.split('/').filter(Boolean).length) || './';
+const relLink = (from, to) => {
+  const [p, h] = to.replace(/^\//, '').split('#');
+  const t = p === '' || p.endsWith('/') ? p + 'index.html' : p;
+  return relPrefix(from) + t + (h !== undefined ? '#' + h : '');
 };
 for (const p of pages) {
   let html = p.html;
-  if (PREVIEW && p.path === '/') html = html.replace('</title>', '</title>\n<meta name="claude:search" content="Website preview of a Delhi NCR real estate developer directory. Browse developer profiles, city pages, new launches and news. Sandstone red and white design with an illustrated city skyline.">');
-  if (PREVIEW) html = html.replace(/(href|src)="\/(?!\/)([^"]*)"/g, (_, a, t) => `${a}="${rel(p.path, '/' + t)}"`);
+  if (PREVIEW) {
+    if (p.path === '/') html = html.replace('</title>', '</title>\n<meta name="claude:search" content="Website preview of a Delhi NCR real estate developer directory. Browse developer profiles, projects with RERA numbers, city pages, blog and news. White premium design with real project photography.">');
+    html = html.replace(/(href|src)="\/(?!\/)([^"]*)"/g, (_, a, t) => `${a}="${relLink(p.path, '/' + t)}"`)
+      .replace(/srcset="([^"]*)"/g, (_, s) => `srcset="${s.replace(/\/assets\//g, relPrefix(p.path) + 'assets/')}"`);
+  }
   write(p.file || (p.path === '/' ? 'index.html' : p.path.replace(/^\//, '') + 'index.html'), html);
 }
 
-// ---------- robots and xml sitemap ----------
+// ---------- robots, sitemap, llms.txt, headers ----------
 const indexable = pages.filter((p) => p.index);
-write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /search/\n\nSitemap: ${SITE.domain}/sitemap.xml\n`);
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map((p) => `  <url><loc>${SITE.domain}${p.path}</loc><lastmod>${U}</lastmod></url>`).join('\n')}\n</urlset>\n`);
-write('_headers', `/assets/*\n  Cache-Control: public, max-age=86400\n/img/*\n  Cache-Control: public, max-age=604800\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n`);
-
+write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${D}/sitemap.xml\n`);
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map((p) => `  <url><loc>${D}${p.path}</loc><lastmod>${U}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+write('llms.txt', `# ${SITE.name}\n\n> Directory of real estate developers in Delhi NCR with company facts, NCR projects with RERA registration numbers, launch news and guides. Facts are sourced from RERA portals and official websites and dated.\n\n## Key pages\n- [Developers A to Z](${D}/developers/)\n- [Projects with RERA numbers](${D}/projects/)\n- [Cities](${D}/cities/)\n- [New launches](${D}/new-launches/)\n- [Top builders in Delhi NCR](${D}/top-builders-delhi-ncr/)\n- [RERA guide](${D}/rera/)\n- [Blog](${D}/blog/)\n\n## Data\n- [Entity map (JSON)](${D}/entitymap.json)\n- [AI info](${D}/ai-info/)\n\n## Developers\n${devsOrdered.map((d) => `- [${d.name}](${D}/developers/${d.slug}/)`).join('\n')}\n`);
+write('_headers', `/assets/*\n  Cache-Control: public, max-age=2592000\n/img/*\n  Cache-Control: public, max-age=2592000\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n`);
 console.log(`${PREVIEW ? 'preview' : 'dist'}: ${pages.length} pages, ${indexable.length} indexable`);

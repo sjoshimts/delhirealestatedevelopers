@@ -1,22 +1,19 @@
 # delhirealestatedevelopers.in
 
-Static, server-rendered site. Every page is plain HTML with its own H1, facts and an image in the initial HTML. No client-side JavaScript.
+Static, server-rendered site for Cloudflare Workers. Every page is plain HTML with its own H1, facts, image and JSON-LD schema. No client-side JavaScript.
 
-## Build and deploy (Cloudflare Workers)
-1. Install Node 18+.
-2. `npm run build` writes the site to `dist/`.
-3. `npx wrangler login` once, then `npm run deploy`.
-4. In Cloudflare: Workers & Pages > delhirealestatedevelopers > Settings > Domains & Routes > add `delhirealestatedevelopers.in`.
+## Cloudflare Workers Builds (connected to this repo)
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- Output: `dist/` (configured in `wrangler.jsonc`)
+Every push to `main` rebuilds and redeploys. Add the custom domain under Workers & Pages > delhirealestatedevelopers > Settings > Domains & Routes.
 
-`npm run preview` writes `preview/` with relative links, for opening the files directly.
+## Editing content
+- `data/developers.mjs`: developers and projects. Fields left `null` show as "To be confirmed". Only fill a field after checking it on a RERA portal, the official site or an exchange filing, and add the source.
+- `data/blog.mjs`: blog posts and authors.
+- `data/cities.mjs`, `data/site.mjs`: cities, RERA authorities, contact email.
+- `assets/photos/`: project photos (`{project}-1.webp`, `{project}-2.webp`, plus `-sm` 800px versions).
 
-## Adding facts
-All content comes from `data/`:
-- `data/developers.mjs`: one entry per developer. Fields left `null` show as "To be confirmed". Fill a field only after checking it on the RERA portal, the official site or an exchange filing, and add the source to `sources`.
-- `data/cities.mjs`: cities and their RERA authority.
-- `data/site.mjs`: contact email and publisher (both empty until confirmed).
-
-## Indexing rules built in
-- A developer profile is `noindex` until it has at least one verified project.
-- City pages (except Delhi), launch pages, news hub, compare hub and the top builders list stay `noindex` until they have real entries.
-- `sitemap.xml` lists only indexable pages and rebuilds on every build.
+## Built-in SEO
+- XML sitemap, HTML sitemap, robots.txt, llms.txt, /ai-info/, /entitymap/ and /entitymap.json are generated on every build.
+- Pages without verified data are `noindex` until data is added.
