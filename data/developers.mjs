@@ -118,3 +118,113 @@ const LOGOS = { 'birla-estates': [421, 200], dlf: [520, 187], 'emaar-india': [51
   m3m: [406, 200], 'max-estates': [418, 200], 'signature-global': [520, 135], sobha: [172, 200], 'tata-realty': [298, 16] };
 for (const d of DEVELOPERS) if (LOGOS[d.slug]) d.logo = { src: `/assets/logos/${d.slug}.webp`, w: LOGOS[d.slug][0], h: LOGOS[d.slug][1] };
 
+
+// Company details taken from each developer's own website on the date shown. Figures and claims are the
+// developer's own statements and are labelled that way on the page. Nothing here is estimated.
+const PROFILES = {
+  'max-estates': {
+    tagline: 'Work Well and Live Well',
+    purpose: 'Enhance quality of life through spaces we create.',
+    parent: 'Max Group',
+    legalName: 'Max Estates Limited',
+    about: [
+      'Max Estates Limited is the real estate arm of Max Group, the business group founded by Analjit Singh whose other interests include life insurance and senior care. The company was set up in 2016 and builds Grade A commercial and residential developments in Delhi NCR.',
+      'Its stated approach is wellness real estate: buildings planned around fresh air, water quality, green design, safety and community, under the philosophy it calls Work Well for offices and Live Well for homes. The company says all of its buildings have been developed with green building strategies and hold LEED or IGBC certification.',
+    ],
+    segments: [
+      ['Commercial: Work Well', 'Grade A office campuses for lease: Max Towers and Max Square in Noida, Max Square Two on the Noida-Greater Noida Expressway, Max House in Okhla, New Delhi, and Max District on Golf Course Extension Road, Gurugram.'],
+      ['Residential: Live Well', 'Homes in Noida (Estate 128, Estate 105, Max One) and on Dwarka Expressway and Sector 59 in Gurugram (Estate 360, Estate 361, The Terraces, The Bungalows).'],
+      ['Outside Delhi NCR', '222 Rajpur in Dehradun, a community of 22 villas next to the Malsi forest, which the company describes as its first boutique development.'],
+    ],
+    milestones: [
+      ['2016 to 2018', 'Company set up. 222 Rajpur in Dehradun launched as its first development.'],
+      ['2018 to 2021', 'Strategy narrowed to one region, Delhi NCR, with commercial real estate as the lead asset class. Max Towers and Max House completed and fully leased, according to the company.'],
+      ['2022 onwards', 'Land parcels acquired across Delhi NCR in several asset classes, and residential launches in Noida and Gurugram.'],
+    ],
+    leadership: [
+      ['Analjit Singh', 'Founder and Chairman, Max Group; Chairman, Max Estates'],
+      ['Sahil Vachani', 'Vice Chairman and Managing Director, Max Estates Limited'],
+      ['Niten Malhan', 'Independent Director'],
+      ['Jillian Leigh Moo-Young', 'Non-Executive Director'],
+    ],
+    values: [['Sevabhav', 'A culture of service and helpfulness.'], ['Excellence', 'Bringing in experts to deliver the best solution.'], ['Credibility', 'Words matched by actions.']],
+    philosophy: ['Empathetic hospitality', 'Environmental harmony', 'Generosity of space and time', 'Intentional design', 'Inclusivity', 'Peace of mind', 'Belonging', 'Sustainability'],
+    awards: [
+      ['Excellence in Sustainable and Wellness-Focused Real Estate', 'ET NOW Realty Awards', '2026'],
+      ['Iconic Brand of India', 'ET Edge Iconic Brands of India', '2026'],
+      ['Commercial Project of the Year: Max Square', 'GRI Awards Real Estate India', '2025'],
+      ['International Safety Award: Max Towers and Max House', 'British Safety Council', '2025'],
+      ['High-end Residential Project of the Year: Estate 360', 'ET Realty Awards', '2025'],
+      ['Real Estate Company of the Year, North', 'Construction Week', '2024'],
+      ['Commercial Project of the Year: Max House', 'RICS', '2024'],
+    ],
+    sources: [
+      { label: 'About Max Estates', url: 'https://maxestates.in/about' },
+      { label: 'Leadership team', url: 'https://maxestates.in/leadership-team' },
+      { label: 'Our philosophy', url: 'https://maxestates.in/our-philosophy' },
+      { label: 'Sustainability', url: 'https://maxestates.in/sustainability' },
+    ],
+  },
+  dlf: {
+    about: ['DLF was founded in 1946 by Chaudhary Raghvendra Singh. Its website says it developed 22 urban colonies in Delhi between 1950 and 1964 and today has property across 15 states and 24 cities. It works in homes, offices, retail and hospitality.'],
+    segments: [['Business lines', 'Homes, offices, retail and hospitality, as listed on its website.']],
+    leadership: [['Rajiv Singh', 'Chairman'], ['Dr. Kushal Pal Singh', 'Chairman Emeritus']],
+    founded: '1946',
+    sources: [{ label: 'DLF: About us', url: 'https://dlf.in/about-us' }],
+  },
+  m3m: {
+    about: ['M3M India was founded in 2010 and is based in Gurugram, with its corporate office at M3M International Financial Center on Golf Course Road (Extension). Its website lists residential, retail, office, serviced apartment and leasing businesses, and states 43 completed projects covering 20 million sq. ft.'],
+    segments: [['Business lines', 'Residential, retail, offices, serviced apartments, leasing and master development, as listed on its website.']],
+    leadership: [['Basant Bansal', 'Founder Chairman'], ['Roop Bansal', 'Promoter'], ['Pankaj Bansal', 'Promoter']],
+    founded: '2010', hq: '41st Floor, Tower 1, M3M International Financial Center, Golf Course Road (Extn.), Gurugram',
+    sources: [{ label: 'M3M India: About us', url: 'https://m3mindia.com/about-us.php' }],
+  },
+  'godrej-properties': {
+    tagline: 'Crafting Joy',
+    about: ['Godrej Properties is the real estate company of the Godrej Group. Its website describes its purpose as crafting joy, lists residential, commercial and plotted developments, and names Delhi, Gurugram, Noida, Greater Noida, Sonipat and Faridabad among its locations.'],
+    segments: [['Business lines', 'Residential, commercial and plotted developments.']],
+    sources: [{ label: 'Godrej Properties: About', url: 'https://www.godrejproperties.com/know-us/about' }],
+  },
+  'tata-realty': {
+    purpose: 'Inspiring progress by building spaces responsibly and nurturing communities.',
+    parent: 'Tata Sons',
+    about: ['Tata Realty and Infrastructure was set up in 2007 and is a wholly owned subsidiary of Tata Sons. It mainly develops commercial real estate, with Intellion as its office brand. In Gurugram its website lists Intellion Park and Intellion Edge.'],
+    segments: [['Business lines', 'Commercial offices under the Intellion brand, and selected residential projects outside NCR.']],
+    founded: '2007',
+    sources: [{ label: 'Tata Realty: About us', url: 'https://tatarealty.in/about-us' }],
+  },
+  lodha: {
+    about: ['Lodha is a Mumbai-origin developer with a stated legacy of more than 40 years. Its website lists residential and commercial businesses, including offices, retail and industrial parks, and names Delhi NCR among its markets alongside London, Mumbai, Pune and Bengaluru.'],
+    segments: [['Business lines', 'Residential, offices, retail, industrial and logistics parks, and hospitality.']],
+    sources: [{ label: 'Lodha: Our story', url: 'https://www.lodhagroup.com/our-story' }],
+  },
+  sobha: {
+    about: ['Sobha Limited was founded in 1995 by PNC Menon and is listed on the BSE and NSE. It builds residential, commercial and contracting projects. In Delhi NCR its website lists projects in Gurugram, including Sobha City, International City, Sobha Altus and Sobha Crescent, and in Greater Noida, including Sobha Aurum and Sobha Rivana.'],
+    segments: [['Business lines', 'Residential, commercial and contracting, with in-house manufacturing.']],
+    founded: '1995', listed: { exchange: 'NSE and BSE', symbol: null },
+    leadership: [['PNC Menon', 'Founder']],
+    sources: [{ label: 'Sobha: company information', url: 'https://sobha.com/llms.txt' }],
+  },
+  'emaar-india': {
+    parent: 'Emaar Properties PJSC',
+    about: ['Emaar India Limited is part of the Dubai-based Emaar group. Its website describes three areas of work, residential, commercial and lifestyle, and lists Gurugram projects including Emaar Business District, Palm Hills, Marbella, Emerald Hills, Gurgaon Greens and Urban Ascent.'],
+    segments: [['Business lines', 'Residential and commercial, each listed as ongoing and completed.']],
+    sources: [{ label: 'Emaar India', url: 'https://in.emaar.com/en/' }],
+  },
+  'tata-housing': {
+    about: ['Tata Housing is a Tata group residential developer. Its website lists Gurgaon Gateway, La Vida, Primanti and Raisina Residency in Gurugram, and New Haven in Bahadurgarh.'],
+    leadership: [['Dr. Praveer Sinha', 'Chairman'], ['Gaurav Jain', 'CEO and Managing Director']],
+    sources: [{ label: 'Tata Housing: Board of directors', url: 'https://www.tatahousing.com/board-of-directors' }],
+  },
+};
+for (const d of DEVELOPERS) {
+  const p = PROFILES[d.slug]; if (!p) continue;
+  const { founded, hq, listed, sources = [], ...rest } = p;
+  d.profile = rest;
+  if (founded && !d.founded) d.founded = founded;
+  if (hq && !d.hq) d.hq = hq;
+  if (listed && !d.listed) d.listed = listed;
+  const have = new Set(d.sources.map((s) => s.url));
+  for (const s of sources) if (!have.has(s.url)) d.sources.push({ ...s, accessed: '2026-12-09' });
+  if (!d.verifiedOn) d.verifiedOn = '2026-12-09';
+}
