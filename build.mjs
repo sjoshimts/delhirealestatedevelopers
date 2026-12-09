@@ -611,7 +611,7 @@ for (const p of pages) {
   let html = p.html;
   if (PREVIEW) {
     if (p.path === '/') html = html.replace('</title>', '</title>\n<meta name="claude:search" content="Website preview of a Delhi NCR real estate developer directory. Browse developer profiles, projects with RERA numbers, city pages, blog and news. White premium design with real project photography.">');
-    html = html.replace(/(href|src)="\/(?!\/)([^"]*)"/g, (_, a, t) => `${a}="${relLink(p.path, '/' + t)}"`)
+    html = html.replace(/(href|src|action)="\/(?!\/)([^"]*)"/g, (_, a, t) => `${a}="${relLink(p.path, '/' + t)}"`)
       .replace(/srcset="([^"]*)"/g, (_, s) => `srcset="${s.replace(/\/assets\//g, relPrefix(p.path) + 'assets/')}"`);
   }
   write(p.file || (p.path === '/' ? 'index.html' : p.path.replace(/^\//, '') + 'index.html'), html);
