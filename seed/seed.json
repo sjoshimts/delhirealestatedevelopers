@@ -337,6 +337,16 @@
      "type": "string"
     },
     {
+     "slug": "seo_title",
+     "label": "SEO title (leave empty to generate, about 60 characters)",
+     "type": "string"
+    },
+    {
+     "slug": "seo_description",
+     "label": "Meta description (leave empty to generate, about 155 characters)",
+     "type": "text"
+    },
+    {
      "slug": "hide",
      "label": "Hide this developer from the site",
      "type": "boolean"
@@ -473,6 +483,16 @@
      "slug": "checked_on",
      "label": "Checked on (YYYY-MM-DD)",
      "type": "string"
+    },
+    {
+     "slug": "seo_title",
+     "label": "SEO title (leave empty to generate, about 60 characters)",
+     "type": "string"
+    },
+    {
+     "slug": "seo_description",
+     "label": "Meta description (leave empty to generate, about 155 characters)",
+     "type": "text"
     },
     {
      "slug": "hide",
@@ -1453,6 +1473,8 @@
       }
      ],
      "verified_on": "2026-12-09",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -1511,6 +1533,8 @@
       }
      ],
      "verified_on": "2026-12-09",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -1560,6 +1584,8 @@
       }
      ],
      "verified_on": "2026-12-09",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -1610,6 +1636,8 @@
       }
      ],
      "verified_on": "2026-12-09",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -1738,6 +1766,8 @@
       }
      ],
      "verified_on": "2026-12-10",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -1779,6 +1809,8 @@
       }
      ],
      "verified_on": "2026-12-09",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -1838,6 +1870,8 @@
       }
      ],
      "verified_on": "2026-12-09",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -1875,6 +1909,8 @@
       }
      ],
      "verified_on": "2026-12-09",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -1912,6 +1948,8 @@
       }
      ],
      "verified_on": "2026-12-09",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -1965,6 +2003,8 @@
       }
      ],
      "verified_on": "2026-12-10",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -2014,6 +2054,8 @@
       }
      ],
      "verified_on": "2026-12-09",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -2097,6 +2139,8 @@
       }
      ],
      "verified_on": "2026-12-10",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -2145,6 +2189,8 @@
       }
      ],
      "verified_on": "2026-12-10",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -2184,6 +2230,8 @@
       }
      ],
      "verified_on": "2026-12-10",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -2223,6 +2271,8 @@
       }
      ],
      "verified_on": "2026-12-10",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    }
@@ -2265,6 +2315,8 @@
       }
      ],
      "checked_on": "",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -2305,6 +2357,8 @@
       }
      ],
      "checked_on": "",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -2337,6 +2391,8 @@
       }
      ],
      "checked_on": "",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -2369,6 +2425,8 @@
       }
      ],
      "checked_on": "",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -2397,6 +2455,8 @@
       }
      ],
      "checked_on": "",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -2420,6 +2480,8 @@
      "official_page": "https://maxestates.in/residential-projects/gurgaon/the-terraces",
      "details": [],
      "checked_on": "",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -2436,22 +2498,40 @@
      "rera_number": "RC/REP/HARERA/GGM/1099/831/2026/71",
      "rera_authority": "hreraGgm",
      "rera_record_url": "",
-     "homes_or_use": "4 and 4.5 bedroom townhouses and penthouses",
-     "price_text": "",
-     "price_as_of": "",
-     "launch_date": "",
+     "homes_or_use": "4 and 4.5 bedroom residences, townhouses and penthouses",
+     "price_text": "From ₹15 Cr",
+     "price_as_of": "2026-12-10",
+     "launch_date": "2026-11-15",
      "official_page": "https://maxestates.in/residential-projects/gurgaon/the-bungalows",
      "details": [
       {
        "label": "Homes",
-       "value": "243"
+       "value": "243 across two towers"
       },
       {
        "label": "Site",
-       "value": "About 7.25 acres"
+       "value": "About 7.25 acres, near Golf Course Extension Road"
+      },
+      {
+       "label": "RERA registration dated",
+       "value": "6 November 2026"
+      },
+      {
+       "label": "Open space",
+       "value": "5.4 acres, as stated by the developer"
+      },
+      {
+       "label": "Phase 1",
+       "value": "All 131 homes sold, per the company (23 November 2026)"
+      },
+      {
+       "label": "Design team",
+       "value": "Morphogenesis (architecture), Craig Kaplan Architects (design advisors), Oracles Landscape, Studio IAAD (interiors)"
       }
      ],
      "checked_on": "",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -2484,6 +2564,8 @@
       }
      ],
      "checked_on": "",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -2512,6 +2594,8 @@
       }
      ],
      "checked_on": "",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -2540,6 +2624,8 @@
       }
      ],
      "checked_on": "",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -2572,6 +2658,8 @@
       }
      ],
      "checked_on": "",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -2595,6 +2683,8 @@
      "official_page": "https://maxestates.in/commercial-projects/gurugram/max-district",
      "details": [],
      "checked_on": "",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -2631,6 +2721,8 @@
       }
      ],
      "checked_on": "2026-12-10",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -2651,7 +2743,7 @@
      "price_text": "",
      "price_as_of": "",
      "launch_date": "",
-     "official_page": "",
+     "official_page": "https://www.godrejproperties.com/gurugram/residential/godrej-sora",
      "details": [
       {
        "label": "Promoter (as registered)",
@@ -2667,6 +2759,8 @@
       }
      ],
      "checked_on": "2026-12-10",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -2687,7 +2781,7 @@
      "price_text": "",
      "price_as_of": "",
      "launch_date": "",
-     "official_page": "",
+     "official_page": "https://godrejproperties.com/gurugram/residential/godrej-samaris",
      "details": [
       {
        "label": "Promoter (as registered)",
@@ -2703,6 +2797,8 @@
       }
      ],
      "checked_on": "2026-12-10",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -2735,6 +2831,8 @@
       }
      ],
      "checked_on": "2026-12-10",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -2767,6 +2865,8 @@
       }
      ],
      "checked_on": "2026-12-10",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -2803,6 +2903,8 @@
       }
      ],
      "checked_on": "2026-12-10",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -2823,7 +2925,7 @@
      "price_text": "",
      "price_as_of": "",
      "launch_date": "",
-     "official_page": "",
+     "official_page": "https://www.sobha.com/delhi-ncr/sobha-aranya-flats-sector-80-karma-lakelands/",
      "details": [
       {
        "label": "Promoter (as registered)",
@@ -2835,6 +2937,8 @@
       }
      ],
      "checked_on": "2026-12-10",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -2855,7 +2959,7 @@
      "price_text": "",
      "price_as_of": "",
      "launch_date": "",
-     "official_page": "",
+     "official_page": "https://www.sobha.com/delhi-ncr/sobha-crescent-sector-63a-gurgaon/",
      "details": [
       {
        "label": "Promoter (as registered)",
@@ -2867,6 +2971,8 @@
       }
      ],
      "checked_on": "2026-12-10",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -2883,11 +2989,11 @@
      "rera_number": "GGM/914/646/2025/17",
      "rera_authority": "hreraGgm",
      "rera_record_url": "https://haryanarera.gov.in/view_project/searchprojectDetail/3235",
-     "homes_or_use": "",
-     "price_text": "",
-     "price_as_of": "",
+     "homes_or_use": "4 bedroom residences",
+     "price_text": "From ₹11.96 Cr, excluding GST and charges",
+     "price_as_of": "2026-12-10",
      "launch_date": "",
-     "official_page": "",
+     "official_page": "https://birlaestates.com/birla-arika-gurugram",
      "details": [
       {
        "label": "Promoter (as registered)",
@@ -2896,9 +3002,15 @@
       {
        "label": "Registration dated",
        "value": "20 February 2025"
+      },
+      {
+       "label": "Land",
+       "value": "About 13.275 acres, as stated by the developer"
       }
      ],
      "checked_on": "2026-12-10",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -2931,6 +3043,8 @@
       }
      ],
      "checked_on": "2026-12-10",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -2963,6 +3077,8 @@
       }
      ],
      "checked_on": "2026-12-10",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -2995,6 +3111,8 @@
       }
      ],
      "checked_on": "2026-12-10",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -3027,6 +3145,8 @@
       }
      ],
      "checked_on": "2026-12-10",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -3063,6 +3183,8 @@
       }
      ],
      "checked_on": "2026-12-10",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -3095,6 +3217,8 @@
       }
      ],
      "checked_on": "2026-12-10",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -3127,6 +3251,8 @@
       }
      ],
      "checked_on": "2026-12-10",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    },
@@ -3159,6 +3285,8 @@
       }
      ],
      "checked_on": "2026-12-10",
+     "seo_title": "",
+     "seo_description": "",
      "hide": false
     }
    }

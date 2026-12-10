@@ -33,6 +33,8 @@ export const SEED_COLLECTIONS = [
       f('cities', 'Cities active in Delhi NCR', 'multiSelect', { validation: { options: CITY_SLUGS } }),
       rep('sources', 'Sources', [sub('label', 'Label'), sub('url', 'Link', 'url'), sub('accessed', 'Checked on (YYYY-MM-DD)')]),
       f('verified_on', 'Facts checked on (YYYY-MM-DD)', 'string'),
+      f('seo_title', 'SEO title (leave empty to generate, about 60 characters)', 'string'),
+      f('seo_description', 'Meta description (leave empty to generate, about 155 characters)', 'text'),
       f('hide', 'Hide this developer from the site', 'boolean'),
     ] },
   { slug: 'projects', label: 'Projects', labelSingular: 'Project', urlPattern: '/projects/{slug}/', supports: ['drafts', 'revisions', 'search'],
@@ -52,6 +54,8 @@ export const SEED_COLLECTIONS = [
       f('official_page', 'Official project page', 'url'),
       rep('details', 'More facts', [sub('label', 'Label'), sub('value', 'Value')]),
       f('checked_on', 'Checked on (YYYY-MM-DD)', 'string'),
+      f('seo_title', 'SEO title (leave empty to generate, about 60 characters)', 'string'),
+      f('seo_description', 'Meta description (leave empty to generate, about 155 characters)', 'text'),
       f('hide', 'Hide this project from the site', 'boolean'),
     ] },
 ];
@@ -66,13 +70,13 @@ export function seedEntries(developers) {
       founded: d.founded || '', headquarters: d.hq || '', listed_on: d.listed ? d.listed.exchange : d.listed === false ? 'Not listed' : '', stock_symbol: d.listed?.symbol || '',
       opener: d.opener || '', about: (p.about || []).join('\n\n'), business_lines: pairs(p.segments, 'title', 'detail'), leadership: pairs(p.leadership, 'name', 'role'),
       milestones: pairs(p.milestones, 'period', 'event'), awards: pairs(p.awards, 'award', 'by', 'year'), cities: d.cities,
-      sources: d.sources.map((s) => ({ label: s.label, url: s.url, accessed: s.accessed || '' })), verified_on: d.verifiedOn || '', hide: false } };
+      sources: d.sources.map((s) => ({ label: s.label, url: s.url, accessed: s.accessed || '' })), verified_on: d.verifiedOn || '', seo_title: d.seoTitle || '', seo_description: d.seoDescription || '', hide: false } };
   });
   const projects = developers.flatMap((d) => d.projects.map((p) => ({ id: `project-${p.slug}`, slug: p.slug, status: 'published', data: {
     title: p.name, developer: d.slug, city: p.city, sector: p.sector || '', project_type: p.type, rera_number: p.rera || '', rera_authority: p.rera ? p.reraBody : '',
     rera_record_url: p.reraUrl || '', homes_or_use: p.config || '', price_text: p.price?.text || '', price_as_of: p.price?.asOf || '', launch_date: p.launchDate || '',
     official_page: p.source && !/haryanarera\.gov\.in|up-rera\.in|rera\.delhi/.test(p.source) ? p.source : '',
-    details: pairs(p.extra, 'label', 'value'), checked_on: p.checked || '', hide: false } })));
+    details: pairs(p.extra, 'label', 'value'), checked_on: p.checked || '', seo_title: p.seoTitle || '', seo_description: p.seoDescription || '', hide: false } })));
   return { developers: devs, projects };
 }
 
@@ -100,7 +104,7 @@ export function mergeDirectory(base, devEntries = [], projEntries = []) {
     }
     if ((x.hide === true || x.hide === 1) && !d.featured) { hidden.add(slug); continue; }
     set(d, 'name', name); set(d, 'officialSite', okUrl(x.official_site)); set(d, 'founded', s(x.founded)); set(d, 'hq', s(x.headquarters)); set(d, 'opener', s(x.opener));
-    set(d, 'verifiedOn', ymd(x.verified_on));
+    set(d, 'verifiedOn', ymd(x.verified_on)); set(d, 'seoTitle', s(x.seo_title)); set(d, 'seoDescription', s(x.seo_description));
     const listed = s(x.listed_on);
     if (/^not listed$/i.test(listed)) d.listed = false; else if (listed) d.listed = { exchange: listed, symbol: s(x.stock_symbol) || undefined };
     const cities = (Array.isArray(x.cities) ? x.cities : []).filter((c) => CITY_SLUGS.includes(c));
@@ -136,6 +140,7 @@ export function mergeDirectory(base, devEntries = [], projEntries = []) {
     if (s(x.rera_number)) { p.rera = s(x.rera_number); p.reraBody = RERA_KEYS.includes(s(x.rera_authority)) ? s(x.rera_authority) : p.reraBody || CITIES.find((c) => c.slug === city).rera; }
     set(p, 'reraUrl', okUrl(x.rera_record_url));
     if (s(x.price_text)) p.price = { text: s(x.price_text), asOf: ymd(x.price_as_of) || ymd(x.checked_on) || d.verifiedOn };
+    set(p, 'seoTitle', s(x.seo_title)); set(p, 'seoDescription', s(x.seo_description));
     set(p, 'launchDate', ymd(x.launch_date)); set(p, 'checked', ymd(x.checked_on));
     set(p, 'extra', rows(x.details, ['label', 'value']));
     set(p, 'source', okUrl(x.official_page));

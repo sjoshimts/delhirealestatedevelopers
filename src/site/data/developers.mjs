@@ -36,8 +36,12 @@ const maxProjects = [
     rera: 'RC/REP/HARERA/GGM/1012/744/2025/115', reraBody: 'hreraGgm', config: '1.5 and 2 bedroom homes, 2 bedroom loft',
     source: meSrc('/residential-projects/gurgaon/the-terraces') },
   { slug: 'the-bungalows', name: 'The Bungalows', city: 'gurugram', sector: 'Sector 59', type: 'Residential',
-    rera: 'RC/REP/HARERA/GGM/1099/831/2026/71', reraBody: 'hreraGgm', config: '4 and 4.5 bedroom townhouses and penthouses',
-    extra: [['Homes', '243'], ['Site', 'About 7.25 acres']],
+    rera: 'RC/REP/HARERA/GGM/1099/831/2026/71', reraBody: 'hreraGgm', config: '4 and 4.5 bedroom residences, townhouses and penthouses',
+    launchDate: '2026-11-15', launchSource: 'https://www.equitybulls.com/news/378999/max-estates-the-bungalows-reimagines-luxury-living-through-privacy-led-architect',
+    price: { text: 'From ₹15 Cr', asOf: '2026-12-10' },
+    extra: [['Homes', '243 across two towers'], ['Site', 'About 7.25 acres, near Golf Course Extension Road'], ['RERA registration dated', '6 November 2026'],
+      ['Open space', '5.4 acres, as stated by the developer'], ['Phase 1', 'All 131 homes sold, per the company (23 November 2026)'],
+      ['Design team', 'Morphogenesis (architecture), Craig Kaplan Architects (design advisors), Oracles Landscape, Studio IAAD (interiors)']],
     source: meSrc('/residential-projects/gurgaon/the-bungalows') },
   { slug: 'max-towers', name: 'Max Towers', city: 'noida', sector: 'Sector 16B', type: 'Commercial',
     config: 'Office space for lease, 21 floors', extra: [['Space', 'About 0.6 million sq. ft.'], ['Green rating', 'LEED Platinum certified']],
@@ -305,16 +309,19 @@ for (const d of DEVELOPERS) {
 // Projects of other developers, taken from their HRERA Gurugram registration pages on the date shown.
 // Only projects whose registration is approved on the portal are listed. Fields the portal does not show stay empty.
 const HR = (id) => `https://haryanarera.gov.in/view_project/searchprojectDetail/${id}`;
-const hr = (slug, name, sector, type, rera, regDate, promoter, id, extra = {}) => ({
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const iso = (t) => { const [d, m, y] = t.split(' '); return `${y}-${String(MONTHS.indexOf(m) + 1).padStart(2, '0')}-${d.padStart(2, '0')}`; };
+const hr = (slug, name, sector, type, rera, regDate, promoter, id, extra = {}) => ({ registered: iso(regDate),
   slug, name, city: 'gurugram', sector, type, rera, reraBody: 'hreraGgm', reraUrl: HR(id), config: null, checked: '2026-12-10',
   extra: [['Promoter (as registered)', promoter], ['Registration dated', regDate], ...(extra.extra || [])],
   source: extra.source || HR(id), sourceLabel: extra.sourceLabel || null,
+  ...(extra.config ? { config: extra.config } : {}), ...(extra.price ? { price: extra.price } : {}),
 });
 const MORE_PROJECTS = {
   dlf: [hr('privana-enclave', 'Privana Enclave', 'Sector 76/77', 'Residential', 'GGM/1079/811/2026/51', '23 July 2026', 'DLF Limited', 4114, { extra: [['Format', 'Residential plotted colony, Phase VII (per HRERA)']] })],
   'godrej-properties': [
-    hr('godrej-sora', 'Godrej Sora', 'Sector 53, Urban Estate II (site GH-21)', 'Residential', 'GGM/976/708/2025/79', '25 August 2025', 'Godrej Properties Limited', 3510, { extra: [['Site', 'Group housing site GH-21 (per HRERA)']] }),
-    hr('godrej-samaris', 'Godrej Samaris', 'Sector 53, Urban Estate (site GH-24)', 'Residential', 'GGM/1059/791/2026/31', '4 May 2026', 'Godrej Properties Limited', 4069, { extra: [['Site', 'Group housing site GH-24 (per HRERA)']] }),
+    hr('godrej-sora', 'Godrej Sora', 'Sector 53, Urban Estate II (site GH-21)', 'Residential', 'GGM/976/708/2025/79', '25 August 2025', 'Godrej Properties Limited', 3510, { source: 'https://www.godrejproperties.com/gurugram/residential/godrej-sora', extra: [['Site', 'Group housing site GH-21 (per HRERA)']] }),
+    hr('godrej-samaris', 'Godrej Samaris', 'Sector 53, Urban Estate (site GH-24)', 'Residential', 'GGM/1059/791/2026/31', '4 May 2026', 'Godrej Properties Limited', 4069, { source: 'https://godrejproperties.com/gurugram/residential/godrej-samaris', extra: [['Site', 'Group housing site GH-24 (per HRERA)']] }),
   ],
   'signature-global': [
     hr('sarvam-dxp-estate', 'Sarvam at DXP Estate', 'Sector 37D, Village Gadauli Kalan', 'Residential', 'GGM/1008/740/2025/111', '7 November 2025', 'Signatureglobal Homes Limited', 3750),
@@ -324,14 +331,14 @@ const MORE_PROJECTS = {
   experion: [hr('the-trillion', 'The Trillion', 'Sector 48 (plot GH3)', 'Residential', 'GGM/911/643/2025/14', '11 February 2025', 'Experion Developers Private Limited', 3155)],
   smartworld: [hr('smartworld-sky-arc', 'Smartworld Sky Arc', 'Sector 69', 'Residential', 'GGM/878/610/2024/105', '11 October 2024', 'Riverday Infrastructure Private Limited', 3075)],
   sobha: [
-    hr('sobha-aranya-phase-1', 'Sobha Aranya Phase 1', 'Sector 80, Village Naurangpur', 'Residential', 'GGM/808/540/2024/35', '1 April 2024', 'Sobha Limited', 2820),
-    hr('sobha-crescent-phase-1', 'Sobha Crescent Phase 1', 'Sector 63A, Village Behrampur', 'Residential', 'GGM/1054/786/2026/26', '3 April 2026', 'Sobha Limited', 3992),
+    hr('sobha-aranya-phase-1', 'Sobha Aranya Phase 1', 'Sector 80, Village Naurangpur', 'Residential', 'GGM/808/540/2024/35', '1 April 2024', 'Sobha Limited', 2820, { source: 'https://www.sobha.com/delhi-ncr/sobha-aranya-flats-sector-80-karma-lakelands/' }),
+    hr('sobha-crescent-phase-1', 'Sobha Crescent Phase 1', 'Sector 63A, Village Behrampur', 'Residential', 'GGM/1054/786/2026/26', '3 April 2026', 'Sobha Limited', 3992, { source: 'https://www.sobha.com/delhi-ncr/sobha-crescent-sector-63a-gurgaon/' }),
   ],
   'emaar-india': [
     hr('serenity-hills-phase-2', 'Serenity Hills Phase 2', 'Sector 86', 'Residential', 'GGM/994/726/2025/97', '16 October 2025', 'Emaar India Limited', 3690, { source: 'https://in.emaar.com/en/properties/emaar-serenity-hills/' }),
     hr('urban-ascent', 'Urban Ascent', 'Sector 112', 'Residential', 'GGM/898/630/2025/01', '8 January 2025', 'Emaar India Limited', 3218),
   ],
-  'birla-estates': [hr('birla-arika', 'Birla Arika', 'Sector 31-32A', 'Residential', 'GGM/914/646/2025/17', '20 February 2025', 'Birla Estates Private Limited', 3235)],
+  'birla-estates': [hr('birla-arika', 'Birla Arika', 'Sector 31-32A', 'Residential', 'GGM/914/646/2025/17', '20 February 2025', 'Birla Estates Private Limited', 3235, { source: 'https://birlaestates.com/birla-arika-gurugram', config: '4 bedroom residences', price: { text: 'From ₹11.96 Cr, excluding GST and charges', asOf: '2026-12-10' }, extra: [['Land', 'About 13.275 acres, as stated by the developer']] })],
   elan: [
     hr('elan-the-emperor', 'Elan The Emperor', 'Sector 106, Village Pawala Khusrupur', 'Residential', 'GGM/902/634/2025/05', '17 January 2025', 'Elan Avenue Limited', 3157, { extra: [['Licence', 'Group housing colony (per HRERA)']] }),
     hr('elan-the-statement', 'Elan The Statement', 'Sector 49', 'Residential', 'GGM/1022/754/2025/125', '12 December 2025', 'Elan Enclave Private Limited', 3720),
