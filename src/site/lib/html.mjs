@@ -80,9 +80,11 @@ ${lds}
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="logo" href="/" aria-label="${esc(SITE.name)} home">${LOGO}</a>
-  <nav class="nav" aria-label="Main">${nav}</nav>
+  <nav class="nav" id="site-nav" aria-label="Main">${nav}<a class="nav-contact" href="/contact/">Contact us</a></nav>
   <a class="cta" href="/contact/">Contact</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
 </div></header>
+<script>(function(){var h=document.querySelector('.top'),b=h&&h.querySelector('.menu-btn');if(!b)return;function set(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');document.documentElement.classList.toggle('menu-open',o)}b.addEventListener('click',function(){set(!h.classList.contains('open'))});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});h.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(){set(false)})});window.addEventListener('resize',function(){if(innerWidth>1120)set(false)})})();</script>
 ${crumbHtml}
 <main id="main">
 ${body}
