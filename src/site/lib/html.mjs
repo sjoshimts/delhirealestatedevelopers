@@ -98,6 +98,7 @@ ${feature}
       <div class="about">
         <a class="logo" href="/">${LOGO}</a>
         <p>A directory of real estate developers in Delhi NCR: who they are, what they have registered with RERA and what they are launching. Facts come from RERA portals and official sources.</p>
+        <a class="foot-btn" href="/contact/">Contact the editorial team</a>
         <p class="upd">Data checked ${fmtDate(SITE.updated)}</p>
       </div>
       <div><h2>Explore</h2><ul>
@@ -129,7 +130,7 @@ ${feature}
         <li><a href="/corrections/">Corrections</a></li>
       </ul></div>
     </div>
-    <div class="foot-mark" aria-hidden="true">Delhi Real Estate</div>
+    <div class="foot-cities"><span>Developers by city</span><nav aria-label="Cities"><a href="/cities/delhi/">Delhi</a><a href="/cities/gurugram/">Gurugram</a><a href="/cities/noida/">Noida</a><a href="/cities/greater-noida/">Greater Noida</a><a href="/cities/greater-noida-west/">Greater Noida West</a><a href="/cities/ghaziabad/">Ghaziabad</a><a href="/cities/faridabad/">Faridabad</a></nav></div>
     <div class="bar">
       <span>&copy; 2026 ${esc(SITE.name)}. General information only; verify every project on the relevant RERA portal.</span>
       <nav aria-label="Legal and site files"><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a><a href="/disclaimer/">Disclaimer</a><a href="/image-credits/">Image credits</a><a href="/sitemap/">Sitemap</a><a href="/ai-info/">AI info</a><a href="/llms.txt">llms.txt</a><a href="/entitymap/">Entity map</a></nav>
