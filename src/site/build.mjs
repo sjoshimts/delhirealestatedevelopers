@@ -97,7 +97,13 @@ const credit = (d) => `Image: ${esc(d.name)}`;
 const tileUrl = (p) => { const u = `/img/tiles/${p.dev.slug}--${p.slug}.svg`; if (!files.has(u)) { const place = `${p.sector ? p.sector.split(',')[0] + ', ' : ''}${cityBy[p.city].name}`, key = `${u}|${p.name}|${p.dev.name}|${place}`;
   if (!tileCache.has(key)) tileCache.set(key, tileSVG({ project: p.name, developer: p.dev.name, place, seed: p.dev.slug })); write(u.slice(1), tileCache.get(key)); } return u; };
 const projImg = (p, eager = false) => p.imageUrl ? img(p.imageUrl, p.imageAlt || `${p.name}, ${cityBy[p.city].name}`, 1600, 900, { eager }) : hasPhoto(p.slug) ? photoImg(p.slug, `${p.name}, ${p.sector ? p.sector + ', ' : ''}${cityBy[p.city].name}`, { eager }) : img(tileUrl(p), `${p.name} by ${p.dev.name}, ${cityBy[p.city].name}`, 1600, 900, { eager });
+const abs = (u) => (/^https?:/.test(u) ? u : D + u);
 const logoImg = (d, eager = false) => d.logo ? img(d.logo.src, `${d.name} logo`, d.logo.w, d.logo.h, { eager }) : img(`/img/developers/${d.slug}.svg`, `${d.name} monogram`, 240, 240, { eager });
+const devStrip = (html) => {
+  const seen = new Set(); for (const m of html.matchAll(/href="\/developers\/([a-z0-9-]+)\/"/g)) seen.add(m[1]);
+  const list = devsOrdered.filter((d) => seen.has(d.slug) && d.logo);
+  return list.length ? `<section class="devstrip" aria-labelledby="ds-h"><h2 id="ds-h">Developers in this article</h2><div class="dslist">${list.map((d) => `<a href="/developers/${d.slug}/" title="${esc(d.name)}"><span class="lg">${logoImg(d)}</span><span class="nm">${esc(d.name)}</span></a>`).join('')}</div></section>` : '';
+};
 const devImg = (d) => `<span class="lg${d.logo ? '' : ' mono'}">${logoImg(d)}</span>`;
 const maxProj = (slug) => featured.projects.find((p) => p.slug === slug);
 // A page-head photo of a featured project, with its credit shown in the caption.
@@ -359,7 +365,7 @@ for (const d of DEVELOPERS) {
   page(`/developers/${d.slug}/`, { faq: dfaq, faqTitle: `${esc(d.name)}: common questions`, title: devSeoTitle(d), active: '/developers/', crumbs: cr, feature: d.featured ? '' : FEATURE, inHero: d.featured,
     description: devSeoDesc(d),
     body, noindex: !hasData(d) && !d.officialSite, image: d.featured ? photo('max-towers', 2) : '/img/og-default.jpg',
-    ld: [{ '@context': 'https://schema.org', '@type': 'Organization', name: d.name, ...(d.officialSite ? { url: d.officialSite, sameAs: [d.officialSite] } : {}), ...(d.logo ? { logo: D + d.logo.src } : {}), ...(d.profile?.legalName ? { legalName: d.profile.legalName } : {}), ...(d.profile?.tagline ? { slogan: d.profile.tagline } : {}),
+    ld: [{ '@context': 'https://schema.org', '@type': 'Organization', name: d.name, ...(d.officialSite ? { url: d.officialSite, sameAs: [d.officialSite] } : {}), ...(d.logo ? { logo: abs(d.logo.src) } : {}), ...(d.profile?.legalName ? { legalName: d.profile.legalName } : {}), ...(d.profile?.tagline ? { slogan: d.profile.tagline } : {}),
       ...(d.profile?.about ? { description: d.profile.about[0] } : {}), ...(d.profile?.parent ? { parentOrganization: { '@type': 'Organization', name: d.profile.parent } } : {}),
       ...(d.profile?.leadership ? { member: d.profile.leadership.map(([n, r]) => ({ '@type': 'OrganizationRole', roleName: r, member: { '@type': 'Person', name: n } })) } : {}),
       ...(d.profile?.awards ? { award: d.profile.awards.map(([a, b, y]) => `${a}, ${b} ${y}`) } : {}), ...(d.hq ? { address: d.hq } : {}), ...(d.founded ? { foundingDate: d.founded } : {}),
@@ -556,6 +562,7 @@ ${table(['City', 'Photograph', 'Author and licence'], CITIES.filter((c) => c.pho
 ${pp && hasPhoto(pp.slug) ? `<figure class="lead-img" style="margin-top:28px">${photoImg(pp.slug, `${pp.name}, ${cityBy[pp.city].name}`, { eager: true })}<figcaption>${esc(pp.name)}. ${credit(dv)}</figcaption></figure>` : ''}
 <p class="lede">${esc(n.summary)}</p>
 ${n.body.map((t) => `<p>${esc(t)}</p>`).join('')}
+${devStrip(rel.map(([u]) => `href="${u}"`).join(' '))}
 <h2>Sources</h2><ol>${n.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ol>
 <h2>Related</h2><ul>${rel.map(([u, t]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul>
 </div></article>`;
@@ -634,8 +641,7 @@ function dynamicBlocks(kind) {
 <p style="font-size:19px;color:var(--soft)">${esc(p.description)}</p>
 <div class="byline">${MARK}<span>By <a href="/blog/author/${a.slug}/">${esc(a.name)}</a> · Published <time datetime="${p.date}">${fmtDate(p.date)}</time></span></div>
 <figure class="lead-img" style="margin-top:28px">${bimg(p, true)}<figcaption>${esc(p.imageAlt)}. ${credit(featured)}</figcaption></figure>
-${renderBlocks(p.body)}
-${dynamicBlocks(p.dynamic)}
+${(() => { const h = renderBlocks(p.body) + dynamicBlocks(p.dynamic); return h + devStrip(h); })()}
 <h2>Sources</h2><ol>${p.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ol>
 </div></article>
 <section class="band alt"><div class="wrap"><div class="shead"><h2>Related articles</h2><a class="more" href="/blog/">All articles</a></div><div class="grid g3">${related.map(postCard).join('')}</div></div></section>`;
@@ -762,7 +768,7 @@ const entities = {
   site: { name: SITE.name, url: D + '/', updated: U, about: D + '/ai-info/' },
   authorities: Object.entries(RERA).map(([k, r]) => ({ id: k, name: r.name, short: r.short, url: r.url })),
   cities: CITIES.map((c) => ({ id: c.slug, name: c.name, url: `${D}/cities/${c.slug}/`, rera_authority: c.rera, district: c.district, development_authority: c.authority, ...(c.photo ? { photo: { url: D + c.photo.src, author: c.photo.author, license: c.photo.license, source: c.photo.page } } : {}) })),
-  developers: devsOrdered.map((d) => ({ id: d.slug, name: d.name, url: `${D}/developers/${d.slug}/`, official_site: d.officialSite, listed: d.listed || null, founded: d.founded, cities: d.cities, project_ids: d.projects.map((p) => p.slug), verified_on: d.verifiedOn, hq: d.hq, logo: d.logo ? D + d.logo.src : null, ...(d.profile ? { legal_name: d.profile.legalName || null, group: d.profile.parent || null, purpose: d.profile.purpose || null, philosophy: d.profile.tagline || null, about: d.profile.about || [], business_lines: (d.profile.segments || []).map(([t, x]) => ({ name: t, detail: x })), leadership: (d.profile.leadership || []).map(([n, r]) => ({ name: n, role: r })), awards: (d.profile.awards || []).map(([a, b, y]) => ({ award: a, by: b, year: y })) } : {}), sources: d.sources })),
+  developers: devsOrdered.map((d) => ({ id: d.slug, name: d.name, url: `${D}/developers/${d.slug}/`, official_site: d.officialSite, listed: d.listed || null, founded: d.founded, cities: d.cities, project_ids: d.projects.map((p) => p.slug), verified_on: d.verifiedOn, hq: d.hq, logo: d.logo ? abs(d.logo.src) : null, ...(d.profile ? { legal_name: d.profile.legalName || null, group: d.profile.parent || null, purpose: d.profile.purpose || null, philosophy: d.profile.tagline || null, about: d.profile.about || [], business_lines: (d.profile.segments || []).map(([t, x]) => ({ name: t, detail: x })), leadership: (d.profile.leadership || []).map(([n, r]) => ({ name: n, role: r })), awards: (d.profile.awards || []).map(([a, b, y]) => ({ award: a, by: b, year: y })) } : {}), sources: d.sources })),
   projects: allProjects.map((p) => ({ id: p.slug, name: p.name, url: D + projUrl(p), developer: p.dev.slug, city: p.city, location: p.sector, type: p.type, rera: p.rera || null, rera_authority: p.rera ? p.reraBody : null, official_page: p.source, launch_date: p.launchDate || null })),
   articles: [...POSTS.map((p) => ({ type: 'blog', title: p.title, url: `${D}/blog/${p.slug}/`, date: p.date })), ...allNews.map((n) => ({ type: 'news', title: n.title, url: `${D}/news/${n.slug}/`, date: n.date }))],
 };

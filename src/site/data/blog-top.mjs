@@ -1,5 +1,6 @@
 // Ranked lists and sector guides. Rankings follow the stated criterion only; the featured
 // developer box sits above each list and is not part of the ranking.
+import { DEVELOPERS } from './developers.mjs';
 const A = '2026-12-10';
 const PTI = { label: 'PTI report on FY26 sales bookings of 28 listed developers, compiled from investor presentations (24 June 2026)', url: 'https://hdfcsky.com/news/indias-top-realtors-sell-rs-1-95-lakh-cr-homes-in-fy26', accessed: A };
 const HR = (id) => `https://haryanarera.gov.in/view_project/searchprojectDetail/${id}`;
@@ -28,7 +29,8 @@ const EV = {
   eldeco: ['Eldeco Echoes of Eden (UP RERA UPRERAPRJ125342/02/2026)', 'Sector 22D, Yamuna Expressway, Greater Noida', 'https://togetherbuying.in/rera-documents/greater-noida/eldeco-echoes-of-eden'],
 };
 const NAMES = { godrej: ['Godrej Properties', '/developers/godrej-properties/'], prestige: ['Prestige Estates Projects'], lodha: ['Lodha Developers', '/developers/lodha/'], dlf: ['DLF', '/developers/dlf/'], signature: ['Signature Global', '/developers/signature-global/'], abrel: ['Aditya Birla Real Estate (Birla Estates)', '/developers/birla-estates/'], sobha: ['Sobha', '/developers/sobha/'], brigade: ['Brigade Enterprises'], puravankara: ['Puravankara'], oberoi: ['Oberoi Realty'], max: ['Max Estates', '/developers/max-estates/'], embassy: ['Embassy Developments'], mahindra: ['Mahindra Lifespace Developers'], ashiana: ['Ashiana Housing'], tarc: ['TARC'], eldeco: ['Eldeco Housing and Industries'] };
-const nm = (k) => (NAMES[k][1] ? L(NAMES[k][1], NAMES[k][0]) : NAMES[k][0]);
+const LOGO_OF = (href) => { const d = href && DEVELOPERS.find((x) => href === `/developers/${x.slug}/`); return d && d.logo ? `<img class="tlogo" src="${d.logo.src}" alt="" width="${d.logo.w}" height="${d.logo.h}" loading="lazy">` : ''; };
+const nm = (k) => (NAMES[k][1] ? `<span class="tdev">${LOGO_OF(NAMES[k][1])}${L(NAMES[k][1], NAMES[k][0])}</span>` : NAMES[k][0]);
 const ev = (k) => { const e = EV[k]; return `${e[2] ? `<a href="${e[2]}" rel="noopener">${e[0]}</a>` : e[0]}, ${e[1]}`; };
 const ranked = (keys, evKey = (k) => k) => ['table', ['Rank', 'Developer', 'FY26 sales bookings (₹ crore)', 'Project checked in the area'], keys.map((k, i) => [String(i + 1), nm(k), fmt(FY26[k]), ev(evKey(k))])];
 

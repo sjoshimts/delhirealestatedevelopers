@@ -35,6 +35,8 @@ export const SEED_COLLECTIONS = [
       f('verified_on', 'Facts checked on (YYYY-MM-DD)', 'string'),
       f('seo_title', 'SEO title (leave empty to generate, about 60 characters)', 'string'),
       f('seo_description', 'Meta description (leave empty to generate, about 155 characters)', 'text'),
+      f('logo_url', 'Logo link (https). Use the logo file from the developer\'s official website. Replaces the current logo', 'url'),
+      f('logo_size', 'Logo size in pixels as width x height, for example 400x160 (optional)', 'string'),
       f('hide', 'Hide this developer from the site', 'boolean'),
     ] },
   { slug: 'projects', label: 'Projects', labelSingular: 'Project', urlPattern: '/projects/{slug}/', supports: ['drafts', 'revisions', 'search'],
@@ -74,7 +76,7 @@ export function seedEntries(developers) {
       founded: d.founded || '', headquarters: d.hq || '', listed_on: d.listed ? d.listed.exchange : d.listed === false ? 'Not listed' : '', stock_symbol: d.listed?.symbol || '',
       opener: d.opener || '', about: (p.about || []).join('\n\n'), business_lines: pairs(p.segments, 'title', 'detail'), leadership: pairs(p.leadership, 'name', 'role'),
       milestones: pairs(p.milestones, 'period', 'event'), awards: pairs(p.awards, 'award', 'by', 'year'), cities: d.cities,
-      sources: d.sources.map((s) => ({ label: s.label, url: s.url, accessed: s.accessed || '' })), verified_on: d.verifiedOn || '', seo_title: d.seoTitle || '', seo_description: d.seoDescription || '', hide: false } };
+      sources: d.sources.map((s) => ({ label: s.label, url: s.url, accessed: s.accessed || '' })), verified_on: d.verifiedOn || '', seo_title: d.seoTitle || '', seo_description: d.seoDescription || '', logo_url: '', logo_size: '', hide: false } };
   });
   const projects = developers.flatMap((d) => d.projects.map((p) => ({ id: `project-${p.slug}`, slug: p.slug, status: 'published', data: {
     title: p.name, developer: d.slug, city: p.city, sector: p.sector || '', project_type: p.type, rera_number: p.rera || '', rera_authority: p.rera ? p.reraBody : '',
@@ -108,6 +110,8 @@ export function mergeDirectory(base, devEntries = [], projEntries = []) {
     }
     if ((x.hide === true || x.hide === 1) && !d.featured) { hidden.add(slug); continue; }
     set(d, 'name', name); set(d, 'officialSite', okUrl(x.official_site)); set(d, 'founded', s(x.founded)); set(d, 'hq', s(x.headquarters)); set(d, 'opener', s(x.opener));
+    const logoUrl = okUrl(x.logo_url);
+    if (logoUrl) { const m = /^(\d{2,4})\s*[x×]\s*(\d{2,4})$/i.exec(s(x.logo_size)); d.logo = { src: logoUrl, w: m ? +m[1] : 400, h: m ? +m[2] : 160 }; }
     set(d, 'verifiedOn', ymd(x.verified_on)); set(d, 'seoTitle', s(x.seo_title)); set(d, 'seoDescription', s(x.seo_description));
     const listed = s(x.listed_on);
     if (/^not listed$/i.test(listed)) d.listed = false; else if (listed) d.listed = { exchange: listed, symbol: s(x.stock_symbol) || undefined };

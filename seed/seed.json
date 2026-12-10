@@ -351,6 +351,16 @@
      "type": "text"
     },
     {
+     "slug": "logo_url",
+     "label": "Logo link (https). Use the logo file from the developer's official website. Replaces the current logo",
+     "type": "url"
+    },
+    {
+     "slug": "logo_size",
+     "label": "Logo size in pixels as width x height, for example 400x160 (optional)",
+     "type": "string"
+    },
+    {
      "slug": "hide",
      "label": "Hide this developer from the site",
      "type": "boolean"
@@ -760,7 +770,7 @@
         {
          "_type": "span",
          "_key": "kt",
-         "text": "Lodha Developers reported higher FY26 bookings (₹20,530 crore) but is not on this list: by 10 December 2026 we found announced plans for Gurugram housing, not a registered residential project in the region. Brigade Enterprises, Puravankara and Kalpataru also reported higher bookings than some developers above; we did not find a launched residential project of theirs in Delhi NCR.",
+         "text": "Lodha Developers reported higher FY26 bookings (₹20,530 crore) but is not on this list: we found announced plans for Gurugram housing, not a registered residential project in the region. Brigade Enterprises, Puravankara and Kalpataru also reported higher bookings than some developers above; we did not find a launched residential project of theirs in Delhi NCR.",
          "marks": []
         }
        ],
@@ -3780,6 +3790,8 @@
      "verified_on": "2026-12-09",
      "seo_title": "",
      "seo_description": "",
+     "logo_url": "",
+     "logo_size": "",
      "hide": false
     }
    },
@@ -3840,6 +3852,8 @@
      "verified_on": "2026-12-09",
      "seo_title": "",
      "seo_description": "",
+     "logo_url": "",
+     "logo_size": "",
      "hide": false
     }
    },
@@ -3891,6 +3905,8 @@
      "verified_on": "2026-12-09",
      "seo_title": "",
      "seo_description": "",
+     "logo_url": "",
+     "logo_size": "",
      "hide": false
     }
    },
@@ -3943,6 +3959,8 @@
      "verified_on": "2026-12-09",
      "seo_title": "",
      "seo_description": "",
+     "logo_url": "",
+     "logo_size": "",
      "hide": false
     }
    },
@@ -4073,6 +4091,8 @@
      "verified_on": "2026-12-10",
      "seo_title": "",
      "seo_description": "",
+     "logo_url": "",
+     "logo_size": "",
      "hide": false
     }
    },
@@ -4116,6 +4136,8 @@
      "verified_on": "2026-12-09",
      "seo_title": "",
      "seo_description": "",
+     "logo_url": "",
+     "logo_size": "",
      "hide": false
     }
    },
@@ -4177,6 +4199,8 @@
      "verified_on": "2026-12-09",
      "seo_title": "",
      "seo_description": "",
+     "logo_url": "",
+     "logo_size": "",
      "hide": false
     }
    },
@@ -4216,6 +4240,8 @@
      "verified_on": "2026-12-09",
      "seo_title": "",
      "seo_description": "",
+     "logo_url": "",
+     "logo_size": "",
      "hide": false
     }
    },
@@ -4255,6 +4281,8 @@
      "verified_on": "2026-12-09",
      "seo_title": "",
      "seo_description": "",
+     "logo_url": "",
+     "logo_size": "",
      "hide": false
     }
    },
@@ -4310,6 +4338,8 @@
      "verified_on": "2026-12-10",
      "seo_title": "",
      "seo_description": "",
+     "logo_url": "",
+     "logo_size": "",
      "hide": false
     }
    },
@@ -4361,6 +4391,8 @@
      "verified_on": "2026-12-09",
      "seo_title": "",
      "seo_description": "",
+     "logo_url": "",
+     "logo_size": "",
      "hide": false
     }
    },
@@ -4446,6 +4478,8 @@
      "verified_on": "2026-12-10",
      "seo_title": "",
      "seo_description": "",
+     "logo_url": "",
+     "logo_size": "",
      "hide": false
     }
    },
@@ -4496,6 +4530,8 @@
      "verified_on": "2026-12-10",
      "seo_title": "",
      "seo_description": "",
+     "logo_url": "",
+     "logo_size": "",
      "hide": false
     }
    },
@@ -4537,6 +4573,8 @@
      "verified_on": "2026-12-10",
      "seo_title": "",
      "seo_description": "",
+     "logo_url": "",
+     "logo_size": "",
      "hide": false
     }
    },
@@ -4578,6 +4616,8 @@
      "verified_on": "2026-12-10",
      "seo_title": "",
      "seo_description": "",
+     "logo_url": "",
+     "logo_size": "",
      "hide": false
     }
    }
