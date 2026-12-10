@@ -78,10 +78,6 @@ ${lds}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="util"><div class="wrap">
-  <div class="rera"><span>Check RERA:</span><a href="https://rera.delhi.gov.in/">RERA Delhi</a><a href="https://haryanarera.gov.in/">HRERA</a><a href="https://www.up-rera.in/">UP RERA</a></div>
-  <div class="upd">Data checked ${fmtDate(SITE.updated)}</div>
-</div></div>
 <header class="top"><div class="wrap">
   <a class="logo" href="/" aria-label="${esc(SITE.name)} home">${LOGO}</a>
   <nav class="nav" aria-label="Main">${nav}</nav>
@@ -94,27 +90,36 @@ ${body}
 ${feature}
 <footer class="foot">
   <div class="wrap">
-    <div class="grid5">
+    <div class="foot-cta">
+      <div><h2>Check any Delhi NCR project before you buy</h2><p>Every project on this site links to its RERA record. Verify the registration, promoter and completion date on the official portal.</p></div>
+      <div class="foot-rera"><a href="https://rera.delhi.gov.in/" rel="noopener">RERA Delhi</a><a href="https://haryanarera.gov.in/" rel="noopener">HRERA Gurugram</a><a href="https://www.up-rera.in/" rel="noopener">UP RERA</a><a class="solid" href="/rera/">RERA guide</a></div>
+    </div>
+    <div class="foot-grid">
       <div class="about">
         <a class="logo" href="/">${LOGO}</a>
-        <p>A directory of real estate developers in Delhi NCR: who they are, what they have registered with RERA and what they are launching. Facts are taken from RERA portals and official sources, and dated.</p>
+        <p>A directory of real estate developers in Delhi NCR: who they are, what they have registered with RERA and what they are launching. Facts come from RERA portals and official sources.</p>
+        <p class="upd">Data checked ${fmtDate(SITE.updated)}</p>
       </div>
       <div><h2>Explore</h2><ul>
         <li><a href="/developers/">Developers A to Z</a></li>
         <li><a href="/projects/">Projects</a></li>
         <li><a href="/cities/">Developers by city</a></li>
         <li><a href="/new-launches/">New launches</a></li>
-        <li><a href="/top-builders-delhi-ncr/">Top builders in Delhi NCR</a></li>
         <li><a href="/compare/">Compare developers</a></li>
       </ul></div>
-      <div><h2>Read</h2><ul>
-        <li><a href="/blog/">Blog</a></li>
-        <li><a href="/news/">News</a></li>
-        <li><a href="/rera/">RERA guide</a></li>
-        <li><a href="/blog/top-10-builders-in-delhi-ncr/">Top 10 builders in Delhi NCR</a></li>
+      <div><h2>Top lists</h2><ul>
+        <li><a href="/top-builders-delhi-ncr/">Top builders in Delhi NCR</a></li>
+        <li><a href="/blog/top-10-builders-in-gurugram/">Top 10 in Gurugram</a></li>
+        <li><a href="/blog/top-10-builders-in-noida/">Top 10 in Noida</a></li>
+        <li><a href="/blog/top-10-builders-in-india/">Top 10 in India</a></li>
         <li><a href="/blog/gurugram-sector-guide/">Gurugram sector guide</a></li>
+      </ul></div>
+      <div><h2>Read</h2><ul>
+        <li><a href="/news/">News</a></li>
         <li><a href="/news/real-estate-events-delhi-ncr/">Real estate events</a></li>
-        <li><a href="/blog/author/editorial-desk/">Editorial Desk</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/rera/">RERA guide</a></li>
+        <li><a href="/blog/delhi-ncr-cities-districts-list/">NCR cities list</a></li>
       </ul></div>
       <div><h2>Company</h2><ul>
         <li><a href="/about/">About us</a></li>
@@ -123,19 +128,12 @@ ${feature}
         <li><a href="/editorial-policy/">Editorial policy</a></li>
         <li><a href="/corrections/">Corrections</a></li>
       </ul></div>
-      <div><h2>Site</h2><ul>
-        <li><a href="/privacy-policy/">Privacy policy</a></li>
-        <li><a href="/terms/">Terms and conditions</a></li>
-        <li><a href="/disclaimer/">Disclaimer</a></li>
-        <li><a href="/image-credits/">Image credits</a></li>
-        <li><a href="/sitemap/">HTML sitemap</a></li>
-        <li><a href="/sitemap.xml">XML sitemap</a></li>
-        <li><a href="/ai-info/">AI info</a></li>
-        <li><a href="/llms.txt">llms.txt</a></li>
-        <li><a href="/entitymap/">Entity map</a></li>
-      </ul></div>
     </div>
-    <div class="bar"><span>&copy; 2026 ${esc(SITE.name)}. All rights reserved.</span><span>General information only. Verify every project on the relevant RERA portal before you decide.</span></div>
+    <div class="foot-mark" aria-hidden="true">Delhi Real Estate</div>
+    <div class="bar">
+      <span>&copy; 2026 ${esc(SITE.name)}. General information only; verify every project on the relevant RERA portal.</span>
+      <nav aria-label="Legal and site files"><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a><a href="/disclaimer/">Disclaimer</a><a href="/image-credits/">Image credits</a><a href="/sitemap/">Sitemap</a><a href="/ai-info/">AI info</a><a href="/llms.txt">llms.txt</a><a href="/entitymap/">Entity map</a></nav>
+    </div>
   </div>
 </footer>
 </body>
