@@ -3,14 +3,18 @@ import { SITE } from '../data/site.mjs';
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const tbc = (label = 'To be confirmed') => `<span class="tbc">${esc(label)}</span>`;
 export const val = (v, fmt = esc) => (v === null || v === undefined || v === '' || (Array.isArray(v) && !v.length) ? tbc() : fmt(v));
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+// Formats 2026-12-09 as "9 Dec 2026" without Intl, which is slow in Workers.
 export function fmtDate(iso) {
   if (!iso) return tbc();
-  return new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  const [y, m, d] = String(iso).slice(0, 10).split('-').map(Number);
+  return `${d} ${MONTHS[m - 1]} ${y}`;
 }
 
-// Logo mark: a gateway arch framed by three towers on a sandstone tile.
-export const MARK = `<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b4512f"/><stop offset="1" stop-color="#6e2a17"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#lg)"/><rect x="9" y="22" width="8" height="28" rx="1" fill="#fff" opacity=".55"/><rect x="47" y="16" width="8" height="34" rx="1" fill="#fff" opacity=".55"/><path d="M19 50V28a13 13 0 0 1 26 0v22h-7V29a6 6 0 0 0-12 0v21z" fill="#fff"/><rect x="17" y="24" width="30" height="3" rx="1" fill="#fff"/><rect x="8" y="50" width="48" height="2.5" rx="1" fill="#d9b88a"/></svg>`;
-export const LOGO = `${MARK}<span class="wm"><b>Delhi Real Estate</b><span>DEVELOPERS DIRECTORY</span></span>`;
+// Logo mark: an ivory Mughal arch on an onyx tile, with a three-tower skyline in the doorway
+// and a sandstone finial. Reads at 16px as an arch, at larger sizes as a gateway onto a skyline.
+export const MARK = `<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="16" fill="#171721"/><path d="M15 53V33C15 25 20.5 20.5 26.5 17C29.3 15.4 31 13.6 32 10.5C33 13.6 34.7 15.4 37.5 17C43.5 20.5 49 25 49 33V53Z" fill="#f4efe6"/><path d="M20.5 53V39h5.5v14zM29 53V28.5l3-3.5 3 3.5V53zM38 53V34.5h5.5V53z" fill="#171721"/><circle cx="32" cy="6.8" r="2.3" fill="#c4643f"/><rect x="11" y="53" width="42" height="2.4" rx="1.2" fill="#c4643f"/></svg>`;
+export const LOGO = `${MARK}<span class="wm"><b>Delhi Real Estate</b><span>Developers</span></span>`;
 
 const NAV = [
   ['/developers/', 'Developers'],
@@ -58,13 +62,13 @@ export function layout({ path, title, description, body, crumbs: cr, ld = [], no
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${SITE.domain}${image}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#14110d">
+<meta name="theme-color" content="#fbfaf7">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/json" href="/entitymap.json" title="Entity map">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Guide for AI systems">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 ${lds}
 </head>

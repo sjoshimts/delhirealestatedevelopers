@@ -1,4 +1,9 @@
 dist/
 preview/
+static/
 node_modules/
 .wrangler/
+.astro/
+.env
+.dev.vars
+.emdash/

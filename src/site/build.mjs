@@ -1,24 +1,26 @@
 // Static build for delhirealestatedevelopers.in
 //   node build.mjs            -> dist/    (production, for Cloudflare Workers static assets)
 //   node build.mjs --preview  -> preview/ (relative links, opens from any folder)
-import { mkdirSync, writeFileSync, rmSync, cpSync, existsSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { SITE, RERA } from './data/site.mjs';
 import { CITIES } from './data/cities.mjs';
 import { DEVELOPERS } from './data/developers.mjs';
-import { POSTS, AUTHORS } from './data/blog.mjs';
+import { POSTS as DEFAULT_POSTS, AUTHORS as DEFAULT_AUTHORS } from './data/blog.mjs';
+import { PHOTOS } from './photo-index.mjs';
 import { layout, crumbs, pageHead, img, table, esc, tbc, val, fmtDate, MARK, ORG_LD } from './lib/html.mjs';
 import { citySVG, monogramSVG } from './lib/art.mjs';
 
-const ROOT = dirname(fileURLToPath(import.meta.url));
-const PREVIEW = process.argv.includes('--preview');
-const OUT = join(ROOT, PREVIEW ? 'preview' : 'dist');
-rmSync(OUT, { recursive: true, force: true });
-mkdirSync(OUT, { recursive: true });
+// Pure site generator. Returns every page and text file in memory, so it runs at
+// request time in the Worker (EmDash supplies blog posts and news) and in Node for previews.
+// Illustrations do not depend on CMS content, so they are drawn once per isolate.
+let artCache = null;
+const ART = () => artCache || (artCache = [...CITIES.map((c) => [`img/cities/${c.slug}.svg`, citySVG(c)]), ...DEVELOPERS.map((d) => [`img/developers/${d.slug}.svg`, monogramSVG(d)])]);
 
+export function buildSite({ posts = DEFAULT_POSTS, authors = DEFAULT_AUTHORS, news = null, preview = false } = {}) {
+const POSTS = posts, AUTHORS = authors, PREVIEW = preview;
+const files = new Map();
+for (const d of DEVELOPERS) { if (!d._news) d._news = d.news; d.news = news ? news.filter((n) => n.developer === d.slug) : d._news; }
 const pages = [];
-const write = (rel, content) => { const f = join(OUT, rel); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, content); };
+const write = (rel, content) => files.set('/' + rel, content);
 // FAQ blocks: visible questions and answers built only from data on the page, plus matching FAQPage schema.
 const strip = (h) => h.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 const faqHtml = (items, title) => `<section class="band alt faq" aria-labelledby="faq-h"><div class="wrap narrow"><div class="eyebrow">Questions</div><h2 id="faq-h">${title}</h2>${items.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${q}</summary><div>${a}</div></details>`).join('')}</div></section>`;
@@ -53,7 +55,7 @@ const host = (u) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '');
 
 // Photos come from the developer's official website and are credited on every use.
 const COVER = { 'estate-105': 1, 'estate-128': 1, 'estate-360': 1, 'estate-361': 2, 'max-district': 1, 'max-house': 2, 'max-one': 1, 'max-square': 1, 'max-square-two': 1, 'max-towers': 2, 'the-bungalows': 2, 'the-terraces': 2 };
-const hasPhoto = (slug) => existsSync(join(ROOT, `assets/photos/${slug}-1.webp`));
+const hasPhoto = (slug) => PHOTOS.has(slug);
 const photo = (slug, n = COVER[slug] || 1, sm = false) => `/assets/photos/${slug}-${n}${sm ? '-sm' : ''}.webp`;
 const photoImg = (slug, alt, { n = COVER[slug] || 1, eager = false, cls = '' } = {}) =>
   img(photo(slug, n), alt, 1600, 900, { eager, cls, srcset: `${photo(slug, n, true)} 800w, ${photo(slug, n)} 1600w` });
@@ -77,12 +79,9 @@ const reraOf = (p) => (p.rera ? `<code>${esc(p.rera)}</code>` : '<span class="mu
 const reraCheck = (p) => (p.rera ? `<a href="${esc(p.reraUrl || RERA[p.reraBody].url)}">Check on ${esc(RERA[p.reraBody].short)}</a>` : '');
 
 // ---------- static assets ----------
-cpSync(join(ROOT, 'assets'), join(OUT, 'assets'), { recursive: true });
-for (const c of CITIES) write(`img/cities/${c.slug}.svg`, citySVG(c));
-for (const d of DEVELOPERS) write(`img/developers/${d.slug}.svg`, monogramSVG(d));
+for (const [k, v] of ART()) write(k, v);
 write('favicon.svg', MARK.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
-write('logo.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 64" width="360" height="64">${MARK.replace(/<svg[^>]*>/, '<g>').replace('</svg>', '</g>')}<text x="78" y="32" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="25" fill="#16140f">Delhi Real Estate</text><text x="79" y="53" font-family="Manrope, Arial, sans-serif" font-weight="700" font-size="12" letter-spacing="1.5" fill="#9b3f24">DEVELOPERS DIRECTORY</text></svg>`);
-if (existsSync(join(ROOT, 'assets/og-default.jpg'))) cpSync(join(ROOT, 'assets/og-default.jpg'), join(OUT, 'img/og-default.jpg'));
+write('logo.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 64" width="330" height="64">${MARK.replace(/<svg[^>]*>/, '<g>').replace('</svg>', '</g>')}<text x="78" y="31" font-family="Archivo, Inter, Arial, sans-serif" font-stretch="118%" font-weight="600" font-size="23" letter-spacing="-0.4" fill="#15161c">Delhi Real Estate</text><rect x="79" y="43" width="16" height="2" fill="#a2482a"/><text x="102" y="48" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="10.5" letter-spacing="2.8" fill="#5b5d68">DEVELOPERS</text></svg>`);
 
 // ---------- shared blocks ----------
 const hl = (p) => (p.extra || []).filter(([k]) => /Green|Homes|Unit sizes|Space|Floor plate|Site|Campus|Amenities/.test(k)).slice(0, 2);
@@ -92,7 +91,7 @@ const pcard = (p) => `<article class="pcard" data-city="${p.city}" data-type="${
 <div class="meta">${p.price ? `<b class="pr">${esc(p.price.text)}</b>` : ''}${p.rera ? `<span>RERA <code>${esc(p.rera)}</code></span>` : '<span>Leasing by the developer</span>'}</div></div></article>`;
 const SBAR = (q = {}) => `<form class="sbar" action="/projects/" method="get" role="search" aria-label="Search projects">
   <label><span>City</span><select name="city"><option value="">All Delhi NCR</option>${CITIES.map((c) => `<option value="${c.slug}"${q.city === c.slug ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
-  <label><span>Type</span><select name="type"><option value="">Homes and offices</option><option value="residential">Residential</option><option value="commercial">Office and commercial</option></select></label>
+  <label><span>Type</span><select name="type"><option value="">All types</option><option value="residential">Residential</option><option value="commercial">Office and commercial</option></select></label>
   <label class="grow"><span>Project, developer or sector</span><input type="search" name="q" placeholder="e.g. Estate 361, Sector 105, Dwarka Expressway"></label>
   <button type="submit">Search</button></form>`;
 const FILTER_JS = `<script>(()=>{const f=document.querySelector('.sbar');if(!f)return;const P=new URLSearchParams(location.search);['city','type','q'].forEach(k=>{if(P.get(k))f.elements[k].value=P.get(k)});const cards=[...document.querySelectorAll('.pcard[data-city]')],out=document.getElementById('sres');
@@ -137,8 +136,7 @@ const FEATURE = `<section class="feature" aria-labelledby="feat-h"><div class="w
       <div class="eyebrow">Delhi · Gurugram · Noida · Ghaziabad · Faridabad</div>
       <h1 id="h1">Real Estate Developers in Delhi NCR</h1>
       <p class="lede">Profiles of the developers building across the capital region, their RERA-registered projects and their latest launches. Every fact is taken from a RERA portal or an official source, and dated.</p>
-      ${SBAR()}
-      <div class="actions"><a class="btn primary" href="/developers/">Explore developers</a><a class="btn ghost" href="/projects/">View projects</a></div>
+      <div class="actions"><a class="btn light" href="/developers/">Explore developers</a><a class="btn ghost" href="/projects/">View projects</a></div>
     </div>
     <div class="finder">
       <h2>Find a developer</h2>
@@ -147,6 +145,7 @@ const FEATURE = `<section class="feature" aria-labelledby="feat-h"><div class="w
       <div class="grp"><span>Developers</span><ul class="chips"><li><a class="on" href="/developers/${featured.slug}/">${esc(featured.name)}</a></li>${others.filter((d) => d.officialSite).slice(0, 4).map((d) => `<li><a href="/developers/${d.slug}/">${esc(d.name)}</a></li>`).join('')}</ul></div>
       <div class="grp"><span>Project type</span><ul class="chips"><li><a href="/projects/#residential">Residential</a></li><li><a href="/projects/#commercial">Office and commercial</a></li><li><a href="/new-launches/">New launches</a></li></ul></div>
     </div>
+    <div class="hsearch">${SBAR()}</div>
   </div>
   <span class="credit">Estate 361, Gurugram. ${credit(featured)}</span>
 </section>
@@ -755,5 +754,5 @@ for (const d of devsOrdered) {
 }
 full.push('## Cities and authorities', ...CITIES.map((c) => `- ${c.name}: ${c.district}. Planning: ${c.authority}. RERA: ${RERA[c.rera].name} (${RERA[c.rera].url}). ${D}/cities/${c.slug}/`), '');
 write('llms-full.txt', full.join('\n'));
-write('_headers', `/assets/*\n  Cache-Control: public, max-age=2592000\n/img/*\n  Cache-Control: public, max-age=2592000\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n`);
-console.log(`${PREVIEW ? 'preview' : 'dist'}: ${pages.length} pages, ${indexable.length} indexable`);
+return { pages, files, indexable: indexable.length };
+}
