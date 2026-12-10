@@ -54,6 +54,10 @@ export const SEED_COLLECTIONS = [
       f('official_page', 'Official project page', 'url'),
       rep('details', 'More facts', [sub('label', 'Label'), sub('value', 'Value')]),
       f('checked_on', 'Checked on (YYYY-MM-DD)', 'string'),
+      f('cover_image_url', 'Cover photo link (https, for example from the developer\'s website). Replaces the tile or current photo', 'url'),
+      f('cover_image_alt', 'Cover photo description', 'string'),
+      f('second_image_url', 'Second photo link (https, optional)', 'url'),
+      f('image_credit', 'Image credit (defaults to the developer name)', 'string'),
       f('seo_title', 'SEO title (leave empty to generate, about 60 characters)', 'string'),
       f('seo_description', 'Meta description (leave empty to generate, about 155 characters)', 'text'),
       f('hide', 'Hide this project from the site', 'boolean'),
@@ -141,6 +145,7 @@ export function mergeDirectory(base, devEntries = [], projEntries = []) {
     set(p, 'reraUrl', okUrl(x.rera_record_url));
     if (s(x.price_text)) p.price = { text: s(x.price_text), asOf: ymd(x.price_as_of) || ymd(x.checked_on) || d.verifiedOn };
     set(p, 'seoTitle', s(x.seo_title)); set(p, 'seoDescription', s(x.seo_description));
+    set(p, 'imageUrl', okUrl(x.cover_image_url)); set(p, 'imageAlt', s(x.cover_image_alt)); set(p, 'image2Url', okUrl(x.second_image_url)); set(p, 'imageCredit', s(x.image_credit));
     set(p, 'launchDate', ymd(x.launch_date)); set(p, 'checked', ymd(x.checked_on));
     set(p, 'extra', rows(x.details, ['label', 'value']));
     set(p, 'source', okUrl(x.official_page));

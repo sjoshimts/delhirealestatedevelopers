@@ -109,3 +109,31 @@ export function monogramSVG(dev) {
 export function genericSVG(seed, label) {
   return citySVG({ slug: seed, name: label, hue: 14 }).replace(`Illustrated skyline for ${label}`, label);
 }
+
+// Branded project tile, used when no official photo is on file. Line-drawn towers under an arch,
+// with the developer and project names. Palette varies by developer so cards do not repeat.
+const TILE_PALETTES = [['#421d24', '#2a1217', '#d9b77e'], ['#0c4243', '#072a2b', '#d9b77e'], ['#22222c', '#121218', '#c9a46a']];
+const xmlEsc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export function tileSVG({ project, developer, place, seed }) {
+  const [bg, bg2, brass] = TILE_PALETTES[hash(seed || developer) % TILE_PALETTES.length];
+  const r = rng(hash(project));
+  let lines = '';
+  const n = 5 + Math.floor(r() * 3);
+  for (let i = 0; i < n; i++) {
+    const w = 70 + r() * 60, h = 220 + r() * 300, x = 900 + i * 115 + r() * 20, y = 820 - h;
+    lines += `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}"/>`;
+    for (let k = y + 30; k < 800; k += 34) lines += `<path d="M${(x + 12).toFixed(0)} ${k.toFixed(0)}H${(x + w - 12).toFixed(0)}"/>`;
+  }
+  const big = project.length > 24 ? 92 : project.length > 16 ? 112 : 132;
+  const X = 180, Y = 470;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="${xmlEsc(project)} by ${xmlEsc(developer)}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${bg}"/><stop offset="1" stop-color="${bg2}"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#g)"/>
+<g fill="none" stroke="${brass}" stroke-width="2.5" opacity=".22">${lines}</g>
+<path d="M860 820V420C860 300 1000 220 1170 170C1340 220 1500 300 1500 420V820" fill="none" stroke="${brass}" stroke-width="3.5" opacity=".45"/>
+<path d="M0 820H1600" stroke="${brass}" stroke-width="3" opacity=".45"/>
+<path d="M${X} ${Y - 90}h70" stroke="${brass}" stroke-width="5"/>
+<text x="${X}" y="${Y - 30}" fill="${brass}" font-family="Inter,Helvetica,Arial,sans-serif" font-size="44" font-weight="600" letter-spacing="7">${xmlEsc(developer.toUpperCase())}</text>
+<text x="${X - 4}" y="${Y + big}" fill="#f2f0eb" font-family="Inter,Helvetica,Arial,sans-serif" font-size="${big}" font-weight="500" letter-spacing="-2">${xmlEsc(project)}</text>
+<text x="${X}" y="${Y + big + 80}" fill="#f2f0eb" opacity=".75" font-family="Inter,Helvetica,Arial,sans-serif" font-size="50">${xmlEsc(place)}</text>
+</svg>`;
+}

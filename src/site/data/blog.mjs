@@ -1,5 +1,6 @@
 // Blog posts. Every number is taken from the linked primary source on the access date.
 // Body is an array of blocks: ['p', html] | ['h2', text] | ['ul', [html,...]] | ['table', cols, rows] | ['note', html]
+import { TOP_POSTS } from './blog-top.mjs';
 const A = '2026-12-09';
 
 export const AUTHORS = {
@@ -11,7 +12,7 @@ export const AUTHORS = {
   },
 };
 
-export const POSTS = [
+const BASE_POSTS = [
   {
     slug: 'rbi-repo-rate-december-2026-delhi-ncr-home-loans',
     title: 'RBI Raises Repo Rate to 6%: What It Means for Delhi NCR Home Loans',
@@ -118,3 +119,5 @@ export const POSTS = [
     ],
   },
 ];
+
+export const POSTS = [...TOP_POSTS, ...BASE_POSTS];

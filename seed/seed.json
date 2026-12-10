@@ -113,9 +113,13 @@
     },
     {
      "slug": "developer",
-     "label": "Developer slug",
-     "type": "string",
-     "required": true
+     "label": "Developer slug (type none for market or policy news)",
+     "type": "string"
+    },
+    {
+     "slug": "kind",
+     "label": "Type: Policy, Launch or Sales",
+     "type": "string"
     },
     {
      "slug": "project",
@@ -485,6 +489,26 @@
      "type": "string"
     },
     {
+     "slug": "cover_image_url",
+     "label": "Cover photo link (https, for example from the developer's website). Replaces the tile or current photo",
+     "type": "url"
+    },
+    {
+     "slug": "cover_image_alt",
+     "label": "Cover photo description",
+     "type": "string"
+    },
+    {
+     "slug": "second_image_url",
+     "label": "Second photo link (https, optional)",
+     "type": "url"
+    },
+    {
+     "slug": "image_credit",
+     "label": "Image credit (defaults to the developer name)",
+     "type": "string"
+    },
+    {
      "slug": "seo_title",
      "label": "SEO title (leave empty to generate, about 60 characters)",
      "type": "string"
@@ -505,6 +529,1992 @@
  "content": {
   "posts": [
    {
+    "id": "top-10-builders-in-delhi-ncr",
+    "slug": "top-10-builders-in-delhi-ncr",
+    "status": "published",
+    "data": {
+     "title": "Top 10 Builders in Delhi NCR (2026), Ranked by FY26 Sales",
+     "description": "The ten largest listed developers with homes in Delhi NCR, ranked by FY26 sales bookings, with one checked NCR project for each and the criteria used.",
+     "date": "2026-12-10",
+     "category": "Rankings",
+     "author": "editorial-desk",
+     "image": "the-bungalows-1",
+     "image_alt": "The Bungalows by Max Estates, Sector 59, Gurugram",
+     "content": [
+      {
+       "_type": "block",
+       "_key": "k1",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k2",
+         "text": "This list ranks the listed developers active in Delhi NCR by one public, checkable measure: their sales bookings for FY26. For each developer we name one residential project in the region and link the record we checked. For a broader view, including unlisted developers, see our ",
+         "marks": []
+        },
+        {
+         "_type": "span",
+         "_key": "k4",
+         "text": "top builders in Delhi NCR hub",
+         "marks": [
+          "k3"
+         ]
+        },
+        {
+         "_type": "span",
+         "_key": "k5",
+         "text": ".",
+         "marks": []
+        }
+       ],
+       "markDefs": [
+        {
+         "_type": "link",
+         "_key": "k3",
+         "href": "/top-builders-delhi-ncr/"
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k6",
+       "style": "blockquote",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k7",
+         "text": "Featured developer: Max Estates.",
+         "marks": [
+          "strong"
+         ]
+        },
+        {
+         "_type": "span",
+         "_key": "k8",
+         "text": " Listed on the NSE and BSE, with residential projects in Gurugram and Noida and office campuses in Noida, Gurugram and New Delhi. In the same PTI compilation it reported FY26 sales bookings of ₹5,305 crore. Its latest launch is ",
+         "marks": []
+        },
+        {
+         "_type": "span",
+         "_key": "ka",
+         "text": "The Bungalows",
+         "marks": [
+          "k9"
+         ]
+        },
+        {
+         "_type": "span",
+         "_key": "kb",
+         "text": " in Sector 59, Gurugram. ",
+         "marks": []
+        },
+        {
+         "_type": "span",
+         "_key": "kd",
+         "text": "View the Max Estates profile",
+         "marks": [
+          "kc"
+         ]
+        },
+        {
+         "_type": "span",
+         "_key": "ke",
+         "text": ". This box is not part of the ranking below.",
+         "marks": []
+        }
+       ],
+       "markDefs": [
+        {
+         "_type": "link",
+         "_key": "k9",
+         "href": "/developers/max-estates/the-bungalows/"
+        },
+        {
+         "_type": "link",
+         "_key": "kc",
+         "href": "/developers/max-estates/"
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "kf",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "kg",
+         "text": "The list",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "table",
+       "_key": "kh",
+       "columns": [
+        "Rank",
+        "Developer",
+        "FY26 sales bookings (₹ crore)",
+        "Project checked in the area"
+       ],
+       "rows": [
+        {
+         "_key": "ki",
+         "cells": [
+          "1",
+          "<a href=\"/developers/godrej-properties/\">Godrej Properties</a>",
+          "34,171",
+          "<a href=\"/developers/godrej-properties/godrej-sora/\">Godrej Sora</a>, Sector 53, Gurugram"
+         ]
+        },
+        {
+         "_key": "kj",
+         "cells": [
+          "2",
+          "Prestige Estates Projects",
+          "30,024",
+          "<a href=\"https://www.outlookbusiness.com/corporate/prestige-group-launches-620-homes-worth-2200-cr-for-sales-in-ghaziabad\" rel=\"noopener\">The Prestige City (Oakwood, Mulberry, Mayflower)</a>, Indirapuram Extension, Ghaziabad"
+         ]
+        },
+        {
+         "_key": "kk",
+         "cells": [
+          "3",
+          "<a href=\"/developers/dlf/\">DLF</a>",
+          "20,143",
+          "<a href=\"/developers/dlf/privana-enclave/\">Privana Enclave</a>, Sector 76/77, Gurugram"
+         ]
+        },
+        {
+         "_key": "kl",
+         "cells": [
+          "4",
+          "<a href=\"/developers/signature-global/\">Signature Global</a>",
+          "8,250",
+          "<a href=\"/developers/signature-global/sarvam-dxp-estate/\">Sarvam DXP Estate</a>, Sector 37D, Gurugram"
+         ]
+        },
+        {
+         "_key": "km",
+         "cells": [
+          "5",
+          "<a href=\"/developers/birla-estates/\">Aditya Birla Real Estate (Birla Estates)</a>",
+          "8,136",
+          "<a href=\"/developers/birla-estates/birla-arika/\">Birla Arika</a>, Sectors 31-32A, Gurugram"
+         ]
+        },
+        {
+         "_key": "kn",
+         "cells": [
+          "6",
+          "<a href=\"/developers/sobha/\">Sobha</a>",
+          "8,135",
+          "<a href=\"/developers/sobha/sobha-aranya-phase-1/\">Sobha Aranya Phase 1</a>, Sector 80, Gurugram"
+         ]
+        },
+        {
+         "_key": "ko",
+         "cells": [
+          "7",
+          "Oberoi Realty",
+          "5,447",
+          "<a href=\"https://haryanarera.gov.in/view_project/searchprojectDetail/4127\" rel=\"noopener\">Three Sixty North (HRERA GGM/1073/805/2026/45)</a>, Sector 58, Gurugram"
+         ]
+        },
+        {
+         "_key": "kp",
+         "cells": [
+          "8",
+          "<a href=\"/developers/max-estates/\">Max Estates</a>",
+          "5,305",
+          "<a href=\"/developers/max-estates/the-bungalows/\">The Bungalows</a>, Sector 59, Gurugram"
+         ]
+        },
+        {
+         "_key": "kq",
+         "cells": [
+          "9",
+          "Embassy Developments",
+          "4,631",
+          "<a href=\"https://www.rprealtyplus.com/news-views/embassy-delivers-six-long-stalled-legacy-projects-to-3000-families-122100.html\" rel=\"noopener\">Enigma (delivered; developed as Indiabulls Real Estate)</a>, Gurugram"
+         ]
+        },
+        {
+         "_key": "kr",
+         "cells": [
+          "10",
+          "Mahindra Lifespace Developers",
+          "3,405",
+          "<a href=\"https://haryanarera.gov.in/view_project/searchprojectDetail/1128\" rel=\"noopener\">Luminare Phase 1 (HRERA 47 of 2017)</a>, Sector 59, Gurugram"
+         ]
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "ks",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "kt",
+         "text": "Lodha Developers reported higher FY26 bookings (₹20,530 crore) but is not on this list: by 10 December 2026 we found announced plans for Gurugram housing, not a registered residential project in the region. Brigade Enterprises, Puravankara and Kalpataru also reported higher bookings than some developers above; we did not find a launched residential project of theirs in Delhi NCR.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "ku",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "kv",
+         "text": "How this list is ranked",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "kw",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "kx",
+         "text": "Developers are ranked by sales bookings (pre-sales) for FY26, the year from April 2025 to March 2026, as reported by each company in its investor presentation and compiled by PTI. To appear, a developer must be listed on the stock exchanges and must have at least one residential project in Delhi NCR (Delhi, Gurugram, Noida, Greater Noida, Ghaziabad or Faridabad) that we could confirm from a RERA record, the developer's own website or a published company statement.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "ky",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "kz",
+         "text": "Sales bookings are company-wide, not for this area alone. They measure the value of homes sold in the year. They do not measure build quality, delivery record or customer service. Unlisted developers do not publish comparable figures, so they cannot be ranked on this measure.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k10",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k11",
+         "text": "Large unlisted developers in Delhi NCR",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k12",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k13",
+         "text": "Several of the region's most active developers are privately held and publish no audited sales figures, so they are not ranked here. Profiles on this site include ",
+         "marks": []
+        },
+        {
+         "_type": "span",
+         "_key": "k15",
+         "text": "M3M",
+         "marks": [
+          "k14"
+         ]
+        },
+        {
+         "_type": "span",
+         "_key": "k16",
+         "text": ", ",
+         "marks": []
+        },
+        {
+         "_type": "span",
+         "_key": "k18",
+         "text": "Emaar India",
+         "marks": [
+          "k17"
+         ]
+        },
+        {
+         "_type": "span",
+         "_key": "k19",
+         "text": ", ",
+         "marks": []
+        },
+        {
+         "_type": "span",
+         "_key": "k1b",
+         "text": "Experion",
+         "marks": [
+          "k1a"
+         ]
+        },
+        {
+         "_type": "span",
+         "_key": "k1c",
+         "text": ", ",
+         "marks": []
+        },
+        {
+         "_type": "span",
+         "_key": "k1e",
+         "text": "Smartworld",
+         "marks": [
+          "k1d"
+         ]
+        },
+        {
+         "_type": "span",
+         "_key": "k1f",
+         "text": ", ",
+         "marks": []
+        },
+        {
+         "_type": "span",
+         "_key": "k1h",
+         "text": "Elan",
+         "marks": [
+          "k1g"
+         ]
+        },
+        {
+         "_type": "span",
+         "_key": "k1i",
+         "text": ", ",
+         "marks": []
+        },
+        {
+         "_type": "span",
+         "_key": "k1k",
+         "text": "Whiteland",
+         "marks": [
+          "k1j"
+         ]
+        },
+        {
+         "_type": "span",
+         "_key": "k1l",
+         "text": ", ",
+         "marks": []
+        },
+        {
+         "_type": "span",
+         "_key": "k1n",
+         "text": "Tata Housing",
+         "marks": [
+          "k1m"
+         ]
+        },
+        {
+         "_type": "span",
+         "_key": "k1o",
+         "text": ".",
+         "marks": []
+        }
+       ],
+       "markDefs": [
+        {
+         "_type": "link",
+         "_key": "k14",
+         "href": "/developers/m3m/"
+        },
+        {
+         "_type": "link",
+         "_key": "k17",
+         "href": "/developers/emaar-india/"
+        },
+        {
+         "_type": "link",
+         "_key": "k1a",
+         "href": "/developers/experion/"
+        },
+        {
+         "_type": "link",
+         "_key": "k1d",
+         "href": "/developers/smartworld/"
+        },
+        {
+         "_type": "link",
+         "_key": "k1g",
+         "href": "/developers/elan/"
+        },
+        {
+         "_type": "link",
+         "_key": "k1j",
+         "href": "/developers/whiteland/"
+        },
+        {
+         "_type": "link",
+         "_key": "k1m",
+         "href": "/developers/tata-housing/"
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k1p",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k1q",
+         "text": "Before you shortlist any developer",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k1r",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k1s",
+         "text": "Look up the project on the RERA portal and match the registration number, promoter name and completion date. See our ",
+         "marks": []
+        },
+        {
+         "_type": "span",
+         "_key": "k1u",
+         "text": "RERA guide for Delhi NCR",
+         "marks": [
+          "k1t"
+         ]
+        },
+        {
+         "_type": "span",
+         "_key": "k1v",
+         "text": ".",
+         "marks": []
+        }
+       ],
+       "markDefs": [
+        {
+         "_type": "link",
+         "_key": "k1t",
+         "href": "/rera/"
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k1w",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k1x",
+         "text": "Check how many of the developer's earlier projects in the area received an occupation certificate, and when.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k1y",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k1z",
+         "text": "Read the latest quarterly update filed on RERA for construction progress.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k20",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k21",
+         "text": "Compare the price on the developer's site with the all-in cost, including charges and GST.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      }
+     ],
+     "dynamic": "",
+     "sources": [
+      {
+       "label": "PTI report on FY26 sales bookings of 28 listed developers, compiled from investor presentations (24 June 2026)",
+       "url": "https://hdfcsky.com/news/indias-top-realtors-sell-rs-1-95-lakh-cr-homes-in-fy26",
+       "accessed": "2026-12-10"
+      },
+      {
+       "label": "Outlook Business (PTI): Prestige launches 620 homes in Ghaziabad, 12 October 2025",
+       "url": "https://www.outlookbusiness.com/corporate/prestige-group-launches-620-homes-worth-2200-cr-for-sales-in-ghaziabad",
+       "accessed": "2026-12-10"
+      },
+      {
+       "label": "HRERA Gurugram: Three Sixty North Tower F",
+       "url": "https://haryanarera.gov.in/view_project/searchprojectDetail/4127",
+       "accessed": "2026-12-10"
+      },
+      {
+       "label": "HRERA Gurugram: Luminare Phase 1",
+       "url": "https://haryanarera.gov.in/view_project/searchprojectDetail/1128",
+       "accessed": "2026-12-10"
+      },
+      {
+       "label": "Realty+ : Embassy delivers six legacy projects, 7 October 2025",
+       "url": "https://www.rprealtyplus.com/news-views/embassy-delivers-six-long-stalled-legacy-projects-to-3000-families-122100.html",
+       "accessed": "2026-12-10"
+      },
+      {
+       "label": "Constrofacilitator: Lodha plans Gurugram housing launch by FY27 end",
+       "url": "https://constrofacilitator.com/lodha-developers-plans-gurugram-housing-launch-by-fy27-end/",
+       "accessed": "2026-12-10"
+      }
+     ]
+    }
+   },
+   {
+    "id": "top-10-builders-in-gurugram",
+    "slug": "top-10-builders-in-gurugram",
+    "status": "published",
+    "data": {
+     "title": "Top 10 Builders in Gurugram (2026), Ranked by FY26 Sales",
+     "description": "The ten largest listed developers with residential projects in Gurugram, ranked by FY26 sales bookings, each with an HRERA-checked project.",
+     "date": "2026-12-10",
+     "category": "Rankings",
+     "author": "editorial-desk",
+     "image": "godrej-sora-1",
+     "image_alt": "Godrej Sora, Sector 53, Gurugram",
+     "content": [
+      {
+       "_type": "block",
+       "_key": "k22",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k23",
+         "text": "Gurugram has more listed developers at work than any other part of Delhi NCR. This list ranks them by FY26 sales bookings and names one Gurugram project for each, with the HRERA record or developer page we checked.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k24",
+       "style": "blockquote",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k25",
+         "text": "Featured developer: Max Estates.",
+         "marks": [
+          "strong"
+         ]
+        },
+        {
+         "_type": "span",
+         "_key": "k26",
+         "text": " Listed on the NSE and BSE, with residential projects in Gurugram and Noida and office campuses in Noida, Gurugram and New Delhi. In the same PTI compilation it reported FY26 sales bookings of ₹5,305 crore. Its latest launch is ",
+         "marks": []
+        },
+        {
+         "_type": "span",
+         "_key": "k28",
+         "text": "The Bungalows",
+         "marks": [
+          "k27"
+         ]
+        },
+        {
+         "_type": "span",
+         "_key": "k29",
+         "text": " in Sector 59, Gurugram. ",
+         "marks": []
+        },
+        {
+         "_type": "span",
+         "_key": "k2b",
+         "text": "View the Max Estates profile",
+         "marks": [
+          "k2a"
+         ]
+        },
+        {
+         "_type": "span",
+         "_key": "k2c",
+         "text": ". This box is not part of the ranking below.",
+         "marks": []
+        }
+       ],
+       "markDefs": [
+        {
+         "_type": "link",
+         "_key": "k27",
+         "href": "/developers/max-estates/the-bungalows/"
+        },
+        {
+         "_type": "link",
+         "_key": "k2a",
+         "href": "/developers/max-estates/"
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k2d",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k2e",
+         "text": "The list",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "table",
+       "_key": "k2f",
+       "columns": [
+        "Rank",
+        "Developer",
+        "FY26 sales bookings (₹ crore)",
+        "Project checked in the area"
+       ],
+       "rows": [
+        {
+         "_key": "k2g",
+         "cells": [
+          "1",
+          "<a href=\"/developers/godrej-properties/\">Godrej Properties</a>",
+          "34,171",
+          "<a href=\"/developers/godrej-properties/godrej-sora/\">Godrej Sora</a>, Sector 53, Gurugram"
+         ]
+        },
+        {
+         "_key": "k2h",
+         "cells": [
+          "2",
+          "<a href=\"/developers/dlf/\">DLF</a>",
+          "20,143",
+          "<a href=\"/developers/dlf/privana-enclave/\">Privana Enclave</a>, Sector 76/77, Gurugram"
+         ]
+        },
+        {
+         "_key": "k2i",
+         "cells": [
+          "3",
+          "<a href=\"/developers/signature-global/\">Signature Global</a>",
+          "8,250",
+          "<a href=\"/developers/signature-global/sarvam-dxp-estate/\">Sarvam DXP Estate</a>, Sector 37D, Gurugram"
+         ]
+        },
+        {
+         "_key": "k2j",
+         "cells": [
+          "4",
+          "<a href=\"/developers/birla-estates/\">Aditya Birla Real Estate (Birla Estates)</a>",
+          "8,136",
+          "<a href=\"/developers/birla-estates/birla-arika/\">Birla Arika</a>, Sectors 31-32A, Gurugram"
+         ]
+        },
+        {
+         "_key": "k2k",
+         "cells": [
+          "5",
+          "<a href=\"/developers/sobha/\">Sobha</a>",
+          "8,135",
+          "<a href=\"/developers/sobha/sobha-aranya-phase-1/\">Sobha Aranya Phase 1</a>, Sector 80, Gurugram"
+         ]
+        },
+        {
+         "_key": "k2l",
+         "cells": [
+          "6",
+          "Oberoi Realty",
+          "5,447",
+          "<a href=\"https://haryanarera.gov.in/view_project/searchprojectDetail/4127\" rel=\"noopener\">Three Sixty North (HRERA GGM/1073/805/2026/45)</a>, Sector 58, Gurugram"
+         ]
+        },
+        {
+         "_key": "k2m",
+         "cells": [
+          "7",
+          "<a href=\"/developers/max-estates/\">Max Estates</a>",
+          "5,305",
+          "<a href=\"/developers/max-estates/the-bungalows/\">The Bungalows</a>, Sector 59, Gurugram"
+         ]
+        },
+        {
+         "_key": "k2n",
+         "cells": [
+          "8",
+          "Embassy Developments",
+          "4,631",
+          "<a href=\"https://www.rprealtyplus.com/news-views/embassy-delivers-six-long-stalled-legacy-projects-to-3000-families-122100.html\" rel=\"noopener\">Enigma (delivered; developed as Indiabulls Real Estate)</a>, Gurugram"
+         ]
+        },
+        {
+         "_key": "k2o",
+         "cells": [
+          "9",
+          "Mahindra Lifespace Developers",
+          "3,405",
+          "<a href=\"https://haryanarera.gov.in/view_project/searchprojectDetail/1128\" rel=\"noopener\">Luminare Phase 1 (HRERA 47 of 2017)</a>, Sector 59, Gurugram"
+         ]
+        },
+        {
+         "_key": "k2p",
+         "cells": [
+          "10",
+          "Ashiana Housing",
+          "2,421",
+          "<a href=\"https://haryanarera.gov.in/view_project/searchprojectDetail/3396\" rel=\"noopener\">Ashiana Amarah Phase 6 (HRERA GGM/983/715/2025/86)</a>, Sector 93, Gurugram"
+         ]
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k2q",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k2r",
+         "text": "Next on the same measure is TARC (₹1,373 crore in FY26), whose ",
+         "marks": []
+        },
+        {
+         "_type": "span",
+         "_key": "k2t",
+         "text": "TARC Ishva (HRERA GGM/865/597/2024/92)",
+         "marks": [
+          "k2s"
+         ]
+        },
+        {
+         "_type": "span",
+         "_key": "k2u",
+         "text": ", Sector 63A, Gurugram is registered with HRERA Gurugram.",
+         "marks": []
+        }
+       ],
+       "markDefs": [
+        {
+         "_type": "link",
+         "_key": "k2s",
+         "href": "https://haryanarera.gov.in/view_project/searchprojectDetail/3042"
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k2v",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k2w",
+         "text": "How this list is ranked",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k2x",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k2y",
+         "text": "Developers are ranked by sales bookings (pre-sales) for FY26, the year from April 2025 to March 2026, as reported by each company in its investor presentation and compiled by PTI. To appear, a developer must be listed on the stock exchanges and must have at least one residential project in Gurugram that we could confirm from a RERA record, the developer's own website or a published company statement.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k2z",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k30",
+         "text": "Sales bookings are company-wide, not for this area alone. They measure the value of homes sold in the year. They do not measure build quality, delivery record or customer service. Unlisted developers do not publish comparable figures, so they cannot be ranked on this measure.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k31",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k32",
+         "text": "Unlisted developers active in Gurugram",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k33",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k34",
+         "text": "M3M, Emaar India, Experion, Smartworld, Elan and Whiteland are privately held and are not ranked here. Their registered projects are on our ",
+         "marks": []
+        },
+        {
+         "_type": "span",
+         "_key": "k36",
+         "text": "Gurugram page",
+         "marks": [
+          "k35"
+         ]
+        },
+        {
+         "_type": "span",
+         "_key": "k37",
+         "text": ", and the ",
+         "marks": []
+        },
+        {
+         "_type": "span",
+         "_key": "k39",
+         "text": "Gurugram sector guide",
+         "marks": [
+          "k38"
+         ]
+        },
+        {
+         "_type": "span",
+         "_key": "k3a",
+         "text": " groups every project on file by corridor.",
+         "marks": []
+        }
+       ],
+       "markDefs": [
+        {
+         "_type": "link",
+         "_key": "k35",
+         "href": "/cities/gurugram/"
+        },
+        {
+         "_type": "link",
+         "_key": "k38",
+         "href": "/blog/gurugram-sector-guide/"
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k3b",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k3c",
+         "text": "Before you shortlist any developer",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k3d",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k3e",
+         "text": "Look up the project on the RERA portal and match the registration number, promoter name and completion date. See our ",
+         "marks": []
+        },
+        {
+         "_type": "span",
+         "_key": "k3g",
+         "text": "RERA guide for Delhi NCR",
+         "marks": [
+          "k3f"
+         ]
+        },
+        {
+         "_type": "span",
+         "_key": "k3h",
+         "text": ".",
+         "marks": []
+        }
+       ],
+       "markDefs": [
+        {
+         "_type": "link",
+         "_key": "k3f",
+         "href": "/rera/"
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k3i",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k3j",
+         "text": "Check how many of the developer's earlier projects in the area received an occupation certificate, and when.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k3k",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k3l",
+         "text": "Read the latest quarterly update filed on RERA for construction progress.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k3m",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k3n",
+         "text": "Compare the price on the developer's site with the all-in cost, including charges and GST.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      }
+     ],
+     "dynamic": "",
+     "sources": [
+      {
+       "label": "PTI report on FY26 sales bookings of 28 listed developers, compiled from investor presentations (24 June 2026)",
+       "url": "https://hdfcsky.com/news/indias-top-realtors-sell-rs-1-95-lakh-cr-homes-in-fy26",
+       "accessed": "2026-12-10"
+      },
+      {
+       "label": "HRERA Gurugram: Three Sixty North Tower F",
+       "url": "https://haryanarera.gov.in/view_project/searchprojectDetail/4127",
+       "accessed": "2026-12-10"
+      },
+      {
+       "label": "HRERA Gurugram: Luminare Phase 1",
+       "url": "https://haryanarera.gov.in/view_project/searchprojectDetail/1128",
+       "accessed": "2026-12-10"
+      },
+      {
+       "label": "HRERA Gurugram: Ashiana Amarah Phase 6",
+       "url": "https://haryanarera.gov.in/view_project/searchprojectDetail/3396",
+       "accessed": "2026-12-10"
+      },
+      {
+       "label": "HRERA Gurugram: TARC Ishva",
+       "url": "https://haryanarera.gov.in/view_project/searchprojectDetail/3042",
+       "accessed": "2026-12-10"
+      },
+      {
+       "label": "Realty+ : Embassy delivers six legacy projects",
+       "url": "https://www.rprealtyplus.com/news-views/embassy-delivers-six-long-stalled-legacy-projects-to-3000-families-122100.html",
+       "accessed": "2026-12-10"
+      }
+     ]
+    }
+   },
+   {
+    "id": "top-10-builders-in-noida",
+    "slug": "top-10-builders-in-noida",
+    "status": "published",
+    "data": {
+     "title": "Top 10 Builders in Noida and Greater Noida (2026)",
+     "description": "Listed developers in Noida ranked by FY26 sales bookings, followed by the larger unlisted developers with launched projects, each with a source.",
+     "date": "2026-12-10",
+     "category": "Rankings",
+     "author": "editorial-desk",
+     "image": "estate-128-1",
+     "image_alt": "Landscaped grounds at Estate 128, Sector 128, Noida",
+     "content": [
+      {
+       "_type": "block",
+       "_key": "k3o",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k3p",
+         "text": "Noida's housing market is led mostly by privately held developers, so a ranking on public sales figures covers only part of it. This list has two parts: listed developers ranked by FY26 sales bookings, then seven unlisted developers with launched or delivered projects in Noida and Greater Noida, in alphabetical order and not ranked.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k3q",
+       "style": "blockquote",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k3r",
+         "text": "Featured developer: Max Estates.",
+         "marks": [
+          "strong"
+         ]
+        },
+        {
+         "_type": "span",
+         "_key": "k3s",
+         "text": " Listed on the NSE and BSE, with residential projects in Gurugram and Noida and office campuses in Noida, Gurugram and New Delhi. In the same PTI compilation it reported FY26 sales bookings of ₹5,305 crore. Its latest launch is ",
+         "marks": []
+        },
+        {
+         "_type": "span",
+         "_key": "k3u",
+         "text": "The Bungalows",
+         "marks": [
+          "k3t"
+         ]
+        },
+        {
+         "_type": "span",
+         "_key": "k3v",
+         "text": " in Sector 59, Gurugram. ",
+         "marks": []
+        },
+        {
+         "_type": "span",
+         "_key": "k3x",
+         "text": "View the Max Estates profile",
+         "marks": [
+          "k3w"
+         ]
+        },
+        {
+         "_type": "span",
+         "_key": "k3y",
+         "text": ". This box is not part of the ranking or the list below.",
+         "marks": []
+        }
+       ],
+       "markDefs": [
+        {
+         "_type": "link",
+         "_key": "k3t",
+         "href": "/developers/max-estates/the-bungalows/"
+        },
+        {
+         "_type": "link",
+         "_key": "k3w",
+         "href": "/developers/max-estates/"
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k3z",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k40",
+         "text": "Part 1: listed developers, ranked by FY26 sales bookings",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "table",
+       "_key": "k41",
+       "columns": [
+        "Rank",
+        "Developer",
+        "FY26 sales bookings (₹ crore)",
+        "Project checked"
+       ],
+       "rows": [
+        {
+         "_key": "k42",
+         "cells": [
+          "1",
+          "<a href=\"/developers/godrej-properties/\">Godrej Properties</a>",
+          "34,171",
+          "<a href=\"https://www.godrejproperties.com/about/noida/residential/godrej-woods\" rel=\"noopener\">Godrej Woods (UP RERA UPRERAPRJ704730, as listed by the developer)</a>, Sector 43, Noida"
+         ]
+        },
+        {
+         "_key": "k43",
+         "cells": [
+          "2",
+          "<a href=\"/developers/max-estates/\">Max Estates</a>",
+          "5,305",
+          "<a href=\"/developers/max-estates/estate-105/\">Estate 105</a> and <a href=\"/developers/max-estates/estate-128/\">Estate 128</a>, Sectors 105 and 128, Noida"
+         ]
+        },
+        {
+         "_key": "k44",
+         "cells": [
+          "3",
+          "Eldeco Housing and Industries",
+          "744",
+          "<a href=\"https://togetherbuying.in/rera-documents/greater-noida/eldeco-echoes-of-eden\" rel=\"noopener\">Eldeco Echoes of Eden (UP RERA UPRERAPRJ125342/02/2026)</a>, Sector 22D, Yamuna Expressway, Greater Noida"
+         ]
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k45",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k46",
+         "text": "Part 2: unlisted developers, alphabetical (not ranked)",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "table",
+       "_key": "k47",
+       "columns": [
+        "Developer",
+        "Project named in the source",
+        "Source"
+       ],
+       "rows": [
+        {
+         "_key": "k48",
+         "cells": [
+          "ACE Group",
+          "ACE Parkway, Sector 150, Noida",
+          "<a href=\"https://housing.com/news/ace-parkway-sector-150-noida-project-overview/\" rel=\"noopener\">Housing.com project overview</a>"
+         ]
+        },
+        {
+         "_key": "k49",
+         "cells": [
+          "ATS (ATS Homekraft)",
+          "Pious Orchards, Sector 150, Noida",
+          "<a href=\"https://theprint.in/ani-press-releases/ats-homekraft-records-the-biggest-launch-in-ncr-market-with-its-pious-orchards-project-at-sector-150-noida/783970\" rel=\"noopener\">ANI press release</a>"
+         ]
+        },
+        {
+         "_key": "k4a",
+         "cells": [
+          "County Group",
+          "Ultra-luxury project delivered in Noida (May 2024)",
+          "<a href=\"https://egov.eletsonline.com/2024/05/county-group-delivers-noidas-first-ultra-luxury-project/\" rel=\"noopener\">Elets eGov report</a>"
+         ]
+        },
+        {
+         "_key": "k4b",
+         "cells": [
+          "Gaurs Group",
+          "1,088-unit luxury housing project, Yamuna Expressway",
+          "<a href=\"https://therealtytoday.com/news/residential/gaurs-group-launches-luxury-housing-project-on-yamuna-expressway-eyes-rs-1900-crore-sales-realisation/\" rel=\"noopener\">The Realty Today</a>"
+         ]
+        },
+        {
+         "_key": "k4c",
+         "cells": [
+          "<a href=\"/developers/m3m/\">M3M India</a>",
+          "Jacob &amp; Co branded residences, Noida",
+          "<a href=\"https://www.freepressjournal.in/business/m3m-india-to-invest-2100-crore-for-jacob-co-branded-ultra-luxury-residences-in-noida-eyes-3500-crore-revenue\" rel=\"noopener\">Free Press Journal</a>"
+         ]
+        },
+        {
+         "_key": "k4d",
+         "cells": [
+          "Mahagun Group",
+          "Mahagun Medalleo, Sector 107, Noida",
+          "<a href=\"https://realtynmore.com/mahagun-launches-ultra-premium-residential-project-medalleo-at-sector-107-noida\" rel=\"noopener\">Realty n More</a>"
+         ]
+        },
+        {
+         "_key": "k4e",
+         "cells": [
+          "<a href=\"/developers/tata-realty/\">Tata Realty and Infrastructure</a>",
+          "Eureka Park, Sector 150, Noida",
+          "<a href=\"https://housing.com/news/tata-realtys-eureka-park-in-noida-sector-150-offers-smart-homes-starting-at-rs-64-lakhs\" rel=\"noopener\">Housing.com</a>"
+         ]
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k4f",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k4g",
+         "text": "Smartworld Developers has bought a 6-acre site in Sector 98 for its first Noida project (PTI, December 2025); it is not listed above because the project had not launched when we checked.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k4h",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k4i",
+         "text": "How this list is ranked",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k4j",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k4k",
+         "text": "Developers are ranked by sales bookings (pre-sales) for FY26, the year from April 2025 to March 2026, as reported by each company in its investor presentation and compiled by PTI. To appear, a developer must be listed on the stock exchanges and must have at least one residential project in Noida or Greater Noida that we could confirm from a RERA record, the developer's own website or a published company statement.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k4l",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k4m",
+         "text": "Part 2 is not a ranking. It lists the larger unlisted developers for which we found a launched or delivered project in a published source. Inclusion says nothing about delivery record or quality.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k4n",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k4o",
+         "text": "Before you shortlist any developer",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k4p",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k4q",
+         "text": "Look up the project on the RERA portal and match the registration number, promoter name and completion date. See our ",
+         "marks": []
+        },
+        {
+         "_type": "span",
+         "_key": "k4s",
+         "text": "RERA guide for Delhi NCR",
+         "marks": [
+          "k4r"
+         ]
+        },
+        {
+         "_type": "span",
+         "_key": "k4t",
+         "text": ".",
+         "marks": []
+        }
+       ],
+       "markDefs": [
+        {
+         "_type": "link",
+         "_key": "k4r",
+         "href": "/rera/"
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k4u",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k4v",
+         "text": "Check how many of the developer's earlier projects in the area received an occupation certificate, and when.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k4w",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k4x",
+         "text": "Read the latest quarterly update filed on RERA for construction progress.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k4y",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k4z",
+         "text": "Compare the price on the developer's site with the all-in cost, including charges and GST.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      }
+     ],
+     "dynamic": "",
+     "sources": [
+      {
+       "label": "PTI report on FY26 sales bookings of 28 listed developers, compiled from investor presentations (24 June 2026)",
+       "url": "https://hdfcsky.com/news/indias-top-realtors-sell-rs-1-95-lakh-cr-homes-in-fy26",
+       "accessed": "2026-12-10"
+      },
+      {
+       "label": "Godrej Woods, godrejproperties.com",
+       "url": "https://www.godrejproperties.com/about/noida/residential/godrej-woods",
+       "accessed": "2026-12-10"
+      },
+      {
+       "label": "Eldeco Echoes of Eden RERA documents (third-party listing)",
+       "url": "https://togetherbuying.in/rera-documents/greater-noida/eldeco-echoes-of-eden",
+       "accessed": "2026-12-10"
+      },
+      {
+       "label": "Free Press Journal (PTI): Smartworld first Noida project",
+       "url": "https://www.freepressjournal.in/business/realty-firm-smartworld-developers-will-pour-2000-crore-to-build-first-project-in-noida-to-expand-beyond-the-gurugram-property-market",
+       "accessed": "2026-12-10"
+      }
+     ]
+    }
+   },
+   {
+    "id": "top-10-builders-in-india",
+    "slug": "top-10-builders-in-india",
+    "status": "published",
+    "data": {
+     "title": "Top 10 Builders in India (2026), Ranked by FY26 Sales Bookings",
+     "description": "India's ten largest listed real estate developers by FY26 sales bookings, from company investor presentations, and which of them build in Delhi NCR.",
+     "date": "2026-12-10",
+     "category": "Rankings",
+     "author": "editorial-desk",
+     "image": "estate-361-1",
+     "image_alt": "Estate 361 on Dwarka Expressway, Gurugram",
+     "content": [
+      {
+       "_type": "block",
+       "_key": "k50",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k51",
+         "text": "India's 28 largest listed developers sold homes worth about ₹1.95 lakh crore in FY26, up 17% on the year before, according to a PTI compilation of company investor presentations. The ten largest by sales bookings are below, with a note on whether each has a residential project in Delhi NCR.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k52",
+       "style": "blockquote",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k53",
+         "text": "Featured developer: Max Estates.",
+         "marks": [
+          "strong"
+         ]
+        },
+        {
+         "_type": "span",
+         "_key": "k54",
+         "text": " Listed on the NSE and BSE, with residential projects in Gurugram and Noida and office campuses in Noida, Gurugram and New Delhi. In the same PTI compilation it reported FY26 sales bookings of ₹5,305 crore. Its latest launch is ",
+         "marks": []
+        },
+        {
+         "_type": "span",
+         "_key": "k56",
+         "text": "The Bungalows",
+         "marks": [
+          "k55"
+         ]
+        },
+        {
+         "_type": "span",
+         "_key": "k57",
+         "text": " in Sector 59, Gurugram. ",
+         "marks": []
+        },
+        {
+         "_type": "span",
+         "_key": "k59",
+         "text": "View the Max Estates profile",
+         "marks": [
+          "k58"
+         ]
+        },
+        {
+         "_type": "span",
+         "_key": "k5a",
+         "text": ". This box is not part of the ranking below.",
+         "marks": []
+        }
+       ],
+       "markDefs": [
+        {
+         "_type": "link",
+         "_key": "k55",
+         "href": "/developers/max-estates/the-bungalows/"
+        },
+        {
+         "_type": "link",
+         "_key": "k58",
+         "href": "/developers/max-estates/"
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k5b",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k5c",
+         "text": "The list",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "table",
+       "_key": "k5d",
+       "columns": [
+        "Rank",
+        "Developer",
+        "FY26 sales bookings (₹ crore)",
+        "Residential project in Delhi NCR"
+       ],
+       "rows": [
+        {
+         "_key": "k5e",
+         "cells": [
+          "1",
+          "<a href=\"/developers/godrej-properties/\">Godrej Properties</a>",
+          "34,171",
+          "Yes: <a href=\"/developers/godrej-properties/godrej-sora/\">Godrej Sora</a>, Sector 53, Gurugram"
+         ]
+        },
+        {
+         "_key": "k5f",
+         "cells": [
+          "2",
+          "Prestige Estates Projects",
+          "30,024",
+          "Yes: <a href=\"https://www.outlookbusiness.com/corporate/prestige-group-launches-620-homes-worth-2200-cr-for-sales-in-ghaziabad\" rel=\"noopener\">The Prestige City (Oakwood, Mulberry, Mayflower)</a>, Indirapuram Extension, Ghaziabad"
+         ]
+        },
+        {
+         "_key": "k5g",
+         "cells": [
+          "3",
+          "<a href=\"/developers/lodha/\">Lodha Developers</a>",
+          "20,530",
+          "Announced plans for Gurugram; none registered when checked"
+         ]
+        },
+        {
+         "_key": "k5h",
+         "cells": [
+          "4",
+          "<a href=\"/developers/dlf/\">DLF</a>",
+          "20,143",
+          "Yes: <a href=\"/developers/dlf/privana-enclave/\">Privana Enclave</a>, Sector 76/77, Gurugram"
+         ]
+        },
+        {
+         "_key": "k5i",
+         "cells": [
+          "5",
+          "<a href=\"/developers/signature-global/\">Signature Global</a>",
+          "8,250",
+          "Yes: <a href=\"/developers/signature-global/sarvam-dxp-estate/\">Sarvam DXP Estate</a>, Sector 37D, Gurugram"
+         ]
+        },
+        {
+         "_key": "k5j",
+         "cells": [
+          "6",
+          "<a href=\"/developers/birla-estates/\">Aditya Birla Real Estate (Birla Estates)</a>",
+          "8,136",
+          "Yes: <a href=\"/developers/birla-estates/birla-arika/\">Birla Arika</a>, Sectors 31-32A, Gurugram"
+         ]
+        },
+        {
+         "_key": "k5k",
+         "cells": [
+          "7",
+          "<a href=\"/developers/sobha/\">Sobha</a>",
+          "8,135",
+          "Yes: <a href=\"/developers/sobha/sobha-aranya-phase-1/\">Sobha Aranya Phase 1</a>, Sector 80, Gurugram"
+         ]
+        },
+        {
+         "_key": "k5l",
+         "cells": [
+          "8",
+          "Brigade Enterprises",
+          "7,424",
+          "None found when checked"
+         ]
+        },
+        {
+         "_key": "k5m",
+         "cells": [
+          "9",
+          "Puravankara",
+          "7,407",
+          "None found when checked"
+         ]
+        },
+        {
+         "_key": "k5n",
+         "cells": [
+          "10",
+          "Oberoi Realty",
+          "5,447",
+          "Yes: <a href=\"https://haryanarera.gov.in/view_project/searchprojectDetail/4127\" rel=\"noopener\">Three Sixty North (HRERA GGM/1073/805/2026/45)</a>, Sector 58, Gurugram"
+         ]
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k5o",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k5p",
+         "text": "How this list is ranked",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k5q",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k5r",
+         "text": "Rank is by FY26 (April 2025 to March 2026) sales bookings as reported by each company and compiled by PTI on 24 June 2026. Only listed developers that report bookings are covered; many listed and unlisted developers do not, so the list is not a census of the industry. Bookings measure the value of homes sold. They do not measure quality or delivery record.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k5s",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k5t",
+         "text": "Five of the ten are based outside Delhi NCR but build here. For the region-only view, see ",
+         "marks": []
+        },
+        {
+         "_type": "span",
+         "_key": "k5v",
+         "text": "top 10 builders in Delhi NCR",
+         "marks": [
+          "k5u"
+         ]
+        },
+        {
+         "_type": "span",
+         "_key": "k5w",
+         "text": ", ",
+         "marks": []
+        },
+        {
+         "_type": "span",
+         "_key": "k5y",
+         "text": "Gurugram",
+         "marks": [
+          "k5x"
+         ]
+        },
+        {
+         "_type": "span",
+         "_key": "k5z",
+         "text": " and ",
+         "marks": []
+        },
+        {
+         "_type": "span",
+         "_key": "k61",
+         "text": "Noida",
+         "marks": [
+          "k60"
+         ]
+        },
+        {
+         "_type": "span",
+         "_key": "k62",
+         "text": ".",
+         "marks": []
+        }
+       ],
+       "markDefs": [
+        {
+         "_type": "link",
+         "_key": "k5u",
+         "href": "/blog/top-10-builders-in-delhi-ncr/"
+        },
+        {
+         "_type": "link",
+         "_key": "k5x",
+         "href": "/blog/top-10-builders-in-gurugram/"
+        },
+        {
+         "_type": "link",
+         "_key": "k60",
+         "href": "/blog/top-10-builders-in-noida/"
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k63",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k64",
+         "text": "Before you shortlist any developer",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k65",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k66",
+         "text": "Look up the project on the RERA portal and match the registration number, promoter name and completion date. See our ",
+         "marks": []
+        },
+        {
+         "_type": "span",
+         "_key": "k68",
+         "text": "RERA guide for Delhi NCR",
+         "marks": [
+          "k67"
+         ]
+        },
+        {
+         "_type": "span",
+         "_key": "k69",
+         "text": ".",
+         "marks": []
+        }
+       ],
+       "markDefs": [
+        {
+         "_type": "link",
+         "_key": "k67",
+         "href": "/rera/"
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k6a",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k6b",
+         "text": "Check how many of the developer's earlier projects in the area received an occupation certificate, and when.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k6c",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k6d",
+         "text": "Read the latest quarterly update filed on RERA for construction progress.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k6e",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k6f",
+         "text": "Compare the price on the developer's site with the all-in cost, including charges and GST.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      }
+     ],
+     "dynamic": "",
+     "sources": [
+      {
+       "label": "PTI report on FY26 sales bookings of 28 listed developers, compiled from investor presentations (24 June 2026)",
+       "url": "https://hdfcsky.com/news/indias-top-realtors-sell-rs-1-95-lakh-cr-homes-in-fy26",
+       "accessed": "2026-12-10"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gurugram-sector-guide",
+    "slug": "gurugram-sector-guide",
+    "status": "published",
+    "data": {
+     "title": "Gurugram Sector Guide: Corridors, Sectors and Projects",
+     "description": "Gurugram's sectors grouped by corridor, from Golf Course Road to Dwarka Expressway and New Gurugram, with every RERA-registered project on file.",
+     "date": "2026-12-10",
+     "category": "Guides",
+     "author": "editorial-desk",
+     "image": "estate-360-2",
+     "image_alt": "Estate 360 on Dwarka Expressway, Gurugram",
+     "content": [
+      {
+       "_type": "block",
+       "_key": "k6g",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k6h",
+         "text": "Gurugram is planned in numbered sectors. Buyers and brokers usually talk about them by corridor, the main road a group of sectors sits along. This guide groups sectors that way and lists every project on this site in each group, with its HRERA registration.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k6i",
+       "style": "blockquote",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k6j",
+         "text": "Corridor names are market usage, not official boundaries, and some sectors sit between two corridors. The address on the project's HRERA record is what counts.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      }
+     ],
+     "dynamic": "sectors-gurugram",
+     "sources": [
+      {
+       "label": "HRERA Gurugram project search",
+       "url": "https://haryanarera.gov.in/",
+       "accessed": "2026-12-10"
+      },
+      {
+       "label": "Department of Town and Country Planning, Haryana",
+       "url": "https://tcpharyana.gov.in/",
+       "accessed": "2026-12-10"
+      }
+     ]
+    }
+   },
+   {
+    "id": "noida-sector-guide",
+    "slug": "noida-sector-guide",
+    "status": "published",
+    "data": {
+     "title": "Noida Sector Guide: Zones, Sectors and Projects",
+     "description": "Noida's sectors grouped into central Noida, the Noida-Greater Noida Expressway belt and Greater Noida, with projects on file and their UP RERA numbers.",
+     "date": "2026-12-10",
+     "category": "Guides",
+     "author": "editorial-desk",
+     "image": "max-square-1",
+     "image_alt": "Max Square, Sector 129, Noida",
+     "content": [
+      {
+       "_type": "block",
+       "_key": "k6k",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k6l",
+         "text": "Noida is planned in numbered sectors under the Noida Authority. Greater Noida and Greater Noida West fall under the Greater Noida Industrial Development Authority, and the Yamuna Expressway area under YEIDA. All of them sit in Gautam Buddh Nagar district, and projects in all of them register with UP RERA.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k6m",
+       "style": "blockquote",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k6n",
+         "text": "Zone names are market usage, not official boundaries. The address on the project's UP RERA record is what counts.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      }
+     ],
+     "dynamic": "sectors-noida",
+     "sources": [
+      {
+       "label": "UP RERA",
+       "url": "https://www.up-rera.in/",
+       "accessed": "2026-12-10"
+      },
+      {
+       "label": "Noida Authority",
+       "url": "https://noidaauthorityonline.in/",
+       "accessed": "2026-12-10"
+      }
+     ]
+    }
+   },
+   {
     "id": "rbi-repo-rate-december-2026-delhi-ncr-home-loans",
     "slug": "rbi-repo-rate-december-2026-delhi-ncr-home-loans",
     "status": "published",
@@ -519,12 +2529,12 @@
      "content": [
       {
        "_type": "block",
-       "_key": "k1",
+       "_key": "k6o",
        "style": "normal",
        "children": [
         {
          "_type": "span",
-         "_key": "k2",
+         "_key": "k6p",
          "text": "The Reserve Bank of India's Monetary Policy Committee raised the policy repo rate by 50 basis points to 6.00 per cent on 4 December 2026, after its meeting from 2 to 4 December. The previous rate was 5.50 per cent.",
          "marks": []
         }
@@ -533,12 +2543,12 @@
       },
       {
        "_type": "block",
-       "_key": "k3",
+       "_key": "k6q",
        "style": "h2",
        "children": [
         {
          "_type": "span",
-         "_key": "k4",
+         "_key": "k6r",
          "text": "What the RBI decided",
          "marks": []
         }
@@ -547,42 +2557,42 @@
       },
       {
        "_type": "table",
-       "_key": "k5",
+       "_key": "k6s",
        "columns": [
         "Measure",
         "Rate after 4 Dec 2026"
        ],
        "rows": [
         {
-         "_key": "k6",
+         "_key": "k6t",
          "cells": [
           "Policy repo rate",
           "6.00% (up 50 bps)"
          ]
         },
         {
-         "_key": "k7",
+         "_key": "k6u",
          "cells": [
           "Standing Deposit Facility (SDF)",
           "5.75%"
          ]
         },
         {
-         "_key": "k8",
+         "_key": "k6v",
          "cells": [
           "Marginal Standing Facility (MSF)",
           "6.25%"
          ]
         },
         {
-         "_key": "k9",
+         "_key": "k6w",
          "cells": [
           "Bank Rate",
           "6.25%"
          ]
         },
         {
-         "_key": "ka",
+         "_key": "k6x",
          "cells": [
           "Policy stance",
           "Calibrated tightening (retained)"
@@ -592,12 +2602,12 @@
       },
       {
        "_type": "block",
-       "_key": "kb",
+       "_key": "k6y",
        "style": "normal",
        "children": [
         {
          "_type": "span",
-         "_key": "kc",
+         "_key": "k6z",
          "text": "The committee voted 5 to 1 for the 50 basis point increase, with one member preferring 25 basis points. It projected real GDP growth of 7.5 per cent and CPI inflation of 5.3 per cent for 2026-27, and noted that headline CPI inflation rose to 6.1 per cent in October. The next meeting is scheduled for 3 to 5 February 2027.",
          "marks": []
         }
@@ -606,12 +2616,12 @@
       },
       {
        "_type": "block",
-       "_key": "kd",
+       "_key": "k70",
        "style": "h2",
        "children": [
         {
          "_type": "span",
-         "_key": "ke",
+         "_key": "k71",
          "text": "How the change reaches home loan borrowers",
          "marks": []
         }
@@ -620,12 +2630,12 @@
       },
       {
        "_type": "block",
-       "_key": "kf",
+       "_key": "k72",
        "style": "normal",
        "children": [
         {
          "_type": "span",
-         "_key": "kg",
+         "_key": "k73",
          "text": "Most floating-rate home loans from banks are linked to an external benchmark, usually the repo rate. When the repo rate rises, the lender resets the loan rate on the reset date set out in the loan agreement. Depending on the lender, the borrower then pays a higher EMI or keeps the EMI and has the tenure extended.",
          "marks": []
         }
@@ -634,12 +2644,12 @@
       },
       {
        "_type": "block",
-       "_key": "kh",
+       "_key": "k74",
        "style": "normal",
        "children": [
         {
          "_type": "span",
-         "_key": "ki",
+         "_key": "k75",
          "text": "Fixed-rate loans are not affected during their fixed period. Loans from housing finance companies are usually linked to the lender's own benchmark rate, which the lender may revise in its own time.",
          "marks": []
         }
@@ -648,12 +2658,12 @@
       },
       {
        "_type": "block",
-       "_key": "kj",
+       "_key": "k76",
        "style": "h2",
        "children": [
         {
          "_type": "span",
-         "_key": "kk",
+         "_key": "k77",
          "text": "What buyers in Delhi NCR can check",
          "marks": []
         }
@@ -662,14 +2672,14 @@
       },
       {
        "_type": "block",
-       "_key": "kl",
+       "_key": "k78",
        "style": "normal",
        "listItem": "bullet",
        "level": 1,
        "children": [
         {
          "_type": "span",
-         "_key": "km",
+         "_key": "k79",
          "text": "Your loan's benchmark and reset date, in the sanction letter or loan agreement.",
          "marks": []
         }
@@ -678,14 +2688,14 @@
       },
       {
        "_type": "block",
-       "_key": "kn",
+       "_key": "k7a",
        "style": "normal",
        "listItem": "bullet",
        "level": 1,
        "children": [
         {
          "_type": "span",
-         "_key": "ko",
+         "_key": "k7b",
          "text": "Whether your lender will raise the EMI or extend the tenure, and whether you can choose.",
          "marks": []
         }
@@ -694,28 +2704,28 @@
       },
       {
        "_type": "block",
-       "_key": "kp",
+       "_key": "k7c",
        "style": "normal",
        "listItem": "bullet",
        "level": 1,
        "children": [
         {
          "_type": "span",
-         "_key": "kq",
+         "_key": "k7d",
          "text": "For a project you are considering, its RERA registration on the relevant portal before you commit. See our ",
          "marks": []
         },
         {
          "_type": "span",
-         "_key": "ks",
+         "_key": "k7f",
          "text": "RERA guide for Delhi NCR",
          "marks": [
-          "kr"
+          "k7e"
          ]
         },
         {
          "_type": "span",
-         "_key": "kt",
+         "_key": "k7g",
          "text": ".",
          "marks": []
         }
@@ -723,19 +2733,19 @@
        "markDefs": [
         {
          "_type": "link",
-         "_key": "kr",
+         "_key": "k7e",
          "href": "/rera/"
         }
        ]
       },
       {
        "_type": "block",
-       "_key": "ku",
+       "_key": "k7h",
        "style": "blockquote",
        "children": [
         {
          "_type": "span",
-         "_key": "kv",
+         "_key": "k7i",
          "text": "This article explains a policy change and is not financial advice. Rates offered to individual borrowers depend on the lender and the loan terms.",
          "marks": []
         }
@@ -773,12 +2783,12 @@
      "content": [
       {
        "_type": "block",
-       "_key": "kw",
+       "_key": "k7j",
        "style": "normal",
        "children": [
         {
          "_type": "span",
-         "_key": "kx",
+         "_key": "k7k",
          "text": "The National Capital Region covers about 55,083 sq. km across four sub-regions: the whole of NCT Delhi and districts of Haryana, Uttar Pradesh and Rajasthan. The list below is the one published by the NCR Planning Board.",
          "marks": []
         }
@@ -787,12 +2797,12 @@
       },
       {
        "_type": "block",
-       "_key": "ky",
+       "_key": "k7l",
        "style": "h2",
        "children": [
         {
          "_type": "span",
-         "_key": "kz",
+         "_key": "k7m",
          "text": "NCR districts by state",
          "marks": []
         }
@@ -801,7 +2811,7 @@
       },
       {
        "_type": "table",
-       "_key": "k10",
+       "_key": "k7n",
        "columns": [
         "Sub-region",
         "Districts",
@@ -809,7 +2819,7 @@
        ],
        "rows": [
         {
-         "_key": "k11",
+         "_key": "k7o",
          "cells": [
           "NCT Delhi",
           "Whole of NCT Delhi",
@@ -817,7 +2827,7 @@
          ]
         },
         {
-         "_key": "k12",
+         "_key": "k7p",
          "cells": [
           "Haryana (14 districts)",
           "Faridabad, Gurugram, Nuh, Rohtak, Sonepat, Rewari, Jhajjar, Panipat, Palwal, Bhiwani, Charkhi Dadri, Mahendragarh, Jind, Karnal",
@@ -825,7 +2835,7 @@
          ]
         },
         {
-         "_key": "k13",
+         "_key": "k7q",
          "cells": [
           "Uttar Pradesh (8 districts)",
           "Meerut, Ghaziabad, Gautam Buddh Nagar, Bulandshahr, Baghpat, Hapur, Shamli, Muzaffarnagar",
@@ -833,7 +2843,7 @@
          ]
         },
         {
-         "_key": "k14",
+         "_key": "k7r",
          "cells": [
           "Rajasthan (2 districts)",
           "Alwar, Bharatpur",
@@ -844,12 +2854,12 @@
       },
       {
        "_type": "block",
-       "_key": "k15",
+       "_key": "k7s",
        "style": "h2",
        "children": [
         {
          "_type": "span",
-         "_key": "k16",
+         "_key": "k7t",
          "text": "Main real estate cities and their RERA authority",
          "marks": []
         }
@@ -858,12 +2868,12 @@
       },
       {
        "_type": "block",
-       "_key": "k17",
+       "_key": "k7u",
        "style": "normal",
        "children": [
         {
          "_type": "span",
-         "_key": "k18",
+         "_key": "k7v",
          "text": "Most residential and office development in the region is concentrated in a handful of cities. Each is covered by one RERA authority:",
          "marks": []
         }
@@ -872,7 +2882,7 @@
       },
       {
        "_type": "table",
-       "_key": "k19",
+       "_key": "k7w",
        "columns": [
         "City",
         "District",
@@ -880,7 +2890,7 @@
        ],
        "rows": [
         {
-         "_key": "k1a",
+         "_key": "k7x",
          "cells": [
           "<a href=\"/cities/delhi/\">Delhi</a>",
           "NCT Delhi",
@@ -888,7 +2898,7 @@
          ]
         },
         {
-         "_key": "k1b",
+         "_key": "k7y",
          "cells": [
           "<a href=\"/cities/gurugram/\">Gurugram</a>",
           "Gurugram",
@@ -896,7 +2906,7 @@
          ]
         },
         {
-         "_key": "k1c",
+         "_key": "k7z",
          "cells": [
           "<a href=\"/cities/faridabad/\">Faridabad</a>",
           "Faridabad",
@@ -904,7 +2914,7 @@
          ]
         },
         {
-         "_key": "k1d",
+         "_key": "k80",
          "cells": [
           "<a href=\"/cities/noida/\">Noida</a>",
           "Gautam Buddh Nagar",
@@ -912,7 +2922,7 @@
          ]
         },
         {
-         "_key": "k1e",
+         "_key": "k81",
          "cells": [
           "<a href=\"/cities/greater-noida/\">Greater Noida</a> and <a href=\"/cities/greater-noida-west/\">Greater Noida West</a>",
           "Gautam Buddh Nagar",
@@ -920,7 +2930,7 @@
          ]
         },
         {
-         "_key": "k1f",
+         "_key": "k82",
          "cells": [
           "<a href=\"/cities/ghaziabad/\">Ghaziabad</a>",
           "Ghaziabad",
@@ -931,26 +2941,26 @@
       },
       {
        "_type": "block",
-       "_key": "k1g",
+       "_key": "k83",
        "style": "normal",
        "children": [
         {
          "_type": "span",
-         "_key": "k1h",
+         "_key": "k84",
          "text": "For the tehsils within these districts, see ",
          "marks": []
         },
         {
          "_type": "span",
-         "_key": "k1j",
+         "_key": "k86",
          "text": "Tehsils of Gurugram, Gautam Buddh Nagar and Ghaziabad",
          "marks": [
-          "k1i"
+          "k85"
          ]
         },
         {
          "_type": "span",
-         "_key": "k1k",
+         "_key": "k87",
          "text": ".",
          "marks": []
         }
@@ -958,7 +2968,7 @@
        "markDefs": [
         {
          "_type": "link",
-         "_key": "k1i",
+         "_key": "k85",
          "href": "/blog/tehsils-gurugram-noida-ghaziabad/"
         }
        ]
@@ -989,12 +2999,12 @@
      "content": [
       {
        "_type": "block",
-       "_key": "k1l",
+       "_key": "k88",
        "style": "normal",
        "children": [
         {
          "_type": "span",
-         "_key": "k1m",
+         "_key": "k89",
          "text": "A tehsil is the revenue sub-division of a district. Property registration, land records and mutation are handled at the tehsil level, so it helps to know which tehsil a project falls in. The lists below are taken from the official website of each district administration.",
          "marks": []
         }
@@ -1003,12 +3013,12 @@
       },
       {
        "_type": "block",
-       "_key": "k1n",
+       "_key": "k8a",
        "style": "h2",
        "children": [
         {
          "_type": "span",
-         "_key": "k1o",
+         "_key": "k8b",
          "text": "Gurugram district (Haryana)",
          "marks": []
         }
@@ -1017,28 +3027,28 @@
       },
       {
        "_type": "table",
-       "_key": "k1p",
+       "_key": "k8c",
        "columns": [
         "Level",
         "Names"
        ],
        "rows": [
         {
-         "_key": "k1q",
+         "_key": "k8d",
          "cells": [
           "Sub-divisions (5)",
           "Gurugram, Sohna, Badshahpur, Pataudi, Manesar"
          ]
         },
         {
-         "_key": "k1r",
+         "_key": "k8e",
          "cells": [
           "Tehsils (5)",
           "Gurgaon, Sohna, Pataudi, Farrukh Nagar, Manesar"
          ]
         },
         {
-         "_key": "k1s",
+         "_key": "k8f",
          "cells": [
           "Sub-tehsils (4)",
           "Wazirabad, Badshahpur, Kadipur, Harsaru"
@@ -1048,12 +3058,12 @@
       },
       {
        "_type": "block",
-       "_key": "k1t",
+       "_key": "k8g",
        "style": "normal",
        "children": [
         {
          "_type": "span",
-         "_key": "k1u",
+         "_key": "k8h",
          "text": "Sector 36A on Dwarka Expressway, for example, falls in village Harsaru, which appears as the Harsaru sub-tehsil above (per the HRERA record for Estate 360).",
          "marks": []
         }
@@ -1062,12 +3072,12 @@
       },
       {
        "_type": "block",
-       "_key": "k1v",
+       "_key": "k8i",
        "style": "h2",
        "children": [
         {
          "_type": "span",
-         "_key": "k1w",
+         "_key": "k8j",
          "text": "Gautam Buddh Nagar district (Noida, Greater Noida)",
          "marks": []
         }
@@ -1076,14 +3086,14 @@
       },
       {
        "_type": "table",
-       "_key": "k1x",
+       "_key": "k8k",
        "columns": [
         "Level",
         "Names"
        ],
        "rows": [
         {
-         "_key": "k1y",
+         "_key": "k8l",
          "cells": [
           "Tehsils (3)",
           "Sadar, Dadri, Jewar"
@@ -1093,12 +3103,12 @@
       },
       {
        "_type": "block",
-       "_key": "k1z",
+       "_key": "k8m",
        "style": "h2",
        "children": [
         {
          "_type": "span",
-         "_key": "k20",
+         "_key": "k8n",
          "text": "Ghaziabad district",
          "marks": []
         }
@@ -1107,28 +3117,28 @@
       },
       {
        "_type": "table",
-       "_key": "k21",
+       "_key": "k8o",
        "columns": [
         "Tehsil",
         "Revenue villages"
        ],
        "rows": [
         {
-         "_key": "k22",
+         "_key": "k8p",
          "cells": [
           "Ghaziabad",
           "85"
          ]
         },
         {
-         "_key": "k23",
+         "_key": "k8q",
          "cells": [
           "Modinagar",
           "131"
          ]
         },
         {
-         "_key": "k24",
+         "_key": "k8r",
          "cells": [
           "Loni",
           "50"
@@ -1138,26 +3148,26 @@
       },
       {
        "_type": "block",
-       "_key": "k25",
+       "_key": "k8s",
        "style": "normal",
        "children": [
         {
          "_type": "span",
-         "_key": "k26",
+         "_key": "k8t",
          "text": "See the full ",
          "marks": []
         },
         {
          "_type": "span",
-         "_key": "k28",
+         "_key": "k8v",
          "text": "list of Delhi NCR districts",
          "marks": [
-          "k27"
+          "k8u"
          ]
         },
         {
          "_type": "span",
-         "_key": "k29",
+         "_key": "k8w",
          "text": " for the wider region.",
          "marks": []
         }
@@ -1165,7 +3175,7 @@
        "markDefs": [
         {
          "_type": "link",
-         "_key": "k27",
+         "_key": "k8u",
          "href": "/blog/delhi-ncr-cities-districts-list/"
         }
        ]
@@ -1211,12 +3221,12 @@
      "content": [
       {
        "_type": "block",
-       "_key": "k2a",
+       "_key": "k8x",
        "style": "normal",
        "children": [
         {
          "_type": "span",
-         "_key": "k2b",
+         "_key": "k8y",
          "text": "Max Estates, established in 2016 and listed on the NSE and BSE, has residential projects in Noida and Gurugram and office campuses in Noida, Gurugram and New Delhi. The tables below list each project with the RERA registration published on the developer's project page.",
          "marks": []
         }
@@ -1242,6 +3252,304 @@
   ],
   "news": [
    {
+    "id": "rbi-raises-repo-rate-to-6-percent-december-2026",
+    "slug": "rbi-raises-repo-rate-to-6-percent-december-2026",
+    "status": "published",
+    "data": {
+     "title": "RBI raises repo rate by 50 basis points to 6.00%",
+     "summary": "The Monetary Policy Committee raised the policy repo rate from 5.50% to 6.00% on 4 December 2026. Repo-linked home loan rates are expected to move up.",
+     "date": "2026-12-04",
+     "developer": "none",
+     "kind": "Policy",
+     "project": "",
+     "city": "",
+     "content": [
+      {
+       "_type": "block",
+       "_key": "k8z",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k90",
+         "text": "The Reserve Bank of India's Monetary Policy Committee raised the policy repo rate by 50 basis points, from 5.50% to 6.00%, in its resolution of 4 December 2026. The standing deposit facility rate moves to 5.75%, and the marginal standing facility rate and the Bank Rate to 6.25%.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k91",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k92",
+         "text": "The committee kept its stance at calibrated tightening. The vote on the rate was 5 to 1. The RBI projects real GDP growth of 7.5% and CPI inflation of 5.3% for 2026-27. The next MPC meeting is scheduled for 3 to 5 February 2027.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k93",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k94",
+         "text": "For home buyers in Delhi NCR, most new floating-rate home loans are linked to an external benchmark such as the repo rate. Lenders pass on a change at the next reset date set in the loan agreement, so EMIs or loan tenures on these loans are likely to rise. Buyers should check the reset clause and the spread with their lender.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      }
+     ],
+     "sources": [
+      {
+       "label": "RBI press release: Monetary Policy Statement, 4 December 2026",
+       "url": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+       "accessed": "2026-12-10"
+      }
+     ]
+    }
+   },
+   {
+    "id": "delhi-construction-ban-december-10-to-january-20",
+    "slug": "delhi-construction-ban-december-10-to-january-20",
+    "status": "published",
+    "data": {
+     "title": "Delhi construction and demolition ban in force from 10 December to 20 January",
+     "summary": "A complete ban on construction and demolition in Delhi runs from 10 December 2026 to 20 January 2027, under the Delhi government's winter pollution plan.",
+     "date": "2026-12-10",
+     "developer": "none",
+     "kind": "Policy",
+     "project": "",
+     "city": "delhi",
+     "content": [
+      {
+       "_type": "block",
+       "_key": "k95",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k96",
+         "text": "The Delhi government's winter action plan, announced in late September 2026, sets two stages of curbs on building work in Delhi. From 1 November 2026 to 31 January 2027, dust-generating demolition and outdoor civil construction are barred. From 10 December 2026 to 20 January 2027, construction and demolition activity is fully halted.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k97",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k98",
+         "text": "Reports of the plan list urgent government projects and emergency work as exempt, and say interior work such as finishing, plumbing and electrical work can continue with dust control. The plan applies to the National Capital Territory of Delhi. Gurugram, Noida, Ghaziabad and Faridabad follow the Commission for Air Quality Management's GRAP orders, which tighten by stage as the AQI rises.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k99",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k9a",
+         "text": "For buyers of under-construction homes in Delhi, a six-week stoppage can push site schedules. The completion date that binds a promoter is the one on the RERA registration, and any extension has to be sought from the authority.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      }
+     ],
+     "sources": [
+      {
+       "label": "India TV News: Delhi govt announces complete construction ban from December 10 to January 20",
+       "url": "https://www.indiatvnews.com/delhi/delhi-govt-announces-complete-construction-ban-from-december-10-to-january-20-2026-09-28-1055501",
+       "accessed": "2026-12-10"
+      },
+      {
+       "label": "Outlook India: what we know about Delhi's winter pollution plan",
+       "url": "https://www.outlookindia.com/national/delhi-pollution-curbs-construction-ban-from-november-1-parking-charges-doubled",
+       "accessed": "2026-12-10"
+      },
+      {
+       "label": "Commission for Air Quality Management (GRAP)",
+       "url": "https://caqm.nic.in/",
+       "accessed": "2026-12-10"
+      }
+     ]
+    }
+   },
+   {
+    "id": "max-estates-sells-first-phase-the-bungalows-gurugram",
+    "slug": "max-estates-sells-first-phase-the-bungalows-gurugram",
+    "status": "published",
+    "data": {
+     "title": "Max Estates reports all 131 homes sold in first phase of The Bungalows, Gurugram",
+     "summary": "The company says the first phase of The Bungalows in Sector 59, Gurugram, sold out: 131 homes, about 7.7 lakh sq ft, with an estimated value of about ₹2,319 crore.",
+     "date": "2026-11-23",
+     "developer": "max-estates",
+     "kind": "Sales",
+     "project": "the-bungalows",
+     "city": "gurugram",
+     "content": [
+      {
+       "_type": "block",
+       "_key": "k9b",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k9c",
+         "text": "Max Estates said on 23 November 2026 that all 131 residences in the first phase of The Bungalows, Sector 59, Gurugram, had been sold. The company puts the phase at about 7.7 lakh sq ft of saleable area, with an estimated gross development value of about ₹2,319 crore.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k9d",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k9e",
+         "text": "The full project has 243 residences across two towers on about 7.25 acres near Golf Course Extension Road, with an estimated gross development value of about ₹4,000 crore, according to the company. It was registered with HARERA Gurugram on 6 November 2026.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      }
+     ],
+     "sources": [
+      {
+       "label": "Equity Bulls: Max Estates announces complete sell-out of first phase",
+       "url": "https://www.equitybulls.com/news/379453/max-estates-announces-complete-sell-out-first-phase",
+       "accessed": "2026-12-10"
+      }
+     ]
+    }
+   },
+   {
+    "id": "max-estates-launches-the-bungalows-sector-59-gurugram",
+    "slug": "max-estates-launches-the-bungalows-sector-59-gurugram",
+    "status": "published",
+    "data": {
+     "title": "Max Estates launches The Bungalows in Sector 59, Gurugram",
+     "summary": "Luxury residential project of 243 homes in two towers near Golf Course Extension Road, registered with HARERA Gurugram on 6 November 2026.",
+     "date": "2026-11-15",
+     "developer": "max-estates",
+     "kind": "Launch",
+     "project": "the-bungalows",
+     "city": "gurugram",
+     "content": [
+      {
+       "_type": "block",
+       "_key": "k9f",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k9g",
+         "text": "Max Estates launched The Bungalows, a residential project in Sector 59, Gurugram, near Golf Course Extension Road. The company describes 243 residences across two towers on about 7.25 acres, including 4 and 4.5 bedroom homes, townhouses and penthouses.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k9h",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k9i",
+         "text": "The project is registered with HARERA Gurugram under RC/REP/HARERA/GGM/1099/831/2026/71, dated 6 November 2026. The company estimates its gross development value at about ₹4,000 crore.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      }
+     ],
+     "sources": [
+      {
+       "label": "Equity Bulls: Max Estates The Bungalows",
+       "url": "https://www.equitybulls.com/news/378999/max-estates-the-bungalows-reimagines-luxury-living-through-privacy-led-architect",
+       "accessed": "2026-12-10"
+      },
+      {
+       "label": "The Bungalows project page, maxestates.in",
+       "url": "https://maxestates.in/residential-projects/gurgaon/the-bungalows",
+       "accessed": "2026-12-10"
+      }
+     ]
+    }
+   },
+   {
+    "id": "birla-estates-birla-arika-phase-2-bookings",
+    "slug": "birla-estates-birla-arika-phase-2-bookings",
+    "status": "published",
+    "data": {
+     "title": "Birla Estates reports over ₹1,600 crore in bookings at Birla Arika Phase 2",
+     "summary": "The company said 97% of the Phase 2 inventory at Birla Arika, Sectors 31-32A, Gurugram, was booked within a month of launch.",
+     "date": "2026-04-07",
+     "developer": "birla-estates",
+     "kind": "Sales",
+     "project": "birla-arika",
+     "city": "gurugram",
+     "content": [
+      {
+       "_type": "block",
+       "_key": "k9j",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k9k",
+         "text": "Birla Estates, a subsidiary of Aditya Birla Real Estate, said bookings at Phase 2 of Birla Arika in Gurugram crossed ₹1,600 crore within a month of launch, with 152 of 156 units, or 97%, booked.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k9l",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k9m",
+         "text": "Birla Arika is registered with HARERA Gurugram. The registration details are on the project page linked below.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      }
+     ],
+     "sources": [
+      {
+       "label": "Free Press Journal: Birla Estates records ₹1,600 crore bookings",
+       "url": "https://www.freepressjournal.in/business/birla-estates-records-1600-crore-bookings-with-97-sales-at-gurugram-project-launch",
+       "accessed": "2026-12-10"
+      }
+     ]
+    }
+   },
+   {
     "id": "max-estates-launches-estate-105-noida",
     "slug": "max-estates-launches-estate-105-noida",
     "status": "published",
@@ -1250,17 +3558,18 @@
      "summary": "Residential project in Sector 105, Noida, registered with UP RERA as UPRERAPRJ529777/03/2026.",
      "date": "2026-03-19",
      "developer": "max-estates",
+     "kind": "Launch",
      "project": "estate-105",
      "city": "noida",
      "content": [
       {
        "_type": "block",
-       "_key": "k2c",
+       "_key": "k9n",
        "style": "normal",
        "children": [
         {
          "_type": "span",
-         "_key": "k2d",
+         "_key": "k9o",
          "text": "Max Estates launched Estate 105, a residential project in Sector 105, Noida, on the Noida-Greater Noida Expressway. The developer lists the launch date as 19 March 2026.",
          "marks": []
         }
@@ -1269,12 +3578,12 @@
       },
       {
        "_type": "block",
-       "_key": "k2e",
+       "_key": "k9p",
        "style": "normal",
        "children": [
         {
          "_type": "span",
-         "_key": "k2f",
+         "_key": "k9q",
          "text": "The project is registered with the Uttar Pradesh Real Estate Regulatory Authority under registration number UPRERAPRJ529777/03/2026. The promoter is Max Estates Noida Private Limited (promoter registration UPRERAPRM437118).",
          "marks": []
         }
@@ -1283,12 +3592,12 @@
       },
       {
        "_type": "block",
-       "_key": "k2g",
+       "_key": "k9r",
        "style": "normal",
        "children": [
         {
          "_type": "span",
-         "_key": "k2h",
+         "_key": "k9s",
          "text": "According to the developer, homes include 4 bedroom units, duplexes, townhouses and sky villas, with four residences on each floor and over 72,000 sq. ft. of amenities. The project is IGBC Platinum pre-certified. The developer lists 4 bedroom units from ₹10.51 crore.",
          "marks": []
         }
@@ -1297,12 +3606,12 @@
       },
       {
        "_type": "block",
-       "_key": "k2i",
+       "_key": "k9t",
        "style": "normal",
        "children": [
         {
          "_type": "span",
-         "_key": "k2j",
+         "_key": "k9u",
          "text": "Estate 105 is Max Estates' second residential project in Noida after Estate 128 in Sector 128.",
          "marks": []
         }

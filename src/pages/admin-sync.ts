@@ -45,7 +45,8 @@ export const POST: APIRoute = async ({ locals, request, url }) => {
   const db = locals.emdash!.db;
   try {
     if (step === 0) {
-      await applySeed(db, { version: '1', collections: SEED_COLLECTIONS } as never, { includeContent: false, onConflict: 'skip' });
+      // 'update' adds fields that are new in the code (for example photo links) to collections that already exist. It changes no entries.
+      await applySeed(db, { version: '1', collections: SEED_COLLECTIONS } as never, { includeContent: false, onConflict: 'update' });
     } else {
       const chunk = chunks[step - 1];
       if (!chunk) return page('<p>Nothing left to do.</p>');

@@ -64,7 +64,7 @@ export function layout({ path, title, description, body, crumbs: cr, ld = [], no
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${SITE.domain}${image}">
+<meta property="og:image" content="${/^https:/.test(image) ? esc(image) : SITE.domain + image}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f2f0eb">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -111,7 +111,9 @@ ${feature}
         <li><a href="/blog/">Blog</a></li>
         <li><a href="/news/">News</a></li>
         <li><a href="/rera/">RERA guide</a></li>
-        <li><a href="/blog/delhi-ncr-cities-districts-list/">NCR cities list</a></li>
+        <li><a href="/blog/top-10-builders-in-delhi-ncr/">Top 10 builders in Delhi NCR</a></li>
+        <li><a href="/blog/gurugram-sector-guide/">Gurugram sector guide</a></li>
+        <li><a href="/news/real-estate-events-delhi-ncr/">Real estate events</a></li>
         <li><a href="/blog/author/editorial-desk/">Editorial Desk</a></li>
       </ul></div>
       <div><h2>Company</h2><ul>
@@ -125,6 +127,7 @@ ${feature}
         <li><a href="/privacy-policy/">Privacy policy</a></li>
         <li><a href="/terms/">Terms and conditions</a></li>
         <li><a href="/disclaimer/">Disclaimer</a></li>
+        <li><a href="/image-credits/">Image credits</a></li>
         <li><a href="/sitemap/">HTML sitemap</a></li>
         <li><a href="/sitemap.xml">XML sitemap</a></li>
         <li><a href="/ai-info/">AI info</a></li>
