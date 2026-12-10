@@ -1,34 +1,17 @@
 # delhirealestatedevelopers.in
 
-Delhi NCR real estate developer directory, built on [EmDash](https://github.com/emdash-cms/emdash) (Astro on Cloudflare Workers, D1 database, R2 media).
+Static, server-rendered site on Cloudflare Workers static assets (free plan, no paid services). Every page is plain HTML with its own H1, facts, image and JSON-LD.
 
-Every public page is server-rendered HTML with its own H1, facts, image and JSON-LD. Blog posts and news are edited in the EmDash admin at `/_emdash/admin`. Developer, project and city data stays in versioned files so every RERA number and source is reviewed in Git.
-
-## How it fits together
-- `src/site/build.mjs`: renders every page, plus robots.txt, sitemap.xml, llms.txt, llms-full.txt and entitymap.json, in memory.
-- `src/site/content.mjs`: reads the `posts` and `news` collections from EmDash, renders the site and caches it until content changes. If the CMS is empty or unreachable, it falls back to `src/site/data/blog.mjs` and the news in `developers.mjs`.
-- `src/pages/[...path].ts`: serves every public URL. `/x` redirects to `/x/`; unknown paths get the 404 page with status 404.
-- `src/pages/robots.txt.ts`, `sitemap.xml.ts`, `sitemap-[collection].xml.ts`: replace EmDash's defaults, so AI crawlers stay allowed and there is one sitemap with image entries.
-- `public/`: CSS, photos, logos, city photos. Served by Workers static assets.
-- `seed/seed.json`: EmDash collections and starting content. Rebuild it with `npm run seed`.
-
-## Cloudflare (Workers Builds, connected to this repo)
-- Build command: `npm run build`
+## Cloudflare Workers Builds (connected to this repo)
+- Build command: `npm run build` (writes `dist/`)
 - Deploy command: `npx wrangler deploy`
-- The first deploy creates the D1 database `delhirealestatedevelopers`, the R2 bucket `delhirealestatedevelopers-media` and a KV namespace for sessions. R2 must be enabled on the account first.
-- First visit to `/_emdash/admin` runs setup. The first person to finish it becomes the admin, so do it straight after the first deploy, on the final domain (passkeys are tied to the hostname). Keep "sample content" selected so the blog posts and news are imported.
+Every push to `main` rebuilds and redeploys.
 
-## Editing content
-- Blog and news: EmDash admin. Cover photo key is a project photo such as `estate-360-1`. Sources are a JSON list of `{ "label", "url", "accessed" }`.
-- Developers and projects: `src/site/data/developers.mjs`. Fields left `null` show as "To be confirmed". Only fill a field after checking it on a RERA portal, the official site or an exchange filing, and add the source.
-- Cities and authorities: `src/site/data/cities.mjs`, `src/site/data/site.mjs`.
-- Photos: `public/assets/photos/{project}-{1,2}.webp` plus `-sm` 800px versions. Run the one-line update in `src/site/photo-index.mjs` when adding a project photo.
-- Logos: `public/assets/logos/{developer-slug}.webp`, with the pixel size in `LOGOS` in `developers.mjs`.
+## Layout
+- `src/site/build.mjs`: renders every page plus robots.txt, sitemap.xml, llms.txt, llms-full.txt and entitymap.json.
+- `scripts/static.mjs`: writes the site to a folder. `npm run check` runs the link, JSON-LD and em dash check.
+- `src/site/data/`: developers and projects, blog posts and news, cities, site settings. Fields left `null` show as "To be confirmed". Only fill a field after checking it on a RERA portal, the official site or an exchange filing, and add the source.
+- `public/`: CSS, photos (`assets/photos/{project}-{1,2}[-sm].webp`, listed in `src/site/photo-index.mjs`), logos (`assets/logos/`, sizes in `LOGOS`), city photos.
 
 ## Design
-Design system v6, based on the "Mercury" style from Refero Styles, adapted to a light canvas: flat surfaces with hairline borders, one sandstone accent for primary actions, pill buttons and inputs, 12px cards, Archivo (expanded) for headings and Inter for text, onyx for dark bands. Logo: an ivory Mughal arch on an onyx tile with a three-tower skyline in the doorway.
-
-## Local commands
-- `npm run dev`: EmDash dev server.
-- `npm run check`: static export to `static/`, then broken links, JSON-LD validity and em dash check.
-- `npm run preview`: static export with relative links, for review previews.
+Design system v6, based on the "Mercury" style from Refero Styles, adapted to a light canvas: flat surfaces with hairline borders, one sandstone accent for primary actions, pill buttons and inputs, 12px cards, Archivo (expanded) headings with Inter text, onyx dark bands. Logo: an ivory Mughal arch on an onyx tile with a three-tower skyline in the doorway.

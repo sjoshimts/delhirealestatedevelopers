@@ -3,34 +3,10 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "emdash": {
-    "seed": "seed/seed.json"
-  },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "deploy": "astro build && wrangler deploy",
-    "static": "node scripts/static.mjs",
+    "build": "node scripts/static.mjs dist",
     "preview": "node scripts/static.mjs --preview",
-    "seed": "node scripts/make-seed.mjs",
-    "check": "node scripts/static.mjs && python3 scripts/check.py static",
-    "typecheck": "astro check"
-  },
-  "dependencies": {
-    "@astrojs/cloudflare": "^14.3.1",
-    "@astrojs/react": "^7.0.0",
-    "@emdash-cms/cloudflare": "^1.7.0",
-    "astro": "^7.3.2",
-    "emdash": "^1.7.0",
-    "react": "19.2.4",
-    "react-dom": "19.2.4"
-  },
-  "devDependencies": {
-    "@astrojs/check": "^0.9.10",
-    "@cloudflare/workers-types": "^5.20260820.1",
-    "wrangler": "^4.125.0"
-  },
-  "engines": {
-    "node": ">=22.23.4"
+    "check": "node scripts/static.mjs static && python3 scripts/check.py static",
+    "deploy": "node scripts/static.mjs dist && npx wrangler deploy"
   }
 }

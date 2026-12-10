@@ -1,16 +1,12 @@
 {
-	"$schema": "node_modules/wrangler/config-schema.json",
-	// EmDash on Cloudflare Workers. Build: npm run build. Deploy: npx wrangler deploy.
-	// The first deploy creates the D1 database, R2 bucket and KV namespace named below.
-	"name": "delhirealestatedevelopers",
-	"main": "./src/worker.ts",
-	"compatibility_date": "2026-02-24",
-	"compatibility_flags": ["nodejs_compat"],
-	"d1_databases": [{ "binding": "DB", "database_name": "delhirealestatedevelopers" }],
-	"r2_buckets": [{ "binding": "MEDIA", "bucket_name": "delhirealestatedevelopers-media" }],
-	// Co-editing rooms for the EmDash editor, one Durable Object per entry being edited
-	"durable_objects": { "bindings": [{ "name": "EMDASH_ROOMS", "class_name": "EmDashRoom" }] },
-	"exports": { "EmDashRoom": { "type": "durable-object", "storage": "sqlite" } },
-	// EmDash maintenance (scheduled publishing, cleanup)
-	"triggers": { "crons": ["* * * * *"] }
+  // Cloudflare Workers, static assets only (free plan). Build first: npm run build
+  "name": "delhirealestatedevelopers",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+  // After the first deploy, add the custom domain in the Cloudflare dashboard:
+  // Workers & Pages > delhirealestatedevelopers > Settings > Domains & Routes
 }
