@@ -30,17 +30,23 @@ const order = (slug) => POSTS.findIndex((p) => p.slug === slug);
 
 let memo = { key: null, site: null };
 export async function loadSite() {
-  let posts = POSTS, news = null;
+  let p = null, n = null;
   try {
-    const [p, n] = await Promise.all([getEmDashCollection('posts', { limit: 500 }), getEmDashCollection('news', { limit: 500 })]);
+    [p, n] = await Promise.all([getEmDashCollection('posts', { limit: 500 }), getEmDashCollection('news', { limit: 500 })]);
     if (p.error) throw p.error;
-    if (p.entries?.length) posts = p.entries.map(mapPost).filter((x) => x.slug && x.title).sort((a, b) => b.date.localeCompare(a.date) || order(a.slug) - order(b.slug));
-    if (!n.error && p.entries?.length) news = (n.entries || []).map(mapNews).filter((x) => x.slug && x.title && x.developer);
   } catch (err) {
     console.error('[site] CMS content unavailable, using versioned content:', err?.message || err);
+    p = n = null;
   }
-  const key = JSON.stringify([posts, news]);
+  // Cheap change key from ids and update times, so content is only mapped and rendered when it changes.
+  const stamp = (r) => (r?.entries || []).map((e) => `${e.id}:${+new Date(e.data?.updatedAt || 0)}`).join(',');
+  const key = p?.entries?.length ? stamp(p) + '|' + (n?.error ? 'x' : stamp(n)) : 'versioned';
   if (memo.key !== key) {
+    let posts = POSTS, news = null;
+    if (key !== 'versioned') {
+      posts = p.entries.map(mapPost).filter((x) => x.slug && x.title).sort((a, b) => b.date.localeCompare(a.date) || order(a.slug) - order(b.slug));
+      if (!n?.error) news = (n.entries || []).map(mapNews).filter((x) => x.slug && x.title && x.developer);
+    }
     const { files } = buildSite({ posts, authors: AUTHORS, news });
     memo = { key, site: files };
   }

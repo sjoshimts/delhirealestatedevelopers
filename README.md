@@ -1,6 +1,6 @@
 # delhirealestatedevelopers.in
 
-Delhi NCR real estate developer directory, built on [EmDash](https://github.com/emdash-cms/emdash) (Astro on Cloudflare Workers, D1 database, R2 media).
+Delhi NCR real estate developer directory, built on [EmDash](https://github.com/emdash-cms/emdash) (Astro on Cloudflare Workers with a D1 database). Runs on the Cloudflare free plan: no R2, no paid features. Images live in `public/`, not in the EmDash media library.
 
 Every public page is server-rendered HTML with its own H1, facts, image and JSON-LD. Blog posts and news are edited in the EmDash admin at `/_emdash/admin`. Developer, project and city data stays in versioned files so every RERA number and source is reviewed in Git.
 
@@ -15,7 +15,8 @@ Every public page is server-rendered HTML with its own H1, facts, image and JSON
 ## Cloudflare (Workers Builds, connected to this repo)
 - Build command: `npm run build`
 - Deploy command: `npx wrangler deploy`
-- The first deploy creates the D1 database `delhirealestatedevelopers`, the R2 bucket `delhirealestatedevelopers-media` and a KV namespace for sessions. R2 must be enabled on the account first.
+- The first deploy creates the D1 database `delhirealestatedevelopers` and a KV namespace for sessions (both free).
+- Free plan CPU is 10 ms per request. The whole site renders in about 5 ms and only once per isolate or content change; other requests are served from memory.
 - First visit to `/_emdash/admin` runs setup. The first person to finish it becomes the admin, so do it straight after the first deploy, on the final domain (passkeys are tied to the hostname). Keep "sample content" selected so the blog posts and news are imported.
 
 ## Editing content

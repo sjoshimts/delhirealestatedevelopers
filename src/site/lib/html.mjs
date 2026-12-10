@@ -3,9 +3,12 @@ import { SITE } from '../data/site.mjs';
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const tbc = (label = 'To be confirmed') => `<span class="tbc">${esc(label)}</span>`;
 export const val = (v, fmt = esc) => (v === null || v === undefined || v === '' || (Array.isArray(v) && !v.length) ? tbc() : fmt(v));
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+// Formats 2026-12-09 as "9 Dec 2026" without Intl, which is slow in Workers.
 export function fmtDate(iso) {
   if (!iso) return tbc();
-  return new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  const [y, m, d] = String(iso).slice(0, 10).split('-').map(Number);
+  return `${d} ${MONTHS[m - 1]} ${y}`;
 }
 
 // Logo mark: an ivory Mughal arch on an onyx tile, with a three-tower skyline in the doorway

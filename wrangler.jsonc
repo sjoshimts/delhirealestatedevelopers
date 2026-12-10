@@ -1,13 +1,13 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	// EmDash on Cloudflare Workers. Build: npm run build. Deploy: npx wrangler deploy.
-	// The first deploy creates the D1 database, R2 bucket and KV namespace named below.
+	// Free plan only: D1, KV, a SQLite Durable Object and one cron. No R2.
+	// The first deploy creates the D1 database and the KV namespace.
 	"name": "delhirealestatedevelopers",
 	"main": "./src/worker.ts",
 	"compatibility_date": "2026-02-24",
 	"compatibility_flags": ["nodejs_compat"],
 	"d1_databases": [{ "binding": "DB", "database_name": "delhirealestatedevelopers" }],
-	"r2_buckets": [{ "binding": "MEDIA", "bucket_name": "delhirealestatedevelopers-media" }],
 	// Co-editing rooms for the EmDash editor, one Durable Object per entry being edited
 	"durable_objects": { "bindings": [{ "name": "EMDASH_ROOMS", "class_name": "EmDashRoom" }] },
 	"exports": { "EmDashRoom": { "type": "durable-object", "storage": "sqlite" } },

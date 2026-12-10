@@ -11,6 +11,10 @@ import { citySVG, monogramSVG } from './lib/art.mjs';
 
 // Pure site generator. Returns every page and text file in memory, so it runs at
 // request time in the Worker (EmDash supplies blog posts and news) and in Node for previews.
+// Illustrations do not depend on CMS content, so they are drawn once per isolate.
+let artCache = null;
+const ART = () => artCache || (artCache = [...CITIES.map((c) => [`img/cities/${c.slug}.svg`, citySVG(c)]), ...DEVELOPERS.map((d) => [`img/developers/${d.slug}.svg`, monogramSVG(d)])]);
+
 export function buildSite({ posts = DEFAULT_POSTS, authors = DEFAULT_AUTHORS, news = null, preview = false } = {}) {
 const POSTS = posts, AUTHORS = authors, PREVIEW = preview;
 const files = new Map();
@@ -75,8 +79,7 @@ const reraOf = (p) => (p.rera ? `<code>${esc(p.rera)}</code>` : '<span class="mu
 const reraCheck = (p) => (p.rera ? `<a href="${esc(p.reraUrl || RERA[p.reraBody].url)}">Check on ${esc(RERA[p.reraBody].short)}</a>` : '');
 
 // ---------- static assets ----------
-for (const c of CITIES) write(`img/cities/${c.slug}.svg`, citySVG(c));
-for (const d of DEVELOPERS) write(`img/developers/${d.slug}.svg`, monogramSVG(d));
+for (const [k, v] of ART()) write(k, v);
 write('favicon.svg', MARK.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
 write('logo.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 64" width="330" height="64">${MARK.replace(/<svg[^>]*>/, '<g>').replace('</svg>', '</g>')}<text x="78" y="31" font-family="Archivo, Inter, Arial, sans-serif" font-stretch="118%" font-weight="600" font-size="23" letter-spacing="-0.4" fill="#15161c">Delhi Real Estate</text><rect x="79" y="43" width="16" height="2" fill="#a2482a"/><text x="102" y="48" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="10.5" letter-spacing="2.8" fill="#5b5d68">DEVELOPERS</text></svg>`);
 
