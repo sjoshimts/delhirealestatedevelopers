@@ -13,10 +13,12 @@ export function fmtDate(iso) {
   return `${d} ${MONTHS[m - 1]} ${y}`;
 }
 
-// Logo mark: an ivory Mughal arch on an onyx tile, with a three-tower skyline in the doorway
-// and a sandstone finial. Reads at 16px as an arch, at larger sizes as a gateway onto a skyline.
-export const MARK = `<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="16" fill="#171721"/><path d="M15 53V33C15 25 20.5 20.5 26.5 17C29.3 15.4 31 13.6 32 10.5C33 13.6 34.7 15.4 37.5 17C43.5 20.5 49 25 49 33V53Z" fill="#f4efe6"/><path d="M20.5 53V39h5.5v14zM29 53V28.5l3-3.5 3 3.5V53zM38 53V34.5h5.5V53z" fill="#171721"/><circle cx="32" cy="6.8" r="2.3" fill="#c4643f"/><rect x="11" y="53" width="42" height="2.4" rx="1.2" fill="#c4643f"/></svg>`;
-export const LOGO = `${MARK}<span class="wm"><b>Delhi Real Estate</b><span>Developers</span></span>`;
+// Logo mark: a Mughal jharokha arch drawn in fine line, an inner gold arch, and three towers rising
+// inside the doorway. Heritage gateway plus modern skyline, in Midnight Wine and brass.
+export const MARK = `<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M13 57V31C13 21.5 21 15 27.6 11.6C29.8 10.4 31.3 8.8 32 6.2C32.7 8.8 34.2 10.4 36.4 11.6C43 15 51 21.5 51 31V57" stroke="#421d24" stroke-width="3"/><path d="M20.5 57V34.5C20.5 28.4 25.4 24.2 32 20.6C38.6 24.2 43.5 28.4 43.5 34.5V57" stroke="#a8834e" stroke-width="1.8"/><path d="M8 57.5H56" stroke="#421d24" stroke-width="3"/></g><path d="M25.6 57V41.5h4.2V57zM30.9 57V31.5l2.1-2.4 2.1 2.4V57zM36.2 57V37h4.2v20z" fill="#421d24"/><circle cx="32" cy="3.2" r="1.7" fill="#a8834e"/></svg>`;
+// Favicon and app icon: the same mark reversed out of a wine tile, for small sizes.
+export const MARK_TILE = `<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#421d24"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M15 54V33C15 25 21.5 19.6 27.4 16.4C29.6 15.2 31.2 13.6 32 11C32.8 13.6 34.4 15.2 36.6 16.4C42.5 19.6 49 25 49 33V54" stroke="#f2f0eb" stroke-width="3.2"/><path d="M11 54.5H53" stroke="#f2f0eb" stroke-width="3.2"/></g><path d="M24.5 54V40h4.6v14zM30 54V30.5l2-2.3 2 2.3V54zM35.4 54V35.5H40V54z" fill="#d9b77e"/><circle cx="32" cy="7.4" r="1.9" fill="#d9b77e"/></svg>`;
+export const LOGO = `${MARK}<span class="wm"><b>Delhi Real Estate</b><span>Developers Directory</span></span>`;
 
 const NAV = [
   ['/developers/', 'Developers'],
@@ -64,13 +66,13 @@ export function layout({ path, title, description, body, crumbs: cr, ld = [], no
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${SITE.domain}${image}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#fbfaf7">
+<meta name="theme-color" content="#f2f0eb">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/json" href="/entitymap.json" title="Entity map">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Guide for AI systems">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 ${lds}
 </head>

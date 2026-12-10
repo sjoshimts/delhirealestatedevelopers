@@ -6,7 +6,7 @@ import { CITIES } from './data/cities.mjs';
 import { DEVELOPERS as BASE_DEVELOPERS } from './data/developers.mjs';
 import { POSTS as DEFAULT_POSTS, AUTHORS as DEFAULT_AUTHORS } from './data/blog.mjs';
 import { PHOTOS } from './photo-index.mjs';
-import { layout, crumbs, pageHead, img, table, esc, tbc, val, fmtDate, MARK, ORG_LD } from './lib/html.mjs';
+import { layout, crumbs, pageHead, img, table, esc, tbc, val, fmtDate, MARK, MARK_TILE, ORG_LD } from './lib/html.mjs';
 import { citySVG, monogramSVG } from './lib/art.mjs';
 
 // Pure site generator. Returns every page and text file in memory, so it runs at
@@ -83,8 +83,8 @@ const reraCheck = (p) => (p.rera ? `<a href="${esc(p.reraUrl || RERA[p.reraBody]
 for (const [k, v] of ART()) write(k, v);
 // Developers added in the admin get a monogram drawn on the fly.
 for (const d of DEVELOPERS) if (!files.has(`/img/developers/${d.slug}.svg`)) write(`img/developers/${d.slug}.svg`, monogramSVG(d));
-write('favicon.svg', MARK.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
-write('logo.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 64" width="330" height="64">${MARK.replace(/<svg[^>]*>/, '<g>').replace('</svg>', '</g>')}<text x="78" y="31" font-family="Archivo, Inter, Arial, sans-serif" font-stretch="118%" font-weight="600" font-size="23" letter-spacing="-0.4" fill="#15161c">Delhi Real Estate</text><rect x="79" y="43" width="16" height="2" fill="#a2482a"/><text x="102" y="48" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="10.5" letter-spacing="2.8" fill="#5b5d68">DEVELOPERS</text></svg>`);
+write('favicon.svg', MARK_TILE.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
+write('logo.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 64" width="340" height="64">${MARK.replace(/<svg[^>]*>/, '<g>').replace('</svg>', '</g>')}<text x="74" y="32" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="24" letter-spacing="-0.6" fill="#292827">Delhi Real Estate</text><rect x="75" y="43" width="14" height="1.6" fill="#a8834e"/><text x="96" y="48" font-family="Inter, Arial, sans-serif" font-weight="500" font-size="10" letter-spacing="2.6" fill="#666666">DEVELOPERS DIRECTORY</text></svg>`);
 
 // ---------- shared blocks ----------
 const hl = (p) => (p.extra || []).filter(([k]) => /Green|Homes|Unit sizes|Space|Floor plate|Site|Campus|Amenities/.test(k)).slice(0, 2);
