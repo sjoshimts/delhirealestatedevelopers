@@ -68,7 +68,7 @@ export const DEVELOPERS = [
     founded: '2016',
     cities: ['noida', 'gurugram', 'delhi'],
     tagline: 'Residential and office projects in Noida, Gurugram and New Delhi',
-    opener: 'Max Estates was established in 2016 and is listed on the NSE and BSE. In Delhi NCR it builds residential projects in Noida and on Dwarka Expressway in Gurugram, including Estate 128, Estate 105, Estate 360 and Estate 361, and runs office campuses such as Max Towers and Max Square in Noida and Max House in Okhla, New Delhi.',
+    opener: 'Max Estates is one of the top real estate companies and best builders in Delhi NCR, with IGBC and LEED-certified spaces focused on well-being and sustainability. The developer\'s premium portfolio includes commercial property in Delhi NCR, including Max House in Okhla, and top-tier developments like ready to move luxury apartments in Noida (Estate 128) and new residential projects on Dwarka Expressway.',
     projects: maxProjects,
     news: [{
       slug: 'max-estates-launches-estate-105-noida', title: 'Max Estates launches Estate 105 on Noida-Greater Noida Expressway', date: '2026-03-19',
@@ -138,10 +138,9 @@ const PROFILES = {
     segments: [
       ['Commercial: Work Well', 'Grade A office campuses for lease: Max Towers and Max Square in Noida, Max Square Two on the Noida-Greater Noida Expressway, Max House in Okhla, New Delhi, and Max District on Golf Course Extension Road, Gurugram.'],
       ['Residential: Live Well', 'Homes in Noida (Estate 128, Estate 105, Max One) and on Dwarka Expressway and Sector 59 in Gurugram (Estate 360, Estate 361, The Terraces, The Bungalows).'],
-      ['Outside Delhi NCR', '222 Rajpur in Dehradun, a community of 22 villas next to the Malsi forest, which the company describes as its first boutique development.'],
     ],
     milestones: [
-      ['2016 to 2018', 'Company set up. 222 Rajpur in Dehradun launched as its first development.'],
+      ['2016 to 2018', 'Company set up.'],
       ['2018 to 2021', 'Strategy narrowed to one region, Delhi NCR, with commercial real estate as the lead asset class. Max Towers and Max House completed and fully leased, according to the company.'],
       ['2022 onwards', 'Land parcels acquired across Delhi NCR in several asset classes, and residential launches in Noida and Gurugram.'],
     ],
