@@ -5,6 +5,7 @@ import { POSTS, AUTHORS } from '../src/site/data/blog.mjs';
 import { DEVELOPERS } from '../src/site/data/developers.mjs';
 import { SITE } from '../src/site/data/site.mjs';
 import { blocksToPT } from '../src/site/pt.mjs';
+import { defaultNews } from '../src/site/build.mjs';
 import { SEED_COLLECTIONS, seedEntries } from '../src/site/cms-directory.mjs';
 
 const dir = seedEntries(DEVELOPERS);
@@ -34,7 +35,8 @@ const seed = {
         f('title', 'Headline', 'string', { required: true, searchable: true }),
         f('summary', 'Summary', 'text', { required: true }),
         f('date', 'Date (YYYY-MM-DD)', 'string', { required: true }),
-        f('developer', 'Developer slug', 'string', { required: true }),
+        f('developer', 'Developer slug (type none for market or policy news)', 'string'),
+        f('kind', 'Type: Policy, Launch or Sales', 'string'),
         f('project', 'Project slug', 'string'),
         f('city', 'City slug', 'string'),
         f('content', 'Body', 'portableText', { searchable: true }),
@@ -46,9 +48,9 @@ const seed = {
     posts: POSTS.map((p) => ({ id: p.slug, slug: p.slug, status: 'published', data: {
       title: p.title, description: p.description, date: p.date, category: p.category, author: p.author,
       image: p.image, image_alt: p.imageAlt, content: blocksToPT(p.body), dynamic: p.dynamic || '', sources: p.sources } })),
-    news: DEVELOPERS.flatMap((d) => d.news.map((n) => ({ id: n.slug, slug: n.slug, status: 'published', data: {
-      title: n.title, summary: n.summary, date: n.date, developer: d.slug, project: n.project || '', city: n.city || '',
-      content: blocksToPT(n.body.map((t) => ['p', t.replace(/&/g, '&amp;').replace(/</g, '&lt;')])), sources: n.sources } }))),
+    news: defaultNews(DEVELOPERS).map((n) => ({ id: n.slug, slug: n.slug, status: 'published', data: {
+      title: n.title, summary: n.summary, date: n.date, developer: n.developer || 'none', kind: n.kind || '', project: n.project || '', city: n.city || '',
+      content: blocksToPT(n.body.map((t) => ['p', t.replace(/&/g, '&amp;').replace(/</g, '&lt;')])), sources: n.sources } })),
     developers: dir.developers,
     projects: dir.projects,
   },

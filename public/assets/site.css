@@ -512,3 +512,10 @@ a{color:var(--link)}a:hover{color:var(--ink)}
 .foot .logo svg path[fill="#421d24"]{fill:#f2f0eb}
 .foot .logo .wm span{color:var(--on-dark-2)}
 .byline svg{width:40px;height:40px}
+
+/* v8: nav stays on one line on desktop; readable links on dark bands */
+@media(min-width:1121px){.nav{flex-wrap:nowrap;white-space:nowrap}.nav a{padding:8px 10px;font-size:14.5px}}
+.feature dd a,.feature p a:not(.btn){color:#fff;text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:3px;text-decoration-thickness:1.5px}
+.feature dd a:hover,.feature p a:not(.btn):hover{color:#f3e3c6}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--sand);background:rgba(66,29,36,.06);border-radius:6px;padding:2px 7px;margin-right:6px;vertical-align:1px}
+.article .lede{font-size:18.5px;color:var(--soft);margin-top:22px}

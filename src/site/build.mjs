@@ -6,19 +6,31 @@ import { CITIES } from './data/cities.mjs';
 import { DEVELOPERS as BASE_DEVELOPERS } from './data/developers.mjs';
 import { POSTS as DEFAULT_POSTS, AUTHORS as DEFAULT_AUTHORS } from './data/blog.mjs';
 import { PHOTOS } from './photo-index.mjs';
+import { NEWS as CODE_NEWS, EVENTS } from './data/news.mjs';
 import { layout, crumbs, pageHead, img, table, esc, tbc, val, fmtDate, MARK, MARK_TILE, ORG_LD } from './lib/html.mjs';
-import { citySVG, monogramSVG } from './lib/art.mjs';
+import { citySVG, monogramSVG, tileSVG } from './lib/art.mjs';
 
 // Pure site generator. Returns every page and text file in memory, so it runs at
 // request time in the Worker (EmDash supplies blog posts and news) and in Node for previews.
 // Illustrations do not depend on CMS content, so they are drawn once per isolate.
 let artCache = null;
+const tileCache = new Map();
 const ART = () => artCache || (artCache = [...CITIES.map((c) => [`img/cities/${c.slug}.svg`, citySVG(c)]), ...BASE_DEVELOPERS.map((d) => [`img/developers/${d.slug}.svg`, monogramSVG(d)])]);
+
+// Versioned news: items kept on developer records plus data/news.mjs, newest first, one per slug.
+export function defaultNews(developers = BASE_DEVELOPERS) {
+  const seen = new Set(), out = [];
+  for (const n of [...CODE_NEWS, ...developers.flatMap((d) => (d._news || d.news || []).map((x) => ({ developer: d.slug, kind: 'Launch', ...x })))]) if (!seen.has(n.slug)) { seen.add(n.slug); out.push(n); }
+  return out;
+}
 
 export function buildSite({ posts = DEFAULT_POSTS, authors = DEFAULT_AUTHORS, news = null, developers = BASE_DEVELOPERS, preview = false } = {}) {
 const POSTS = posts, AUTHORS = authors, PREVIEW = preview, DEVELOPERS = developers;
 const files = new Map();
-for (const d of DEVELOPERS) { if (!d._news) d._news = d.news; d.news = news ? news.filter((n) => n.developer === d.slug) : d._news; }
+for (const d of DEVELOPERS) if (!d._news) d._news = d.news;
+// News: CMS items when supplied (content.mjs adds code items the CMS lacks), else the versioned items.
+const NEWS_IN = news || defaultNews(DEVELOPERS);
+for (const d of DEVELOPERS) d.news = NEWS_IN.filter((n) => n.developer === d.slug).sort((a, b) => b.date.localeCompare(a.date));
 const pages = [];
 const write = (rel, content) => files.set('/' + rel, content);
 // FAQ blocks: visible questions and answers built only from data on the page, plus matching FAQPage schema.
@@ -43,7 +55,8 @@ const others = DEVELOPERS.filter((d) => !d.featured).sort((a, b) => a.name.local
 const devsOrdered = [featured, ...others];
 const devsAZ = [...DEVELOPERS].sort((a, b) => a.name.localeCompare(b.name));
 const allProjects = DEVELOPERS.flatMap((d) => d.projects.map((p) => ({ ...p, dev: d })));
-const allNews = DEVELOPERS.flatMap((d) => d.news.map((n) => ({ ...n, dev: d }))).sort((a, b) => b.date.localeCompare(a.date));
+const devBySlug = Object.fromEntries(DEVELOPERS.map((d) => [d.slug, d]));
+const allNews = NEWS_IN.map((n) => ({ ...n, dev: devBySlug[n.developer] || null })).sort((a, b) => b.date.localeCompare(a.date));
 // Date used to order "latest" lists: launch date, else RERA registration date, else the year in the RERA number.
 const pdate = (p) => p.launchDate || p.registered || (/\/(20\d\d)\//.exec(p.rera || '') || [])[1] || '';
 const latestIn = (city, n = 6) => allProjects.filter((p) => p.city === city).sort((a, b) => pdate(b).localeCompare(pdate(a))).slice(0, n);
@@ -75,7 +88,10 @@ const photo = (slug, n = COVER[slug] || 1, sm = false) => `/assets/photos/${slug
 const photoImg = (slug, alt, { n = COVER[slug] || 1, eager = false, cls = '' } = {}) =>
   img(photo(slug, n), alt, 1600, 900, { eager, cls, srcset: `${photo(slug, n, true)} 800w, ${photo(slug, n)} 1600w` });
 const credit = (d) => `Image: ${esc(d.name)}`;
-const projImg = (p, eager = false) => hasPhoto(p.slug) ? photoImg(p.slug, `${p.name}, ${p.sector ? p.sector + ', ' : ''}${cityBy[p.city].name}`, { eager }) : cityBy[p.city].photo ? cityPhotoImg(cityBy[p.city], eager) : img(`/img/cities/${p.city}.svg`, `Illustrated skyline for ${cityBy[p.city].name}`, 800, 420);
+// No official photo: a branded tile with the project and developer names, never a repeated city photo.
+const tileUrl = (p) => { const u = `/img/tiles/${p.dev.slug}--${p.slug}.svg`; if (!files.has(u)) { const place = `${p.sector ? p.sector.split(',')[0] + ', ' : ''}${cityBy[p.city].name}`, key = `${u}|${p.name}|${p.dev.name}|${place}`;
+  if (!tileCache.has(key)) tileCache.set(key, tileSVG({ project: p.name, developer: p.dev.name, place, seed: p.dev.slug })); write(u.slice(1), tileCache.get(key)); } return u; };
+const projImg = (p, eager = false) => p.imageUrl ? img(p.imageUrl, p.imageAlt || `${p.name}, ${cityBy[p.city].name}`, 1600, 900, { eager }) : hasPhoto(p.slug) ? photoImg(p.slug, `${p.name}, ${p.sector ? p.sector + ', ' : ''}${cityBy[p.city].name}`, { eager }) : img(tileUrl(p), `${p.name} by ${p.dev.name}, ${cityBy[p.city].name}`, 1600, 900, { eager });
 const logoImg = (d, eager = false) => d.logo ? img(d.logo.src, `${d.name} logo`, d.logo.w, d.logo.h, { eager }) : img(`/img/developers/${d.slug}.svg`, `${d.name} monogram`, 240, 240, { eager });
 const devImg = (d) => `<span class="lg${d.logo ? '' : ' mono'}">${logoImg(d)}</span>`;
 const maxProj = (slug) => featured.projects.find((p) => p.slug === slug);
@@ -88,8 +104,8 @@ const LOGOWALL = () => `<figure class="lwall" aria-label="Developer logos">${wit
 const CITY_PHOTO = { gurugram: ['estate-361', 2], noida: ['estate-105', 1], delhi: ['max-house', 2] };
 const cityCredit = (c) => `Photo: ${esc(c.photo.author)}, <a href="${c.photo.licenseUrl}" rel="license noopener">${esc(c.photo.license)}</a>, via <a href="${esc(c.photo.page)}" rel="noopener">Wikimedia Commons</a>`;
 const cityPhotoImg = (c, eager = false) => img(c.photo.src, c.photo.alt, 1600, 900, { eager, srcset: `${c.photo.sm} 800w, ${c.photo.src} 1600w` });
-const cityFig = (c) => c.photo ? `<figure class="ph-fig">${cityPhotoImg(c, true)}<figcaption>${esc(c.photo.caption || c.name)}. ${cityCredit(c)}</figcaption></figure>` : CITY_PHOTO[c.slug] ? fig(...CITY_PHOTO[c.slug]) : `<figure>${img(`/img/cities/${c.slug}.svg`, `Illustrated skyline for ${c.name}`, 800, 420, { eager: true })}</figure>`;
-const cityThumb = (c) => c.photo ? cityPhotoImg(c) : CITY_PHOTO[c.slug] ? photoImg(CITY_PHOTO[c.slug][0], `${maxProj(CITY_PHOTO[c.slug][0]).name}, ${c.name}`, { n: CITY_PHOTO[c.slug][1] }) : img(`/img/cities/${c.slug}.svg`, `Illustrated skyline for ${c.name}`, 800, 420);
+const cityFig = (c) => CITY_PHOTO[c.slug] ? fig(...CITY_PHOTO[c.slug]) : c.photo ? `<figure class="ph-fig">${cityPhotoImg(c, true)}<figcaption>${esc(c.photo.caption || c.name)}</figcaption></figure>` : `<figure>${img(`/img/cities/${c.slug}.svg`, `Illustrated skyline for ${c.name}`, 800, 420, { eager: true })}</figure>`;
+const cityThumb = (c) => CITY_PHOTO[c.slug] ? photoImg(CITY_PHOTO[c.slug][0], `${(allProjects.find((p) => p.slug === CITY_PHOTO[c.slug][0]) || { name: c.name }).name}, ${c.name}`, { n: CITY_PHOTO[c.slug][1] }) : c.photo ? cityPhotoImg(c) : img(`/img/cities/${c.slug}.svg`, `Illustrated skyline for ${c.name}`, 800, 420);
 const isRera = (u) => /haryanarera\.gov\.in|up-rera\.in|rera\.delhi/.test(u || '');
 const reraOf = (p) => (p.rera ? `<code>${esc(p.rera)}</code>` : '<span class="muted">Not listed</span>');
 const reraCheck = (p) => (p.rera ? `<a href="${esc(p.reraUrl || RERA[p.reraBody].url)}">Check on ${esc(RERA[p.reraBody].short)}</a>` : '');
@@ -351,7 +367,7 @@ for (const d of DEVELOPERS) {
       ...(p.extra || []).map(([k, v]) => [esc(k), esc(v)]),
     ];
     const pbody = `<section class="phero">${projImg(p, true)}<div class="wrap">${pcr.html}<div class="eyebrow" style="color:#e2c39b">${esc(p.type)} · ${esc(c.name)}</div><h1>${esc(p.name)} by ${esc(d.name)}, ${esc(c.name)}</h1>
-<p class="lede">${esc(p.name)} is a ${esc(p.type.toLowerCase())} project by ${esc(d.name)} in ${esc(p.sector ? p.sector + ', ' : '')}${esc(c.name)}.${p.rera ? ` It is registered with ${esc(RERA[p.reraBody].short)} under ${esc(p.rera)}.` : ''}</p>${isRera(p.source) ? '' : `<div class="actions" style="margin-top:18px"><a class="btn light" href="${esc(p.source)}" rel="noopener">Official ${esc(p.name)} website</a>${p.rera ? `<a class="btn ghost" href="${esc(p.reraUrl || RERA[p.reraBody].url)}" rel="noopener">Check on ${esc(RERA[p.reraBody].short)}</a>` : ''}</div>`}</div><span class="credit">${hasPhoto(p.slug) ? credit(d) : c.photo ? `${esc(c.photo.caption || c.name)}. ${cityCredit(c)}` : ''}</span></section>
+<p class="lede">${esc(p.name)} is a ${esc(p.type.toLowerCase())} project by ${esc(d.name)} in ${esc(p.sector ? p.sector + ', ' : '')}${esc(c.name)}.${p.rera ? ` It is registered with ${esc(RERA[p.reraBody].short)} under ${esc(p.rera)}.` : ''}</p>${isRera(p.source) ? '' : `<div class="actions" style="margin-top:18px"><a class="btn light" href="${esc(p.source)}" rel="noopener">Official ${esc(p.name)} website</a>${p.rera ? `<a class="btn ghost" href="${esc(p.reraUrl || RERA[p.reraBody].url)}" rel="noopener">Check on ${esc(RERA[p.reraBody].short)}</a>` : ''}</div>`}</div>${p.imageUrl ? `<span class="credit">Image: ${esc(p.imageCredit || d.name)}</span>` : hasPhoto(p.slug) ? `<span class="credit">${credit(d)}</span>` : ''}</section>
 <div class="wrap"><ul class="hstrip">
   <li><span>Project type</span><b>${esc(p.type)}</b></li>
   <li><span>Location</span><b>${esc(p.sector || c.name)}</b></li>
@@ -362,7 +378,7 @@ for (const d of DEVELOPERS) {
   <section aria-labelledby="f-h"><h2 id="f-h">Project facts</h2><dl class="facts-box">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
   <p class="muted" style="margin-top:12px;font-size:14px">${isRera(p.source) ? 'From the HRERA Gurugram project page' : "From the developer's project page and the RERA portal"}, checked ${fmtDate(p.checked || d.verifiedOn)}.</p></section>
   ${p.price ? `<section aria-labelledby="pr-h"><h2 id="pr-h">Price published by the developer</h2><p class="price">${esc(p.price.text)}</p><p class="muted">As listed on the official project page on ${fmtDate(p.price.asOf)}. Prices change; confirm with the developer.</p></section>` : ''}
-  ${hasPhoto(p.slug) ? `<section aria-labelledby="g-h"><h2 id="g-h">Images</h2><div class="gallery">${[COVER[p.slug] || 1, n2].map((n) => `<figure>${photoImg(p.slug, `${p.name}, ${c.name}, image ${n}`, { n })}<figcaption>${esc(p.name)}. ${credit(d)}</figcaption></figure>`).join('')}</div></section>` : ''}
+  ${p.imageUrl ? `<section aria-labelledby="g-h"><h2 id="g-h">Images</h2><div class="gallery">${[p.imageUrl, p.image2Url].filter(Boolean).map((u, i) => `<figure>${img(u, `${p.name}, ${c.name}, image ${i + 1}`, 1600, 900)}<figcaption>${esc(p.name)}. Image: ${esc(p.imageCredit || d.name)}</figcaption></figure>`).join('')}</div></section>` : hasPhoto(p.slug) ? `<section aria-labelledby="g-h"><h2 id="g-h">Images</h2><div class="gallery">${[COVER[p.slug] || 1, n2].map((n) => `<figure>${photoImg(p.slug, `${p.name}, ${c.name}, image ${n}`, { n })}<figcaption>${esc(p.name)}. ${credit(d)}</figcaption></figure>`).join('')}</div></section>` : ''}
   <section aria-labelledby="loc-h"><h2 id="loc-h">Location and locality</h2>
   <dl class="facts-box"><div><dt>${isRera(p.source) ? 'Address as registered' : 'Address on developer site'}</dt><dd>${esc(p.sector ? p.sector + ', ' : '')}${esc(c.name)}</dd></div><div><dt>District</dt><dd>${esc(c.district)}</dd></div><div><dt>Development authority</dt><dd>${esc(c.authority)}</dd></div><div><dt>RERA authority</dt><dd>${reraLink(p.reraBody || c.rera)}</dd></div></dl>
   <p style="margin-top:12px"><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(p.name + ' ' + d.name + ' ' + (p.sector || '') + ' ' + c.name)}" rel="noopener">View ${esc(p.name)} on Google Maps</a> · <a href="/cities/${c.slug}/">All developers in ${esc(c.name)}</a></p>
@@ -385,7 +401,7 @@ for (const d of DEVELOPERS) {
     ];
     page(projUrl(p), { faq: pfaq, faqTitle: `${esc(p.name)}: common questions`, title: projSeoTitle(p, d, c), active: '/projects/', crumbs: pcr, inHero: true,
       description: projSeoDesc(p, d, c), body: pbody,
-      image: hasPhoto(p.slug) ? photo(p.slug) : c.photo ? c.photo.src : '/img/og-default.jpg',
+      image: p.imageUrl || (hasPhoto(p.slug) ? photo(p.slug) : '/img/og-default.jpg'),
       ld: [{ '@context': 'https://schema.org', '@type': p.type === 'Residential' ? 'ApartmentComplex' : 'Place', name: p.name, url: D + projUrl(p),
         address: { '@type': 'PostalAddress', addressLocality: c.name, addressRegion: c.rera === 'up' ? 'Uttar Pradesh' : c.rera === 'delhi' ? 'Delhi' : 'Haryana', addressCountry: 'IN', ...(p.sector ? { streetAddress: p.sector } : {}) },
         ...(hasPhoto(p.slug) ? { image: D + photo(p.slug) } : {}), ...(p.rera ? { identifier: p.rera } : {}) }] });
@@ -470,26 +486,60 @@ const launchTable = (rows) => table(['Project', 'Developer', 'City', 'RERA regis
   }
 }
 
+// ---------- Image credits ----------
+{
+  const withPhotos = DEVELOPERS.filter((d) => d.projects.some((p) => hasPhoto(p.slug)));
+  const body = pageHead({ eyebrow: 'Site', h1: 'Image Credits', lede: 'Where the photographs on this site come from, and the licence for each.', meta: [updatedMeta] }) + `<div class="band tight"><div class="wrap narrow">
+<h2>Project photographs</h2><p>Photographs of projects are taken from the developer's official website or press material and are credited to the developer under each image.</p>
+<ul>${withPhotos.map((d) => `<li>${esc(d.name)}: ${d.projects.filter((p) => hasPhoto(p.slug)).map((p) => esc(p.name)).join(', ')}</li>`).join('')}</ul>
+<h2>City photographs</h2><p>These photographs are from Wikimedia Commons and are used under Creative Commons licences. Each was resized and converted to WebP; no other changes were made.</p>
+${table(['City', 'Photograph', 'Author and licence'], CITIES.filter((c) => c.photo).map((c) => [esc(c.name), `<a href="${esc(c.photo.page)}" rel="noopener">${esc(c.photo.caption || c.photo.alt)}</a>`, cityCredit(c)]))}
+<h2>Illustrations and tiles</h2><p>Skyline illustrations, developer monograms and project tiles (shown where no official photograph is on file) are original artwork made for this site.</p>
+<p>To report a credit error or request removal, see <a href="/contact/">Contact us</a>.</p></div></div>`;
+  page('/image-credits/', { title: 'Image Credits', crumbs: crumbs([['/image-credits/', 'Image credits']]), body, description: 'Sources and licences for the photographs and illustrations used on this site.' });
+}
+
 // ---------- News ----------
 {
   const cr = crumbs([['/news/', 'News']]);
-  page('/news/', { title: 'Delhi NCR Real Estate Developer News', active: '/news/', crumbs: cr, feature: FEATURE, noindex: !allNews.length,
-    description: 'Dated news on Delhi NCR developers: launches, land deals, results and RERA updates, each with a primary source.',
-    body: pageHead({ figure: fig('max-house', 1), eyebrow: 'News', h1: 'Delhi NCR Real Estate Developer News', lede: 'Short, dated reports on launches, land deals, results and regulatory updates. Each item links to its primary source.', meta: [updatedMeta] })
-      + `<div class="band tight"><div class="wrap">${newsList(allNews, 'News items appear here as they are verified.')}</div></div>` });
+  const today = new Date().toISOString().slice(0, 10);
+  const upcoming = EVENTS.filter((e) => e.end >= today).sort((a, b) => a.start.localeCompare(b.start));
+  const when = (e) => e.start === e.end ? fmtDate(e.start) : `${fmtDate(e.start)} to ${fmtDate(e.end)}`;
+  const evLd = (e) => ({ '@context': 'https://schema.org', '@type': 'Event', name: e.name, startDate: e.start, endDate: e.end, eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location: { '@type': 'Place', name: e.venue, address: { '@type': 'PostalAddress', addressLocality: cityBy[e.city]?.name || 'New Delhi', addressCountry: 'IN' } }, organizer: { '@type': 'Organization', name: e.organiser }, url: e.source.url, description: e.about });
+  const evTable = (list) => list.length ? `<div class="tbl"><table><thead><tr><th scope="col">Dates</th><th scope="col">Event</th><th scope="col">Venue</th><th scope="col">Organiser</th><th scope="col">Source</th></tr></thead><tbody>${list.map((e) => `<tr><td><time datetime="${e.start}">${when(e)}</time></td><td><b>${esc(e.name)}</b><br><span class="muted">${esc(e.about)}</span></td><td>${esc(e.venue)}</td><td>${esc(e.organiser)}</td><td><a href="${esc(e.source.url)}" rel="noopener">${esc(e.source.label)}</a></td></tr>`).join('')}</tbody></table></div>`
+    : '<div class="empty-state"><p>No upcoming events on file. Events are added once the organiser publishes dates.</p></div>';
+  const kinds = ['Policy', 'Launch', 'Sales'];
+  const tagged = (items) => items.length ? `<ul class="linklist">${items.map((n) => `<li><span><span class="tag">${esc(n.kind || 'News')}</span> <a href="/news/${n.slug}/">${esc(n.title)}</a></span><time class="muted" datetime="${n.date}">${fmtDate(n.date)}</time></li>`).join('')}</ul>` : '<div class="empty-state"><p>News items appear here as they are verified.</p></div>';
+  page('/news/', { title: 'Delhi NCR Real Estate News: Policy, Launches and Events', active: '/news/', crumbs: cr, feature: FEATURE, noindex: !allNews.length,
+    description: 'Dated Delhi NCR real estate news: RBI rate moves, construction bans, project launches, sales updates and upcoming property events, each with a primary source.',
+    body: pageHead({ figure: fig('max-house', 1), eyebrow: 'News', h1: 'Delhi NCR Real Estate News', lede: 'Short, dated reports on interest rates, construction rules, launches and sales, plus upcoming industry events. Each item links to its primary source.', meta: [updatedMeta, `${allNews.length} reports`] })
+      + `<div class="band tight"><div class="wrap"><h2>Latest reports</h2>${tagged(allNews)}</div></div>`
+      + `<div class="band tight alt"><div class="wrap"><h2>Rates and rules</h2><p class="muted">Changes that affect buyers across Delhi NCR: home loan rates, construction curbs and regulation.</p>${tagged(allNews.filter((n) => n.kind === 'Policy'))}</div></div>`
+      + `<div class="band tight"><div class="wrap"><h2 id="events">Upcoming real estate events in Delhi NCR</h2><p class="muted">Dates as published by the organiser or listing on the access date. Confirm with the organiser before you travel.</p>${evTable(upcoming)}<p style="margin-top:14px"><a href="/news/real-estate-events-delhi-ncr/">All upcoming events</a></p></div></div>`,
+    ld: upcoming.map(evLd) });
+  page('/news/real-estate-events-delhi-ncr/', { title: 'Real Estate Events in Delhi NCR: Expos and Conferences', active: '/news/', crumbs: crumbs([['/news/', 'News'], ['/news/real-estate-events-delhi-ncr/', 'Events']]), feature: FEATURE,
+    description: 'Upcoming property expos, construction trade shows and real estate conferences in Delhi, Gurugram and Noida, with dates, venues, organisers and sources.',
+    body: pageHead({ figure: fig('max-square', 1), eyebrow: 'Events', h1: 'Upcoming Real Estate Events in Delhi NCR', lede: 'Property expos, trade shows and industry conferences in Delhi NCR. Each listing gives the organiser and the page the dates come from.', meta: [updatedMeta, `${upcoming.length} upcoming`] })
+      + `<div class="band tight"><div class="wrap">${evTable(upcoming)}<h2 style="margin-top:34px">How events are listed</h2><p>An event is listed when its organiser, or a trade-fair directory that names the organiser, publishes dates and a venue. Directory listings are marked as such. Paid placements are not accepted on this page.</p></div></div>`,
+    ld: upcoming.map(evLd) });
   for (const n of allNews) {
-    const p0 = n.dev.projects.find((x) => x.slug === n.project);
-    const pp = p0 ? { ...p0, dev: n.dev } : null;
+    const dv = n.dev;
+    const p0 = dv ? dv.projects.find((x) => x.slug === n.project) : null;
+    const pp = p0 ? { ...p0, dev: dv } : null;
     const cr2 = crumbs([['/news/', 'News'], [`/news/${n.slug}/`, n.title]]);
+    const where = cityBy[n.city]?.name || 'Delhi NCR';
+    const rel = [...(n.related || []), ...(dv ? [[`/developers/${dv.slug}/`, `${dv.name} profile`]] : []), ...(pp ? [[projUrl(pp), `${pp.name} project facts`]] : []), ...(n.kind === 'Policy' ? [['/news/#events', 'Upcoming real estate events']] : [['/new-launches/', 'New launches in Delhi NCR']])];
     const body = `<article class="band tight"><div class="wrap article">
-<div class="eyebrow">Launch news · ${esc(cityBy[n.city]?.name || '')}</div><h1>${esc(n.title)}</h1>
+<div class="eyebrow">${esc(n.kind || 'News')} · ${esc(where)}</div><h1>${esc(n.title)}</h1>
 <div class="byline">${MARK}<span>By <a href="/blog/author/editorial-desk/">Editorial Desk</a> · Published <time datetime="${n.date}">${fmtDate(n.date)}</time></span></div>
-${pp && hasPhoto(pp.slug) ? `<figure class="lead-img" style="margin-top:28px">${photoImg(pp.slug, `${pp.name}, ${cityBy[pp.city].name}`, { eager: true })}<figcaption>${esc(pp.name)}. ${credit(n.dev)}</figcaption></figure>` : ''}
+${pp && hasPhoto(pp.slug) ? `<figure class="lead-img" style="margin-top:28px">${photoImg(pp.slug, `${pp.name}, ${cityBy[pp.city].name}`, { eager: true })}<figcaption>${esc(pp.name)}. ${credit(dv)}</figcaption></figure>` : ''}
+<p class="lede">${esc(n.summary)}</p>
 ${n.body.map((t) => `<p>${esc(t)}</p>`).join('')}
 <h2>Sources</h2><ol>${n.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.label)}</a>, accessed ${fmtDate(s.accessed)}</li>`).join('')}</ol>
-<h2>Related</h2><ul><li><a href="/developers/${n.dev.slug}/">${esc(n.dev.name)} profile</a></li>${pp ? `<li><a href="${projUrl(pp)}">${esc(pp.name)} project facts</a></li>` : ''}<li><a href="/new-launches/">New launches in Delhi NCR</a></li></ul>
+<h2>Related</h2><ul>${rel.map(([u, t]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul>
 </div></article>`;
-    page(`/news/${n.slug}/`, { title: n.title, active: '/news/', crumbs: cr2, body, feature: n.dev.featured ? '' : FEATURE, type: 'article',
+    page(`/news/${n.slug}/`, { title: n.title, active: '/news/', crumbs: cr2, body, feature: dv && dv.featured ? '' : FEATURE, type: 'article',
       description: n.summary, image: pp && hasPhoto(pp.slug) ? photo(pp.slug) : '/img/og-default.jpg',
       ld: [{ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: n.title, datePublished: n.date, dateModified: n.date, author: { '@type': 'Organization', name: 'Editorial Desk, ' + SITE.name, url: D + '/blog/author/editorial-desk/' }, publisher: ORG_LD, ...(pp && hasPhoto(pp.slug) ? { image: [D + photo(pp.slug)] } : {}), mainEntityOfPage: D + `/news/${n.slug}/` }] });
   }
@@ -504,7 +554,37 @@ const renderBlocks = (blocks) => blocks.map((b) => {
   if (b[0] === 'note') return `<div class="note"><p>${b[1]}</p></div>`;
   return '';
 }).join('\n');
+// Sector guides: projects on file grouped by corridor or zone, from the sector number in their address.
+const ZONES = {
+  gurugram: [
+    ['Golf Course Road', (n) => [42, 43, 53, 54].includes(n), 'The original Golf Course Road sectors.'],
+    ['Golf Course Extension Road', (n) => n >= 58 && n <= 68, 'Sectors along the extension of Golf Course Road.'],
+    ['Sohna Road', (n) => [33, 47, 48, 49, 50].includes(n), 'Sectors along Sohna Road between the city and the Southern Peripheral Road.'],
+    ['Southern Peripheral Road (SPR)', (n) => n >= 69 && n <= 75, 'The arterial road linking Golf Course Extension Road with NH-48.'],
+    ['New Gurugram (NH-48 belt)', (n) => n >= 76 && n <= 95, 'Newer sectors west of NH-48, including those around Manesar Road.'],
+    ['Dwarka Expressway', (n) => n === 36 || n === 37 || (n >= 99 && n <= 115), 'Sectors along the Dwarka Expressway between Delhi and NH-48.'],
+    ['Central and old Gurugram', () => true, 'Earlier sectors around NH-48 and the old city.'],
+  ],
+  noida: [
+    ['Central Noida', (n) => n <= 76, 'The older planned sectors, including Sector 18 and the office hubs around Sectors 16 to 63.'],
+    ['Noida-Greater Noida Expressway', (n) => n >= 93 && n <= 168, 'Sectors along the Expressway from Sector 93 to Sector 168, with many large residential and office projects.'],
+    ['Other Noida sectors', () => true, ''],
+  ],
+};
+const secNo = (p) => { const m = /Sector\s+(\d+)/i.exec(p.sector || ''); return m ? +m[1] : null; };
+function sectorGuide(city) {
+  const zones = ZONES[city]; const list = allProjects.filter((p) => p.city === city);
+  const out = zones.map(([name, test, note]) => ({ name, note, ps: [] }));
+  const unknown = [];
+  for (const p of list) { const n = secNo(p); if (n == null) { unknown.push(p); continue; } out[zones.findIndex(([, t]) => t(n))].ps.push(p); }
+  const t = (ps) => table(['Project', 'Developer', 'Sector', 'Type', 'RERA registration'], ps.sort((a, b) => secNo(a) - secNo(b)).map((p) => [`<a href="${projUrl(p)}">${esc(p.name)}</a>`, `<a href="/developers/${p.dev.slug}/">${esc(p.dev.name)}</a>`, esc(p.sector || ''), esc(p.type), reraOf(p)]));
+  return out.filter((z) => z.ps.length).map((z) => `<h2>${esc(z.name)}</h2>${z.note ? `<p>${esc(z.note)}</p>` : ''}${t(z.ps)}`).join('\n')
+    + (unknown.length ? `<h2>Sector to be confirmed</h2>${t(unknown)}` : '')
+    + `<p style="margin-top:18px">${list.length} projects on file in ${esc(cityBy[city].name)}. See the <a href="/cities/${city}/">${esc(cityBy[city].name)} page</a> for the latest launches.</p>`;
+}
 function dynamicBlocks(kind) {
+  if (kind === 'sectors-gurugram') return sectorGuide('gurugram');
+  if (kind === 'sectors-noida') return sectorGuide('noida');
   if (kind !== 'max-projects') return '';
   const ps = featured.projects.map((p) => ({ ...p, dev: featured }));
   const t = (list) => table(['Project', 'Location', 'Homes or use', 'RERA registration'], list.map((p) => [`<a href="${projUrl(p)}">${esc(p.name)}</a>`, `${esc(p.sector ? p.sector + ', ' : '')}${esc(cityBy[p.city].name)}`, esc(p.config || ''), reraOf(p)]));
@@ -722,7 +802,8 @@ const pageImgs = (p) => { const out = [], h = p.html; let i = 0;
   while (out.length < 8 && (i = h.indexOf(' src="/assets/', i)) !== -1) { const j = h.indexOf('"', i + 6); const u = h.slice(i + 6, j); i = j;
     if (/^\/assets\/(?:photos|cities|logos)\//.test(u) && !u.includes('-sm.') && !out.includes(u)) out.push(u); }
   return out; };
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${indexable.map((p) => `  <url><loc>${D}${p.path}</loc><lastmod>${U}</lastmod>${pageImgs(p).map((i) => `<image:image><image:loc>${D}${i}</image:loc></image:image>`).join('')}</url>`).join('\n')}\n</urlset>\n`);
+// Built on first request for it: scanning every page for images is the costliest step of a render.
+write('sitemap.xml', () => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${indexable.map((p) => `  <url><loc>${D}${p.path}</loc><lastmod>${U}</lastmod>${pageImgs(p).map((i) => `<image:image><image:loc>${D}${i}</image:loc></image:image>`).join('')}</url>`).join('\n')}\n</urlset>\n`);
 const rr = (p) => p.rera ? `${p.rera} (${RERA[p.reraBody].short})` : 'no RERA number shown';
 write('llms.txt', `# ${SITE.name}
 

@@ -12,6 +12,6 @@ const { pages, files, indexable } = buildSite({ preview });
 for (const [rel, body] of files) {
   const f = join(out, rel);
   mkdirSync(dirname(f), { recursive: true });
-  writeFileSync(f, body);
+  writeFileSync(f, typeof body === 'function' ? body() : body);
 }
 console.log(`${out}: ${pages.length} pages, ${indexable} indexable, ${files.size} files`);

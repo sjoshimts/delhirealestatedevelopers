@@ -21,6 +21,8 @@ Every public page is server-rendered HTML with its own H1, facts, image and JSON
 
 ## Editing content
 - Developers and projects: on a site set up before these sections existed, sign in as an Administrator and open `/admin-sync` once. It adds the Developers and Projects sections and fills them, in small steps, without touching entries that already exist. Edits are drafts until you press Publish. Tick "Hide" to take a developer or project off the site.
+- Project photos: there is no file storage on the free plan, so photos are added by link. In Projects, paste an https link into "Cover photo link" (and optionally "Second photo link"), add a description, then Publish. Running `/admin-sync` again adds these fields to an existing admin; it changes no entries. Projects without a photo show a branded tile, not a city photo.
+- News: news items in the code (data/news.mjs) and blog posts in the code are shown alongside the admin's entries; an admin entry with the same slug wins. For market or policy news in the admin, type `none` as the developer.
 - Blog and news: EmDash admin. Cover photo key is a project photo such as `estate-360-1`. Sources are a JSON list of `{ "label", "url", "accessed" }`.
 - Developers and projects: `src/site/data/developers.mjs`. Fields left `null` show as "To be confirmed". Only fill a field after checking it on a RERA portal, the official site or an exchange filing, and add the source.
 - Cities and authorities: `src/site/data/cities.mjs`, `src/site/data/site.mjs`.
