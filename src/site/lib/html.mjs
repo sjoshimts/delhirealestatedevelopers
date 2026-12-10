@@ -1,6 +1,8 @@
 import { SITE } from '../data/site.mjs';
 
-export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const ESC_RE = /[&<>"']/;
+export const esc = (v) => { const s = String(v ?? ''); return ESC_RE.test(s) ? s.replace(/[&<>"']/g, (c) => ESC[c]) : s; };
 export const tbc = (label = 'To be confirmed') => `<span class="tbc">${esc(label)}</span>`;
 export const val = (v, fmt = esc) => (v === null || v === undefined || v === '' || (Array.isArray(v) && !v.length) ? tbc() : fmt(v));
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

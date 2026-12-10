@@ -109,8 +109,8 @@ export const DEVELOPERS = [
   blank('experion', 'Experion Developers'),
   blank('smartworld', 'Smartworld Developers'),
   blank('elan', 'Elan Group'),
-  blank('whiteland', 'Whiteland Corporation', { officialSite: 'https://whiteland.co.in/',
-    sources: [{ label: 'Whiteland Corporation official website', url: 'https://whiteland.co.in', accessed: CHECKED }] }),
+  // whiteland.co.in is run by a channel partner (it says so in its disclaimer), so it is not used as the official site.
+  blank('whiteland', 'Whiteland Corporation'),
 ];
 
 // Logos supplied by the site owner (assets/logos/). Width and height are the file's pixel size.
@@ -216,15 +216,136 @@ const PROFILES = {
     leadership: [['Dr. Praveer Sinha', 'Chairman'], ['Gaurav Jain', 'CEO and Managing Director']],
     sources: [{ label: 'Tata Housing: Board of directors', url: 'https://www.tatahousing.com/board-of-directors' }],
   },
+  'signature-global': {
+    checked: '2026-12-10', officialSite: 'https://www.signatureglobal.in/',
+    legalName: 'Signature Global (India) Limited',
+    purpose: 'A world where everyone can own a home that offers true value for money.',
+    about: [
+      'Signature Global was founded in 2014 and is based in Gurugram. It began in affordable housing, moved into mid-income homes in 2017 and premium group housing in 2024, and has been listed on the BSE and NSE since 2023.',
+      'The company says it had delivered 19.2 million sq. ft. of real estate by Q1 FY27, and puts its share of the NCR market for homes priced INR 2 to 5 crore at about 13 per cent, and about 20 per cent in Gurugram. These are its own estimates.',
+    ],
+    segments: [
+      ['Residential', 'Affordable, mid-income and premium group housing, mainly in Gurugram.'],
+      ['Townships', 'Township developments in Sohna and the Manesar corridor.'],
+      ['Commercial', 'A joint venture with RMZ Group, announced in Q4 FY26.'],
+      ['Branded residences', 'A collaboration with Tonino Lamborghini in Sector 71, Gurugram, announced in Q1 FY27.'],
+    ],
+    milestones: [
+      ['2014', 'Founded, starting with affordable housing.'],
+      ['2017', 'Expanded into mid-income housing.'],
+      ['2023', 'Listed on the BSE and NSE.'],
+      ['2024', 'Entered premium group housing; five premium projects launched from 2024 to FY26.'],
+      ['FY26 to FY27', 'Commercial joint venture with RMZ Group and branded residences with Tonino Lamborghini.'],
+    ],
+    leadership: [['Pradeep Kumar Aggarwal', 'Founder and Chairman'], ['Lalit Kumar Aggarwal', 'Co-Founder and Vice Chairman'], ['Ravi Aggarwal', 'Co-Founder and Managing Director'], ['Devender Aggarwal', 'Co-Founder and Joint Managing Director'], ['Rajat Kathuria', 'Chief Executive Officer'], ['Sanjeev Kumar Sharma', 'Chief Financial Officer']],
+    awards: [['GRESB debut: overall score 84, and 100 in Leadership and Governance', 'GRESB', '2025']],
+    founded: '2014', hq: 'Gurugram, Haryana',
+    sources: [{ label: 'Signature Global: About', url: 'https://www.signatureglobal.in/about', accessed: '2026-12-10' }, { label: 'Signature Global: Leadership', url: 'https://signatureglobal.in/leadership', accessed: '2026-12-10' }],
+  },
+  smartworld: {
+    checked: '2026-12-10', officialSite: 'https://smartworlddevelopers.com/',
+    tagline: 'The Future of Real Estate',
+    legalName: 'Smartworld Developers Pvt. Ltd.',
+    purpose: 'To be amongst the top 5 real estate organisations in terms of value, professionalism, corporate governance and delivery timelines.',
+    about: [
+      'Smartworld Developers was set up in 2021 and is based in Gurugram, with its office at M3M International Financial Center, Sector 66. It describes itself as a new-age real estate brand that combines promoter-led decision making with professional management.',
+      'Its website lists ten projects, seven residential and three commercial or retail, in Gurugram and Noida, under a Live, Work, Play approach.',
+    ],
+    segments: [['Residential', 'Apartments and residences in Gurugram and Noida, including Smartworld One DXP on Dwarka Expressway and Elie Saab Residences in Sector 98, Noida.'], ['Commercial and retail', 'Three commercial or retail projects, as listed on its website.']],
+    founded: '2021', hq: '14th Floor, Tower 2, M3M International Financial Center, Sector 66, Gurugram 122002',
+    sources: [{ label: 'Smartworld Developers: About us', url: 'https://smartworlddevelopers.com/about-us', accessed: '2026-12-10' }],
+  },
+  experion: {
+    checked: '2026-12-10', officialSite: 'https://www.experion.co/',
+    tagline: 'The Positive Side Of Life',
+    parent: 'Experion Holding Pte. Limited, Singapore (AT Holdings group)',
+    purpose: 'Delivering positive, engaging and memorable experiences to our patrons and partners.',
+    about: [
+      'Experion Developers is an FDI-funded real estate developer and a subsidiary of Experion Holding Pte. Limited, Singapore, the real estate investing arm of the AT Holdings group. It started its India business in 2006.',
+      'In Delhi NCR its website lists The Trillion (Sector 48), Windchants and Windchants Nova (Sector 112), The Westerlies and The Heartsong (Sector 108), Milestone Experion Centre (Sector 15 Part II) and HUB @ 108 in Gurugram, and Experion Saatori (Sector 151) and Experion Elements (Sector 45) in Noida.',
+    ],
+    segments: [['Residential', 'Apartments, villas and plotted developments in Gurugram and Noida.'], ['Commercial', 'Offices and SCO plots, including Milestone Experion Centre and HUB @ 108 in Gurugram.'], ['Townships', 'Integrated townships, including Experion Capital in Lucknow.']],
+    awards: [
+      ['Grohe Hurun India Industry Achievement Award in Real Estate, Pioneering Integrated Townships', 'Hurun India', '2025'],
+      ['Plotted Development Project (Completed: North)', 'ET Real Estate Awards', '2025'],
+      ['Design Project of the Year', 'Realty Plus', '2019'],
+      ['GRIHA 5 star provisional certificate, Milestone Experion Centre', 'GRIHA', '2018'],
+      ['Best Apartment India', 'Asia Pacific Property Awards', '2014'],
+    ],
+    hq: '8th Floor, Wing B, Milestone Experion Centre, Sector 15 Part 2, Gurugram 122001',
+    sources: [{ label: 'Experion Developers: About us', url: 'https://www.experion.co/about-us', accessed: '2026-12-10' }, { label: 'Experion Developers: home page', url: 'https://www.experion.co/', accessed: '2026-12-10' }],
+  },
+  'birla-estates': {
+    checked: '2026-12-10', officialSite: 'https://www.birlaestates.com/',
+    tagline: 'Birla Estates takes forward the Birla legacy of excellence in real estate',
+    parent: 'Aditya Birla Real Estate Limited (Aditya Birla Group)',
+    purpose: 'We will transform the perception of the Indian real estate sector.',
+    about: [
+      'Birla Estates Private Limited is the real estate company of the Aditya Birla Group, held by Aditya Birla Real Estate Limited (formerly Century Textiles and Industries). The group entered real estate in 2016. The company is based in Mumbai, with regional offices in NCR, Bangalore and Pune.',
+      'It builds premium and higher mid-income homes, describes its design approach as LIFEDESIGNED, and has two Grade A office buildings in Worli, Mumbai. In Gurugram, Birla Arika in Sector 31-32A is registered with HRERA Gurugram.',
+    ],
+    segments: [['Residential', 'Premium and higher mid-income housing, with more than 10 lakh sq. m. under development, as stated by the company.'], ['Commercial', 'Two Grade A office buildings in Worli, Mumbai, with about 6 lakh sq. ft. of leasable area.']],
+    hq: 'Mumbai',
+    sources: [{ label: 'Birla Estates: Our organisation', url: 'https://birlaestates.com/organisation.aspx', accessed: '2026-12-10' }, { label: 'Birla Arika record, HRERA Gurugram', url: 'https://haryanarera.gov.in/view_project/searchprojectDetail/3235', accessed: '2026-12-10' }],
+  },
 };
 for (const d of DEVELOPERS) {
   const p = PROFILES[d.slug]; if (!p) continue;
-  const { founded, hq, listed, sources = [], ...rest } = p;
+  const { founded, hq, listed, officialSite, sources = [], checked, ...rest } = p;
+  if (officialSite && !d.officialSite) d.officialSite = officialSite;
   d.profile = rest;
   if (founded && !d.founded) d.founded = founded;
   if (hq && !d.hq) d.hq = hq;
   if (listed && !d.listed) d.listed = listed;
   const have = new Set(d.sources.map((s) => s.url));
-  for (const s of sources) if (!have.has(s.url)) d.sources.push({ ...s, accessed: '2026-12-09' });
-  if (!d.verifiedOn) d.verifiedOn = '2026-12-09';
+  for (const s of sources) if (!have.has(s.url)) d.sources.push({ accessed: '2026-12-09', ...s });
+  if (!d.verifiedOn) d.verifiedOn = p.checked || '2026-12-09';
+}
+
+// Projects of other developers, taken from their HRERA Gurugram registration pages on the date shown.
+// Only projects whose registration is approved on the portal are listed. Fields the portal does not show stay empty.
+const HR = (id) => `https://haryanarera.gov.in/view_project/searchprojectDetail/${id}`;
+const hr = (slug, name, sector, type, rera, regDate, promoter, id, extra = {}) => ({
+  slug, name, city: 'gurugram', sector, type, rera, reraBody: 'hreraGgm', reraUrl: HR(id), config: null, checked: '2026-12-10',
+  extra: [['Promoter (as registered)', promoter], ['Registration dated', regDate], ...(extra.extra || [])],
+  source: extra.source || HR(id), sourceLabel: extra.sourceLabel || null,
+});
+const MORE_PROJECTS = {
+  dlf: [hr('privana-enclave', 'Privana Enclave', 'Sector 76/77', 'Residential', 'GGM/1079/811/2026/51', '23 July 2026', 'DLF Limited', 4114, { extra: [['Format', 'Residential plotted colony, Phase VII (per HRERA)']] })],
+  'godrej-properties': [
+    hr('godrej-sora', 'Godrej Sora', 'Sector 53, Urban Estate II (site GH-21)', 'Residential', 'GGM/976/708/2025/79', '25 August 2025', 'Godrej Properties Limited', 3510, { extra: [['Site', 'Group housing site GH-21 (per HRERA)']] }),
+    hr('godrej-samaris', 'Godrej Samaris', 'Sector 53, Urban Estate (site GH-24)', 'Residential', 'GGM/1059/791/2026/31', '4 May 2026', 'Godrej Properties Limited', 4069, { extra: [['Site', 'Group housing site GH-24 (per HRERA)']] }),
+  ],
+  'signature-global': [
+    hr('sarvam-dxp-estate', 'Sarvam at DXP Estate', 'Sector 37D, Village Gadauli Kalan', 'Residential', 'GGM/1008/740/2025/111', '7 November 2025', 'Signatureglobal Homes Limited', 3750),
+    hr('cloverdale-spr', 'Cloverdale SPR', 'Sector 71, Village Faizalpur Jharsa', 'Residential', 'GGM/955/687/2025/58', '10 June 2025', 'Signatureglobal (India) Limited', 3498, { source: 'https://www.signatureglobal.in/cloverdale-spr/' }),
+    hr('spectrum-square', 'Spectrum Square', 'Village Sidhrawali, NH 8', 'Commercial', 'GGM/961/693/2025/64', '27 June 2025', 'Signatureglobal (India) Limited', 3351, { extra: [['Part of', 'The City of Colors NH 8 (per HRERA)']] }),
+  ],
+  experion: [hr('the-trillion', 'The Trillion', 'Sector 48 (plot GH3)', 'Residential', 'GGM/911/643/2025/14', '11 February 2025', 'Experion Developers Private Limited', 3155)],
+  smartworld: [hr('smartworld-sky-arc', 'Smartworld Sky Arc', 'Sector 69', 'Residential', 'GGM/878/610/2024/105', '11 October 2024', 'Riverday Infrastructure Private Limited', 3075)],
+  sobha: [
+    hr('sobha-aranya-phase-1', 'Sobha Aranya Phase 1', 'Sector 80, Village Naurangpur', 'Residential', 'GGM/808/540/2024/35', '1 April 2024', 'Sobha Limited', 2820),
+    hr('sobha-crescent-phase-1', 'Sobha Crescent Phase 1', 'Sector 63A, Village Behrampur', 'Residential', 'GGM/1054/786/2026/26', '3 April 2026', 'Sobha Limited', 3992),
+  ],
+  'emaar-india': [
+    hr('serenity-hills-phase-2', 'Serenity Hills Phase 2', 'Sector 86', 'Residential', 'GGM/994/726/2025/97', '16 October 2025', 'Emaar India Limited', 3690, { source: 'https://in.emaar.com/en/properties/emaar-serenity-hills/' }),
+    hr('urban-ascent', 'Urban Ascent', 'Sector 112', 'Residential', 'GGM/898/630/2025/01', '8 January 2025', 'Emaar India Limited', 3218),
+  ],
+  'birla-estates': [hr('birla-arika', 'Birla Arika', 'Sector 31-32A', 'Residential', 'GGM/914/646/2025/17', '20 February 2025', 'Birla Estates Private Limited', 3235)],
+  elan: [
+    hr('elan-the-emperor', 'Elan The Emperor', 'Sector 106, Village Pawala Khusrupur', 'Residential', 'GGM/902/634/2025/05', '17 January 2025', 'Elan Avenue Limited', 3157, { extra: [['Licence', 'Group housing colony (per HRERA)']] }),
+    hr('elan-the-statement', 'Elan The Statement', 'Sector 49', 'Residential', 'GGM/1022/754/2025/125', '12 December 2025', 'Elan Enclave Private Limited', 3720),
+  ],
+  whiteland: [
+    hr('urban-resort-phase-4', 'Urban Resort Phase 4', 'Sector 103, Revenue Estate of Dhanwapur', 'Residential', 'GGM/949/681/2025/52', '16 May 2025', 'Whiteland Corporation Pvt. Ltd.', 3423),
+    hr('urban-resort-phase-6', 'Urban Resort Phase 6', 'Sector 103, Revenue Estate of Dhanwapur', 'Residential', 'GGM/950/682/2025/53', '16 May 2025', 'Whiteland Corporation Pvt. Ltd.', 3440),
+  ],
+};
+for (const d of DEVELOPERS) {
+  const more = MORE_PROJECTS[d.slug]; if (!more) continue;
+  d.projects.push(...more);
+  if (!d.cities.includes('gurugram')) d.cities.push('gurugram');
+  const have = new Set(d.sources.map((s) => s.url));
+  for (const p of more) if (!have.has(p.reraUrl)) d.sources.push({ label: `${p.name} record, HRERA Gurugram`, url: p.reraUrl, accessed: p.checked });
+  if (!d.verifiedOn) d.verifiedOn = '2026-12-10';
 }

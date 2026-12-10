@@ -5,12 +5,15 @@ import { POSTS, AUTHORS } from '../src/site/data/blog.mjs';
 import { DEVELOPERS } from '../src/site/data/developers.mjs';
 import { SITE } from '../src/site/data/site.mjs';
 import { blocksToPT } from '../src/site/pt.mjs';
+import { SEED_COLLECTIONS, seedEntries } from '../src/site/cms-directory.mjs';
+
+const dir = seedEntries(DEVELOPERS);
 
 const f = (slug, label, type, extra = {}) => ({ slug, label, type, ...extra });
 const seed = {
   $schema: 'https://emdashcms.com/seed.schema.json',
   version: '1',
-  meta: { name: SITE.name, description: 'Blog posts and news for the Delhi NCR developer directory', author: SITE.name },
+  meta: { name: SITE.name, description: 'Blog posts, news, developers and projects for the Delhi NCR developer directory', author: SITE.name },
   settings: { title: SITE.name, tagline: 'Delhi NCR real estate developers, projects and RERA numbers' },
   collections: [
     { slug: 'posts', label: 'Blog posts', labelSingular: 'Blog post', urlPattern: '/blog/{slug}/', supports: ['drafts', 'revisions', 'preview', 'search'],
@@ -37,6 +40,7 @@ const seed = {
         f('content', 'Body', 'portableText', { searchable: true }),
         f('sources', 'Sources (list of label, url, accessed)', 'json'),
       ] },
+    ...SEED_COLLECTIONS,
   ],
   content: {
     posts: POSTS.map((p) => ({ id: p.slug, slug: p.slug, status: 'published', data: {
@@ -45,7 +49,9 @@ const seed = {
     news: DEVELOPERS.flatMap((d) => d.news.map((n) => ({ id: n.slug, slug: n.slug, status: 'published', data: {
       title: n.title, summary: n.summary, date: n.date, developer: d.slug, project: n.project || '', city: n.city || '',
       content: blocksToPT(n.body.map((t) => ['p', t.replace(/&/g, '&amp;').replace(/</g, '&lt;')])), sources: n.sources } }))),
+    developers: dir.developers,
+    projects: dir.projects,
   },
 };
 writeFileSync('seed/seed.json', JSON.stringify(seed, null, 1));
-console.log(`seed: ${seed.content.posts.length} posts, ${seed.content.news.length} news; authors in code: ${Object.keys(AUTHORS).join(', ')}`);
+console.log(`seed: ${seed.content.posts.length} posts, ${seed.content.news.length} news, ${dir.developers.length} developers, ${dir.projects.length} projects; authors in code: ${Object.keys(AUTHORS).join(', ')}`);
