@@ -1,0 +1,968 @@
+{
+ "$schema": "https://emdashcms.com/seed.schema.json",
+ "version": "1",
+ "meta": {
+  "name": "Delhi Real Estate Developers",
+  "description": "Blog posts and news for the Delhi NCR developer directory",
+  "author": "Delhi Real Estate Developers"
+ },
+ "settings": {
+  "title": "Delhi Real Estate Developers",
+  "tagline": "Delhi NCR real estate developers, projects and RERA numbers"
+ },
+ "collections": [
+  {
+   "slug": "posts",
+   "label": "Blog posts",
+   "labelSingular": "Blog post",
+   "urlPattern": "/blog/{slug}/",
+   "supports": [
+    "drafts",
+    "revisions",
+    "preview",
+    "search"
+   ],
+   "fields": [
+    {
+     "slug": "title",
+     "label": "Title",
+     "type": "string",
+     "required": true,
+     "searchable": true
+    },
+    {
+     "slug": "description",
+     "label": "Summary (meta description and card text)",
+     "type": "text",
+     "required": true
+    },
+    {
+     "slug": "date",
+     "label": "Published date (YYYY-MM-DD)",
+     "type": "string",
+     "required": true
+    },
+    {
+     "slug": "category",
+     "label": "Category",
+     "type": "string"
+    },
+    {
+     "slug": "author",
+     "label": "Author slug",
+     "type": "string"
+    },
+    {
+     "slug": "image",
+     "label": "Cover photo key, for example estate-360-1",
+     "type": "string"
+    },
+    {
+     "slug": "image_alt",
+     "label": "Cover photo description",
+     "type": "string"
+    },
+    {
+     "slug": "content",
+     "label": "Content",
+     "type": "portableText",
+     "searchable": true
+    },
+    {
+     "slug": "dynamic",
+     "label": "Generated section (max-projects or empty)",
+     "type": "string"
+    },
+    {
+     "slug": "sources",
+     "label": "Sources (list of label, url, accessed)",
+     "type": "json"
+    }
+   ]
+  },
+  {
+   "slug": "news",
+   "label": "News",
+   "labelSingular": "News item",
+   "urlPattern": "/news/{slug}/",
+   "supports": [
+    "drafts",
+    "revisions",
+    "preview",
+    "search"
+   ],
+   "fields": [
+    {
+     "slug": "title",
+     "label": "Headline",
+     "type": "string",
+     "required": true,
+     "searchable": true
+    },
+    {
+     "slug": "summary",
+     "label": "Summary",
+     "type": "text",
+     "required": true
+    },
+    {
+     "slug": "date",
+     "label": "Date (YYYY-MM-DD)",
+     "type": "string",
+     "required": true
+    },
+    {
+     "slug": "developer",
+     "label": "Developer slug",
+     "type": "string",
+     "required": true
+    },
+    {
+     "slug": "project",
+     "label": "Project slug",
+     "type": "string"
+    },
+    {
+     "slug": "city",
+     "label": "City slug",
+     "type": "string"
+    },
+    {
+     "slug": "content",
+     "label": "Body",
+     "type": "portableText",
+     "searchable": true
+    },
+    {
+     "slug": "sources",
+     "label": "Sources (list of label, url, accessed)",
+     "type": "json"
+    }
+   ]
+  }
+ ],
+ "content": {
+  "posts": [
+   {
+    "id": "rbi-repo-rate-december-2026-delhi-ncr-home-loans",
+    "slug": "rbi-repo-rate-december-2026-delhi-ncr-home-loans",
+    "status": "published",
+    "data": {
+     "title": "RBI Raises Repo Rate to 6%: What It Means for Delhi NCR Home Loans",
+     "description": "The RBI raised the repo rate by 50 basis points to 6.00% on 4 December 2026. Here is what changed and how it reaches home loan borrowers in Delhi NCR.",
+     "date": "2026-12-09",
+     "category": "Finance",
+     "author": "editorial-desk",
+     "image": "estate-360-1",
+     "image_alt": "Landscaped central green at Estate 360 on Dwarka Expressway, Gurugram",
+     "content": [
+      {
+       "_type": "block",
+       "_key": "k1",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k2",
+         "text": "The Reserve Bank of India's Monetary Policy Committee raised the policy repo rate by 50 basis points to 6.00 per cent on 4 December 2026, after its meeting from 2 to 4 December. The previous rate was 5.50 per cent.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k3",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k4",
+         "text": "What the RBI decided",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "table",
+       "_key": "k5",
+       "columns": [
+        "Measure",
+        "Rate after 4 Dec 2026"
+       ],
+       "rows": [
+        {
+         "_key": "k6",
+         "cells": [
+          "Policy repo rate",
+          "6.00% (up 50 bps)"
+         ]
+        },
+        {
+         "_key": "k7",
+         "cells": [
+          "Standing Deposit Facility (SDF)",
+          "5.75%"
+         ]
+        },
+        {
+         "_key": "k8",
+         "cells": [
+          "Marginal Standing Facility (MSF)",
+          "6.25%"
+         ]
+        },
+        {
+         "_key": "k9",
+         "cells": [
+          "Bank Rate",
+          "6.25%"
+         ]
+        },
+        {
+         "_key": "ka",
+         "cells": [
+          "Policy stance",
+          "Calibrated tightening (retained)"
+         ]
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "kb",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "kc",
+         "text": "The committee voted 5 to 1 for the 50 basis point increase, with one member preferring 25 basis points. It projected real GDP growth of 7.5 per cent and CPI inflation of 5.3 per cent for 2026-27, and noted that headline CPI inflation rose to 6.1 per cent in October. The next meeting is scheduled for 3 to 5 February 2027.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "kd",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "ke",
+         "text": "How the change reaches home loan borrowers",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "kf",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "kg",
+         "text": "Most floating-rate home loans from banks are linked to an external benchmark, usually the repo rate. When the repo rate rises, the lender resets the loan rate on the reset date set out in the loan agreement. Depending on the lender, the borrower then pays a higher EMI or keeps the EMI and has the tenure extended.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "kh",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "ki",
+         "text": "Fixed-rate loans are not affected during their fixed period. Loans from housing finance companies are usually linked to the lender's own benchmark rate, which the lender may revise in its own time.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "kj",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "kk",
+         "text": "What buyers in Delhi NCR can check",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "kl",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "_key": "km",
+         "text": "Your loan's benchmark and reset date, in the sanction letter or loan agreement.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "kn",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "_key": "ko",
+         "text": "Whether your lender will raise the EMI or extend the tenure, and whether you can choose.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "kp",
+       "style": "normal",
+       "listItem": "bullet",
+       "level": 1,
+       "children": [
+        {
+         "_type": "span",
+         "_key": "kq",
+         "text": "For a project you are considering, its RERA registration on the relevant portal before you commit. See our ",
+         "marks": []
+        },
+        {
+         "_type": "span",
+         "_key": "ks",
+         "text": "RERA guide for Delhi NCR",
+         "marks": [
+          "kr"
+         ]
+        },
+        {
+         "_type": "span",
+         "_key": "kt",
+         "text": ".",
+         "marks": []
+        }
+       ],
+       "markDefs": [
+        {
+         "_type": "link",
+         "_key": "kr",
+         "href": "/rera/"
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "ku",
+       "style": "blockquote",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "kv",
+         "text": "This article explains a policy change and is not financial advice. Rates offered to individual borrowers depend on the lender and the loan terms.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      }
+     ],
+     "dynamic": "",
+     "sources": [
+      {
+       "label": "RBI: Monetary Policy Statement, Resolution of the MPC, December 2 to 4, 2026",
+       "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+       "accessed": "2026-12-09"
+      },
+      {
+       "label": "RBI: Governor's Statement, December 4, 2026",
+       "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64117",
+       "accessed": "2026-12-09"
+      }
+     ]
+    }
+   },
+   {
+    "id": "delhi-ncr-cities-districts-list",
+    "slug": "delhi-ncr-cities-districts-list",
+    "status": "published",
+    "data": {
+     "title": "Delhi NCR Cities and Districts List: All 25 Districts by State",
+     "description": "Complete list of the districts in the National Capital Region by state, with area, from the NCR Planning Board, plus the RERA authority for each main real estate city.",
+     "date": "2026-12-09",
+     "category": "Guides",
+     "author": "editorial-desk",
+     "image": "max-towers-2",
+     "image_alt": "Max Towers office building in Sector 16B, Noida",
+     "content": [
+      {
+       "_type": "block",
+       "_key": "kw",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "kx",
+         "text": "The National Capital Region covers about 55,083 sq. km across four sub-regions: the whole of NCT Delhi and districts of Haryana, Uttar Pradesh and Rajasthan. The list below is the one published by the NCR Planning Board.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "ky",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "kz",
+         "text": "NCR districts by state",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "table",
+       "_key": "k10",
+       "columns": [
+        "Sub-region",
+        "Districts",
+        "Area (sq. km)"
+       ],
+       "rows": [
+        {
+         "_key": "k11",
+         "cells": [
+          "NCT Delhi",
+          "Whole of NCT Delhi",
+          "1,483"
+         ]
+        },
+        {
+         "_key": "k12",
+         "cells": [
+          "Haryana (14 districts)",
+          "Faridabad, Gurugram, Nuh, Rohtak, Sonepat, Rewari, Jhajjar, Panipat, Palwal, Bhiwani, Charkhi Dadri, Mahendragarh, Jind, Karnal",
+          "25,327"
+         ]
+        },
+        {
+         "_key": "k13",
+         "cells": [
+          "Uttar Pradesh (8 districts)",
+          "Meerut, Ghaziabad, Gautam Buddh Nagar, Bulandshahr, Baghpat, Hapur, Shamli, Muzaffarnagar",
+          "14,826"
+         ]
+        },
+        {
+         "_key": "k14",
+         "cells": [
+          "Rajasthan (2 districts)",
+          "Alwar, Bharatpur",
+          "13,447"
+         ]
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k15",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k16",
+         "text": "Main real estate cities and their RERA authority",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k17",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k18",
+         "text": "Most residential and office development in the region is concentrated in a handful of cities. Each is covered by one RERA authority:",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "table",
+       "_key": "k19",
+       "columns": [
+        "City",
+        "District",
+        "RERA authority"
+       ],
+       "rows": [
+        {
+         "_key": "k1a",
+         "cells": [
+          "<a href=\"/cities/delhi/\">Delhi</a>",
+          "NCT Delhi",
+          "RERA Delhi"
+         ]
+        },
+        {
+         "_key": "k1b",
+         "cells": [
+          "<a href=\"/cities/gurugram/\">Gurugram</a>",
+          "Gurugram",
+          "HRERA Gurugram"
+         ]
+        },
+        {
+         "_key": "k1c",
+         "cells": [
+          "<a href=\"/cities/faridabad/\">Faridabad</a>",
+          "Faridabad",
+          "HRERA Panchkula"
+         ]
+        },
+        {
+         "_key": "k1d",
+         "cells": [
+          "<a href=\"/cities/noida/\">Noida</a>",
+          "Gautam Buddh Nagar",
+          "UP RERA"
+         ]
+        },
+        {
+         "_key": "k1e",
+         "cells": [
+          "<a href=\"/cities/greater-noida/\">Greater Noida</a> and <a href=\"/cities/greater-noida-west/\">Greater Noida West</a>",
+          "Gautam Buddh Nagar",
+          "UP RERA"
+         ]
+        },
+        {
+         "_key": "k1f",
+         "cells": [
+          "<a href=\"/cities/ghaziabad/\">Ghaziabad</a>",
+          "Ghaziabad",
+          "UP RERA"
+         ]
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k1g",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k1h",
+         "text": "For the tehsils within these districts, see ",
+         "marks": []
+        },
+        {
+         "_type": "span",
+         "_key": "k1j",
+         "text": "Tehsils of Gurugram, Gautam Buddh Nagar and Ghaziabad",
+         "marks": [
+          "k1i"
+         ]
+        },
+        {
+         "_type": "span",
+         "_key": "k1k",
+         "text": ".",
+         "marks": []
+        }
+       ],
+       "markDefs": [
+        {
+         "_type": "link",
+         "_key": "k1i",
+         "href": "/blog/tehsils-gurugram-noida-ghaziabad/"
+        }
+       ]
+      }
+     ],
+     "dynamic": "",
+     "sources": [
+      {
+       "label": "NCR Planning Board: NCR constituent areas",
+       "url": "https://ncrpb.nic.in/ncrconstituent.html",
+       "accessed": "2026-12-09"
+      }
+     ]
+    }
+   },
+   {
+    "id": "tehsils-gurugram-noida-ghaziabad",
+    "slug": "tehsils-gurugram-noida-ghaziabad",
+    "status": "published",
+    "data": {
+     "title": "Tehsils of Gurugram, Gautam Buddh Nagar (Noida) and Ghaziabad",
+     "description": "Official list of tehsils and sub-tehsils in Gurugram, Gautam Buddh Nagar and Ghaziabad districts, taken from each district administration website.",
+     "date": "2026-12-09",
+     "category": "Guides",
+     "author": "editorial-desk",
+     "image": "estate-128-1",
+     "image_alt": "Landscaped grounds at Estate 128, Sector 128, Noida",
+     "content": [
+      {
+       "_type": "block",
+       "_key": "k1l",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k1m",
+         "text": "A tehsil is the revenue sub-division of a district. Property registration, land records and mutation are handled at the tehsil level, so it helps to know which tehsil a project falls in. The lists below are taken from the official website of each district administration.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k1n",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k1o",
+         "text": "Gurugram district (Haryana)",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "table",
+       "_key": "k1p",
+       "columns": [
+        "Level",
+        "Names"
+       ],
+       "rows": [
+        {
+         "_key": "k1q",
+         "cells": [
+          "Sub-divisions (5)",
+          "Gurugram, Sohna, Badshahpur, Pataudi, Manesar"
+         ]
+        },
+        {
+         "_key": "k1r",
+         "cells": [
+          "Tehsils (5)",
+          "Gurgaon, Sohna, Pataudi, Farrukh Nagar, Manesar"
+         ]
+        },
+        {
+         "_key": "k1s",
+         "cells": [
+          "Sub-tehsils (4)",
+          "Wazirabad, Badshahpur, Kadipur, Harsaru"
+         ]
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k1t",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k1u",
+         "text": "Sector 36A on Dwarka Expressway, for example, falls in village Harsaru, which appears as the Harsaru sub-tehsil above (per the HRERA record for Estate 360).",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k1v",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k1w",
+         "text": "Gautam Buddh Nagar district (Noida, Greater Noida)",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "table",
+       "_key": "k1x",
+       "columns": [
+        "Level",
+        "Names"
+       ],
+       "rows": [
+        {
+         "_key": "k1y",
+         "cells": [
+          "Tehsils (3)",
+          "Sadar, Dadri, Jewar"
+         ]
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k1z",
+       "style": "h2",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k20",
+         "text": "Ghaziabad district",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "table",
+       "_key": "k21",
+       "columns": [
+        "Tehsil",
+        "Revenue villages"
+       ],
+       "rows": [
+        {
+         "_key": "k22",
+         "cells": [
+          "Ghaziabad",
+          "85"
+         ]
+        },
+        {
+         "_key": "k23",
+         "cells": [
+          "Modinagar",
+          "131"
+         ]
+        },
+        {
+         "_key": "k24",
+         "cells": [
+          "Loni",
+          "50"
+         ]
+        }
+       ]
+      },
+      {
+       "_type": "block",
+       "_key": "k25",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k26",
+         "text": "See the full ",
+         "marks": []
+        },
+        {
+         "_type": "span",
+         "_key": "k28",
+         "text": "list of Delhi NCR districts",
+         "marks": [
+          "k27"
+         ]
+        },
+        {
+         "_type": "span",
+         "_key": "k29",
+         "text": " for the wider region.",
+         "marks": []
+        }
+       ],
+       "markDefs": [
+        {
+         "_type": "link",
+         "_key": "k27",
+         "href": "/blog/delhi-ncr-cities-districts-list/"
+        }
+       ]
+      }
+     ],
+     "dynamic": "",
+     "sources": [
+      {
+       "label": "Gurugram district administration: Administrative setup",
+       "url": "https://gurugram.gov.in/administrative-setup/",
+       "accessed": "2026-12-09"
+      },
+      {
+       "label": "Gautam Buddh Nagar district: Tehsils",
+       "url": "https://gbnagar.nic.in/tehsil/",
+       "accessed": "2026-12-09"
+      },
+      {
+       "label": "Ghaziabad district: Tehsils",
+       "url": "https://ghaziabad.nic.in/en/tehsil/",
+       "accessed": "2026-12-09"
+      },
+      {
+       "label": "HRERA Gurugram: Estate 360 project record",
+       "url": "https://haryanarera.gov.in/view_project/searchprojectDetail/2993",
+       "accessed": "2026-12-09"
+      }
+     ]
+    }
+   },
+   {
+    "id": "max-estates-projects-delhi-ncr-rera",
+    "slug": "max-estates-projects-delhi-ncr-rera",
+    "status": "published",
+    "data": {
+     "title": "Max Estates Projects in Delhi NCR: Full List with RERA Numbers",
+     "description": "Every Max Estates residential and office project in Noida, Gurugram and New Delhi, with location, homes offered and RERA registration numbers.",
+     "date": "2026-12-09",
+     "category": "Developers",
+     "author": "editorial-desk",
+     "image": "estate-361-2",
+     "image_alt": "Towers at Estate 361 on Dwarka Expressway, Gurugram, at dusk",
+     "content": [
+      {
+       "_type": "block",
+       "_key": "k2a",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k2b",
+         "text": "Max Estates, established in 2016 and listed on the NSE and BSE, has residential projects in Noida and Gurugram and office campuses in Noida, Gurugram and New Delhi. The tables below list each project with the RERA registration published on the developer's project page.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      }
+     ],
+     "dynamic": "max-projects",
+     "sources": [
+      {
+       "label": "Max Estates official website",
+       "url": "https://maxestates.in/",
+       "accessed": "2026-12-09"
+      },
+      {
+       "label": "HRERA Gurugram: Estate 360 project record",
+       "url": "https://haryanarera.gov.in/view_project/searchprojectDetail/2993",
+       "accessed": "2026-12-09"
+      }
+     ]
+    }
+   }
+  ],
+  "news": [
+   {
+    "id": "max-estates-launches-estate-105-noida",
+    "slug": "max-estates-launches-estate-105-noida",
+    "status": "published",
+    "data": {
+     "title": "Max Estates launches Estate 105 on Noida-Greater Noida Expressway",
+     "summary": "Residential project in Sector 105, Noida, registered with UP RERA as UPRERAPRJ529777/03/2026.",
+     "date": "2026-03-19",
+     "developer": "max-estates",
+     "project": "estate-105",
+     "city": "noida",
+     "content": [
+      {
+       "_type": "block",
+       "_key": "k2c",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k2d",
+         "text": "Max Estates launched Estate 105, a residential project in Sector 105, Noida, on the Noida-Greater Noida Expressway. The developer lists the launch date as 19 March 2026.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k2e",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k2f",
+         "text": "The project is registered with the Uttar Pradesh Real Estate Regulatory Authority under registration number UPRERAPRJ529777/03/2026. The promoter is Max Estates Noida Private Limited (promoter registration UPRERAPRM437118).",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k2g",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k2h",
+         "text": "According to the developer, homes include 4 bedroom units, duplexes, townhouses and sky villas, with four residences on each floor and over 72,000 sq. ft. of amenities. The project is IGBC Platinum pre-certified. The developer lists 4 bedroom units from ₹10.51 crore.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      },
+      {
+       "_type": "block",
+       "_key": "k2i",
+       "style": "normal",
+       "children": [
+        {
+         "_type": "span",
+         "_key": "k2j",
+         "text": "Estate 105 is Max Estates' second residential project in Noida after Estate 128 in Sector 128.",
+         "marks": []
+        }
+       ],
+       "markDefs": []
+      }
+     ],
+     "sources": [
+      {
+       "label": "Estate 105 project page, maxestates.in",
+       "url": "https://maxestates.in/residential-projects/noida/estate-105",
+       "accessed": "2026-12-09"
+      },
+      {
+       "label": "UP RERA portal",
+       "url": "https://www.up-rera.in/",
+       "accessed": "2026-12-09"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

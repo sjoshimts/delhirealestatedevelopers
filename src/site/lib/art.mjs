@@ -97,13 +97,12 @@ export function citySVG(city) {
 export function monogramSVG(dev) {
   const words = dev.name.replace(/[()]/g, '').split(/\s+/).filter(Boolean);
   const initials = (words.length === 1 ? words[0].slice(0, 3) : words.slice(0, 2).map((w) => w[0]).join('')).toUpperCase();
-  const h = hash(dev.slug) % 360;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-labelledby="t">
   <title id="t">${dev.name} monogram</title>
-  <rect width="240" height="240" rx="28" fill="hsl(${h} 30% 22%)"/>
-  <rect x="0" y="170" width="240" height="70" fill="hsl(${h} 30% 16%)"/>
-  <path d="M0 170 L240 170" stroke="#a3472c" stroke-width="6"/>
-  <text x="120" y="132" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="${initials.length > 2 ? 64 : 84}" fill="#fff">${initials}</text>
+  <rect width="240" height="240" rx="28" fill="#171721"/>
+  <rect x="0" y="170" width="240" height="70" fill="#22222e"/>
+  <path d="M0 170 L240 170" stroke="#c4643f" stroke-width="6"/>
+  <text x="120" y="132" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="600" font-stretch="118%" font-size="${initials.length > 2 ? 60 : 78}" fill="#f4efe6">${initials}</text>
 </svg>`;
 }
 
