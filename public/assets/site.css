@@ -564,9 +564,18 @@ a{color:var(--link)}a:hover{color:var(--ink)}
 .foot-grid a:hover{color:#fff;text-decoration:none}
 .foot .about p{color:rgba(255,255,255,.6);max-width:38ch;margin-top:18px;font-size:14.5px;line-height:1.6}
 .foot .about .upd{font-size:12.5px;color:rgba(255,255,255,.42);margin-top:12px}
-.foot-mark{font-family:var(--sans);font-weight:600;letter-spacing:-.045em;line-height:.8;font-size:clamp(56px,11.5vw,168px);white-space:nowrap;overflow:hidden;margin:72px 0 0;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.14);background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0));-webkit-background-clip:text;background-clip:text;user-select:none}
 .foot .bar{border-top:1px solid rgba(255,255,255,.09);margin-top:0;padding:22px 0 28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:12.5px;color:rgba(255,255,255,.45)}
 .foot .bar nav{display:flex;flex-wrap:wrap;gap:6px 18px}
 .foot .bar a{color:rgba(255,255,255,.55);text-decoration:none}.foot .bar a:hover{color:#fff}
 @media(max-width:960px){.foot-grid{grid-template-columns:1fr 1fr}.foot .about{grid-column:1/-1}.foot .foot-cta{grid-template-columns:1fr}.foot-rera{justify-content:flex-start}}
-@media(max-width:520px){.foot-grid{grid-template-columns:1fr 1fr;gap:28px 18px}.foot .foot-cta{padding:22px}.foot-mark{font-size:10.6vw;margin-top:44px}}
+@media(max-width:520px){.foot-grid{grid-template-columns:1fr 1fr;gap:28px 18px}.foot .foot-cta{padding:22px}}
+/* v11 footer polish */
+.foot-btn{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;margin-top:20px;border-radius:999px;background:#f2f0eb;color:#421d24!important;font-size:14px!important;font-weight:600}
+.foot-btn:hover{background:#fff}
+.foot-cities{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;margin-top:36px;padding:22px 0;border-top:1px solid rgba(255,255,255,.09)}
+.foot-cities span{font-size:13px;font-weight:600;color:#fff}
+.foot-cities nav{display:flex;flex-wrap:wrap;gap:8px}
+.foot-cities a{display:inline-flex;align-items:center;min-height:34px;padding:0 14px;border:1px solid rgba(255,255,255,.14);border-radius:999px;color:rgba(255,255,255,.72);font-size:13.5px;text-decoration:none}
+.foot-cities a:hover{border-color:rgba(255,255,255,.5);color:#fff;text-decoration:none}
+.foot .bar{padding:22px 0 30px}
+@media(max-width:520px){.foot-cities{margin-top:40px}.foot .bar{flex-direction:column;align-items:flex-start}}
