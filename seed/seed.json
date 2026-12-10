@@ -3,7 +3,7 @@
  "version": "1",
  "meta": {
   "name": "Delhi Real Estate Developers",
-  "description": "Blog posts and news for the Delhi NCR developer directory",
+  "description": "Blog posts, news, developers and projects for the Delhi NCR developer directory",
   "author": "Delhi Real Estate Developers"
  },
  "settings": {
@@ -137,6 +137,347 @@
      "slug": "sources",
      "label": "Sources (list of label, url, accessed)",
      "type": "json"
+    }
+   ]
+  },
+  {
+   "slug": "developers",
+   "label": "Developers",
+   "labelSingular": "Developer",
+   "urlPattern": "/developers/{slug}/",
+   "supports": [
+    "drafts",
+    "revisions",
+    "search"
+   ],
+   "fields": [
+    {
+     "slug": "title",
+     "label": "Developer name",
+     "type": "string",
+     "required": true,
+     "searchable": true
+    },
+    {
+     "slug": "official_site",
+     "label": "Official website",
+     "type": "url"
+    },
+    {
+     "slug": "tagline",
+     "label": "Brand line or philosophy, as the company states it",
+     "type": "string"
+    },
+    {
+     "slug": "legal_name",
+     "label": "Legal name",
+     "type": "string"
+    },
+    {
+     "slug": "parent_group",
+     "label": "Group or parent company",
+     "type": "string"
+    },
+    {
+     "slug": "founded",
+     "label": "Year established",
+     "type": "string"
+    },
+    {
+     "slug": "headquarters",
+     "label": "Headquarters address",
+     "type": "string"
+    },
+    {
+     "slug": "listed_on",
+     "label": "Stock listing: exchanges, or \"Not listed\"",
+     "type": "string"
+    },
+    {
+     "slug": "stock_symbol",
+     "label": "Stock symbol",
+     "type": "string"
+    },
+    {
+     "slug": "opener",
+     "label": "Opening summary (2 to 3 factual sentences)",
+     "type": "text",
+     "searchable": true
+    },
+    {
+     "slug": "about",
+     "label": "About the company (leave a blank line between paragraphs)",
+     "type": "text",
+     "searchable": true
+    },
+    {
+     "slug": "business_lines",
+     "label": "What it builds",
+     "type": "repeater",
+     "validation": {
+      "subFields": [
+       {
+        "slug": "title",
+        "label": "Segment",
+        "type": "string"
+       },
+       {
+        "slug": "detail",
+        "label": "Detail",
+        "type": "text"
+       }
+      ]
+     }
+    },
+    {
+     "slug": "leadership",
+     "label": "Leadership",
+     "type": "repeater",
+     "validation": {
+      "subFields": [
+       {
+        "slug": "name",
+        "label": "Name",
+        "type": "string"
+       },
+       {
+        "slug": "role",
+        "label": "Role",
+        "type": "string"
+       }
+      ]
+     }
+    },
+    {
+     "slug": "milestones",
+     "label": "Milestones",
+     "type": "repeater",
+     "validation": {
+      "subFields": [
+       {
+        "slug": "period",
+        "label": "Year or period",
+        "type": "string"
+       },
+       {
+        "slug": "event",
+        "label": "What happened",
+        "type": "text"
+       }
+      ]
+     }
+    },
+    {
+     "slug": "awards",
+     "label": "Awards",
+     "type": "repeater",
+     "validation": {
+      "subFields": [
+       {
+        "slug": "award",
+        "label": "Award",
+        "type": "string"
+       },
+       {
+        "slug": "by",
+        "label": "Given by",
+        "type": "string"
+       },
+       {
+        "slug": "year",
+        "label": "Year",
+        "type": "string"
+       }
+      ]
+     }
+    },
+    {
+     "slug": "cities",
+     "label": "Cities active in Delhi NCR",
+     "type": "multiSelect",
+     "validation": {
+      "options": [
+       "delhi",
+       "gurugram",
+       "noida",
+       "greater-noida",
+       "greater-noida-west",
+       "ghaziabad",
+       "faridabad"
+      ]
+     }
+    },
+    {
+     "slug": "sources",
+     "label": "Sources",
+     "type": "repeater",
+     "validation": {
+      "subFields": [
+       {
+        "slug": "label",
+        "label": "Label",
+        "type": "string"
+       },
+       {
+        "slug": "url",
+        "label": "Link",
+        "type": "url"
+       },
+       {
+        "slug": "accessed",
+        "label": "Checked on (YYYY-MM-DD)",
+        "type": "string"
+       }
+      ]
+     }
+    },
+    {
+     "slug": "verified_on",
+     "label": "Facts checked on (YYYY-MM-DD)",
+     "type": "string"
+    },
+    {
+     "slug": "hide",
+     "label": "Hide this developer from the site",
+     "type": "boolean"
+    }
+   ]
+  },
+  {
+   "slug": "projects",
+   "label": "Projects",
+   "labelSingular": "Project",
+   "urlPattern": "/projects/{slug}/",
+   "supports": [
+    "drafts",
+    "revisions",
+    "search"
+   ],
+   "fields": [
+    {
+     "slug": "title",
+     "label": "Project name",
+     "type": "string",
+     "required": true,
+     "searchable": true
+    },
+    {
+     "slug": "developer",
+     "label": "Developer slug (as in the developer's web address, for example dlf)",
+     "type": "string",
+     "required": true
+    },
+    {
+     "slug": "city",
+     "label": "City",
+     "type": "select",
+     "required": true,
+     "validation": {
+      "options": [
+       "delhi",
+       "gurugram",
+       "noida",
+       "greater-noida",
+       "greater-noida-west",
+       "ghaziabad",
+       "faridabad"
+      ]
+     }
+    },
+    {
+     "slug": "sector",
+     "label": "Sector or locality",
+     "type": "string"
+    },
+    {
+     "slug": "project_type",
+     "label": "Project type",
+     "type": "select",
+     "required": true,
+     "validation": {
+      "options": [
+       "Residential",
+       "Commercial"
+      ]
+     }
+    },
+    {
+     "slug": "rera_number",
+     "label": "RERA registration number",
+     "type": "string",
+     "searchable": true
+    },
+    {
+     "slug": "rera_authority",
+     "label": "RERA authority (up, hreraGgm, hreraPkl or delhi)",
+     "type": "select",
+     "validation": {
+      "options": [
+       "delhi",
+       "hreraGgm",
+       "hreraPkl",
+       "up"
+      ]
+     }
+    },
+    {
+     "slug": "rera_record_url",
+     "label": "Link to the RERA record",
+     "type": "url"
+    },
+    {
+     "slug": "homes_or_use",
+     "label": "Homes offered, or use for offices",
+     "type": "string"
+    },
+    {
+     "slug": "price_text",
+     "label": "Starting price as published by the developer",
+     "type": "string"
+    },
+    {
+     "slug": "price_as_of",
+     "label": "Price checked on (YYYY-MM-DD)",
+     "type": "string"
+    },
+    {
+     "slug": "launch_date",
+     "label": "Launch date (YYYY-MM-DD)",
+     "type": "string"
+    },
+    {
+     "slug": "official_page",
+     "label": "Official project page",
+     "type": "url"
+    },
+    {
+     "slug": "details",
+     "label": "More facts",
+     "type": "repeater",
+     "validation": {
+      "subFields": [
+       {
+        "slug": "label",
+        "label": "Label",
+        "type": "string"
+       },
+       {
+        "slug": "value",
+        "label": "Value",
+        "type": "string"
+       }
+      ]
+     }
+    },
+    {
+     "slug": "checked_on",
+     "label": "Checked on (YYYY-MM-DD)",
+     "type": "string"
+    },
+    {
+     "slug": "hide",
+     "label": "Hide this project from the site",
+     "type": "boolean"
     }
    ]
   }
@@ -961,6 +1302,1864 @@
        "accessed": "2026-12-09"
       }
      ]
+    }
+   }
+  ],
+  "developers": [
+   {
+    "id": "developer-max-estates",
+    "slug": "max-estates",
+    "status": "published",
+    "data": {
+     "title": "Max Estates",
+     "official_site": "https://maxestates.in/",
+     "tagline": "Work Well and Live Well",
+     "legal_name": "Max Estates Limited",
+     "parent_group": "Max Group",
+     "founded": "2016",
+     "headquarters": "Max House, Okhla, New Delhi",
+     "listed_on": "NSE and BSE",
+     "stock_symbol": "MAXESTATES (NSE), 544008 (BSE)",
+     "opener": "Max Estates was established in 2016 and is listed on the NSE and BSE. In Delhi NCR it builds residential projects in Noida and on Dwarka Expressway in Gurugram, including Estate 128, Estate 105, Estate 360 and Estate 361, and runs office campuses such as Max Towers and Max Square in Noida and Max House in Okhla, New Delhi.",
+     "about": "Max Estates Limited is the real estate arm of Max Group, the business group founded by Analjit Singh whose other interests include life insurance and senior care. The company was set up in 2016 and builds Grade A commercial and residential developments in Delhi NCR.\n\nIts stated approach is wellness real estate: buildings planned around fresh air, water quality, green design, safety and community, under the philosophy it calls Work Well for offices and Live Well for homes. The company says all of its buildings have been developed with green building strategies and hold LEED or IGBC certification.",
+     "business_lines": [
+      {
+       "title": "Commercial: Work Well",
+       "detail": "Grade A office campuses for lease: Max Towers and Max Square in Noida, Max Square Two on the Noida-Greater Noida Expressway, Max House in Okhla, New Delhi, and Max District on Golf Course Extension Road, Gurugram."
+      },
+      {
+       "title": "Residential: Live Well",
+       "detail": "Homes in Noida (Estate 128, Estate 105, Max One) and on Dwarka Expressway and Sector 59 in Gurugram (Estate 360, Estate 361, The Terraces, The Bungalows)."
+      },
+      {
+       "title": "Outside Delhi NCR",
+       "detail": "222 Rajpur in Dehradun, a community of 22 villas next to the Malsi forest, which the company describes as its first boutique development."
+      }
+     ],
+     "leadership": [
+      {
+       "name": "Analjit Singh",
+       "role": "Founder and Chairman, Max Group; Chairman, Max Estates"
+      },
+      {
+       "name": "Sahil Vachani",
+       "role": "Vice Chairman and Managing Director, Max Estates Limited"
+      },
+      {
+       "name": "Niten Malhan",
+       "role": "Independent Director"
+      },
+      {
+       "name": "Jillian Leigh Moo-Young",
+       "role": "Non-Executive Director"
+      }
+     ],
+     "milestones": [
+      {
+       "period": "2016 to 2018",
+       "event": "Company set up. 222 Rajpur in Dehradun launched as its first development."
+      },
+      {
+       "period": "2018 to 2021",
+       "event": "Strategy narrowed to one region, Delhi NCR, with commercial real estate as the lead asset class. Max Towers and Max House completed and fully leased, according to the company."
+      },
+      {
+       "period": "2022 onwards",
+       "event": "Land parcels acquired across Delhi NCR in several asset classes, and residential launches in Noida and Gurugram."
+      }
+     ],
+     "awards": [
+      {
+       "award": "Excellence in Sustainable and Wellness-Focused Real Estate",
+       "by": "ET NOW Realty Awards",
+       "year": "2026"
+      },
+      {
+       "award": "Iconic Brand of India",
+       "by": "ET Edge Iconic Brands of India",
+       "year": "2026"
+      },
+      {
+       "award": "Commercial Project of the Year: Max Square",
+       "by": "GRI Awards Real Estate India",
+       "year": "2025"
+      },
+      {
+       "award": "International Safety Award: Max Towers and Max House",
+       "by": "British Safety Council",
+       "year": "2025"
+      },
+      {
+       "award": "High-end Residential Project of the Year: Estate 360",
+       "by": "ET Realty Awards",
+       "year": "2025"
+      },
+      {
+       "award": "Real Estate Company of the Year, North",
+       "by": "Construction Week",
+       "year": "2024"
+      },
+      {
+       "award": "Commercial Project of the Year: Max House",
+       "by": "RICS",
+       "year": "2024"
+      }
+     ],
+     "cities": [
+      "noida",
+      "gurugram",
+      "delhi"
+     ],
+     "sources": [
+      {
+       "label": "Max Estates official website",
+       "url": "https://maxestates.in/",
+       "accessed": "2026-12-09"
+      },
+      {
+       "label": "Estate 360 record, HRERA Gurugram",
+       "url": "https://haryanarera.gov.in/view_project/searchprojectDetail/2993",
+       "accessed": "2026-12-09"
+      },
+      {
+       "label": "Max Estates Limited on NSE (MAXESTATES)",
+       "url": "https://www.zerodha.com/markets/stocks/NSE/MAXESTATES/",
+       "accessed": "2026-12-09"
+      },
+      {
+       "label": "Max Estates Limited on BSE (544008)",
+       "url": "https://stockanalysis.com/quote/bom/544008/company",
+       "accessed": "2026-12-09"
+      },
+      {
+       "label": "About Max Estates",
+       "url": "https://maxestates.in/about",
+       "accessed": "2026-12-09"
+      },
+      {
+       "label": "Leadership team",
+       "url": "https://maxestates.in/leadership-team",
+       "accessed": "2026-12-09"
+      },
+      {
+       "label": "Our philosophy",
+       "url": "https://maxestates.in/our-philosophy",
+       "accessed": "2026-12-09"
+      },
+      {
+       "label": "Sustainability",
+       "url": "https://maxestates.in/sustainability",
+       "accessed": "2026-12-09"
+      }
+     ],
+     "verified_on": "2026-12-09",
+     "hide": false
+    }
+   },
+   {
+    "id": "developer-dlf",
+    "slug": "dlf",
+    "status": "published",
+    "data": {
+     "title": "DLF",
+     "official_site": "https://www.dlf.in/",
+     "tagline": "",
+     "legal_name": "",
+     "parent_group": "",
+     "founded": "1946",
+     "headquarters": "",
+     "listed_on": "NSE and BSE",
+     "stock_symbol": "DLF (NSE), 532868 (BSE)",
+     "opener": "",
+     "about": "DLF was founded in 1946 by Chaudhary Raghvendra Singh. Its website says it developed 22 urban colonies in Delhi between 1950 and 1964 and today has property across 15 states and 24 cities. It works in homes, offices, retail and hospitality.",
+     "business_lines": [
+      {
+       "title": "Business lines",
+       "detail": "Homes, offices, retail and hospitality, as listed on its website."
+      }
+     ],
+     "leadership": [
+      {
+       "name": "Rajiv Singh",
+       "role": "Chairman"
+      },
+      {
+       "name": "Dr. Kushal Pal Singh",
+       "role": "Chairman Emeritus"
+      }
+     ],
+     "milestones": [],
+     "awards": [],
+     "cities": [
+      "gurugram"
+     ],
+     "sources": [
+      {
+       "label": "DLF official website",
+       "url": "https://dlf.in/about-us",
+       "accessed": "2026-12-09"
+      },
+      {
+       "label": "DLF on BSE",
+       "url": "https://bseindia.com/stock-share-price/dlf-ltd/dlf/532868/corp-information",
+       "accessed": "2026-12-09"
+      },
+      {
+       "label": "Privana Enclave record, HRERA Gurugram",
+       "url": "https://haryanarera.gov.in/view_project/searchprojectDetail/4114",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "verified_on": "2026-12-09",
+     "hide": false
+    }
+   },
+   {
+    "id": "developer-godrej-properties",
+    "slug": "godrej-properties",
+    "status": "published",
+    "data": {
+     "title": "Godrej Properties",
+     "official_site": "https://www.godrejproperties.com/",
+     "tagline": "Crafting Joy",
+     "legal_name": "",
+     "parent_group": "",
+     "founded": "",
+     "headquarters": "",
+     "listed_on": "",
+     "stock_symbol": "",
+     "opener": "",
+     "about": "Godrej Properties is the real estate company of the Godrej Group. Its website describes its purpose as crafting joy, lists residential, commercial and plotted developments, and names Delhi, Gurugram, Noida, Greater Noida, Sonipat and Faridabad among its locations.",
+     "business_lines": [
+      {
+       "title": "Business lines",
+       "detail": "Residential, commercial and plotted developments."
+      }
+     ],
+     "leadership": [],
+     "milestones": [],
+     "awards": [],
+     "cities": [
+      "gurugram"
+     ],
+     "sources": [
+      {
+       "label": "Godrej Properties official website",
+       "url": "https://www.godrejproperties.com/know-us/about",
+       "accessed": "2026-12-09"
+      },
+      {
+       "label": "Godrej Sora record, HRERA Gurugram",
+       "url": "https://haryanarera.gov.in/view_project/searchprojectDetail/3510",
+       "accessed": "2026-12-10"
+      },
+      {
+       "label": "Godrej Samaris record, HRERA Gurugram",
+       "url": "https://haryanarera.gov.in/view_project/searchprojectDetail/4069",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "verified_on": "2026-12-09",
+     "hide": false
+    }
+   },
+   {
+    "id": "developer-m3m",
+    "slug": "m3m",
+    "status": "published",
+    "data": {
+     "title": "M3M India",
+     "official_site": "https://m3mindia.com/",
+     "tagline": "",
+     "legal_name": "",
+     "parent_group": "",
+     "founded": "2010",
+     "headquarters": "41st Floor, Tower 1, M3M International Financial Center, Golf Course Road (Extn.), Gurugram",
+     "listed_on": "Not listed",
+     "stock_symbol": "",
+     "opener": "",
+     "about": "M3M India was founded in 2010 and is based in Gurugram, with its corporate office at M3M International Financial Center on Golf Course Road (Extension). Its website lists residential, retail, office, serviced apartment and leasing businesses, and states 43 completed projects covering 20 million sq. ft.",
+     "business_lines": [
+      {
+       "title": "Business lines",
+       "detail": "Residential, retail, offices, serviced apartments, leasing and master development, as listed on its website."
+      }
+     ],
+     "leadership": [
+      {
+       "name": "Basant Bansal",
+       "role": "Founder Chairman"
+      },
+      {
+       "name": "Roop Bansal",
+       "role": "Promoter"
+      },
+      {
+       "name": "Pankaj Bansal",
+       "role": "Promoter"
+      }
+     ],
+     "milestones": [],
+     "awards": [],
+     "cities": [],
+     "sources": [
+      {
+       "label": "M3M India official website",
+       "url": "https://m3mindia.com/about-us.php",
+       "accessed": "2026-12-09"
+      }
+     ],
+     "verified_on": "2026-12-09",
+     "hide": false
+    }
+   },
+   {
+    "id": "developer-signature-global",
+    "slug": "signature-global",
+    "status": "published",
+    "data": {
+     "title": "Signature Global",
+     "official_site": "https://www.signatureglobal.in/",
+     "tagline": "",
+     "legal_name": "Signature Global (India) Limited",
+     "parent_group": "",
+     "founded": "2014",
+     "headquarters": "Gurugram, Haryana",
+     "listed_on": "NSE and BSE",
+     "stock_symbol": "SIGNATURE (NSE), 543990 (BSE)",
+     "opener": "",
+     "about": "Signature Global was founded in 2014 and is based in Gurugram. It began in affordable housing, moved into mid-income homes in 2017 and premium group housing in 2024, and has been listed on the BSE and NSE since 2023.\n\nThe company says it had delivered 19.2 million sq. ft. of real estate by Q1 FY27, and puts its share of the NCR market for homes priced INR 2 to 5 crore at about 13 per cent, and about 20 per cent in Gurugram. These are its own estimates.",
+     "business_lines": [
+      {
+       "title": "Residential",
+       "detail": "Affordable, mid-income and premium group housing, mainly in Gurugram."
+      },
+      {
+       "title": "Townships",
+       "detail": "Township developments in Sohna and the Manesar corridor."
+      },
+      {
+       "title": "Commercial",
+       "detail": "A joint venture with RMZ Group, announced in Q4 FY26."
+      },
+      {
+       "title": "Branded residences",
+       "detail": "A collaboration with Tonino Lamborghini in Sector 71, Gurugram, announced in Q1 FY27."
+      }
+     ],
+     "leadership": [
+      {
+       "name": "Pradeep Kumar Aggarwal",
+       "role": "Founder and Chairman"
+      },
+      {
+       "name": "Lalit Kumar Aggarwal",
+       "role": "Co-Founder and Vice Chairman"
+      },
+      {
+       "name": "Ravi Aggarwal",
+       "role": "Co-Founder and Managing Director"
+      },
+      {
+       "name": "Devender Aggarwal",
+       "role": "Co-Founder and Joint Managing Director"
+      },
+      {
+       "name": "Rajat Kathuria",
+       "role": "Chief Executive Officer"
+      },
+      {
+       "name": "Sanjeev Kumar Sharma",
+       "role": "Chief Financial Officer"
+      }
+     ],
+     "milestones": [
+      {
+       "period": "2014",
+       "event": "Founded, starting with affordable housing."
+      },
+      {
+       "period": "2017",
+       "event": "Expanded into mid-income housing."
+      },
+      {
+       "period": "2023",
+       "event": "Listed on the BSE and NSE."
+      },
+      {
+       "period": "2024",
+       "event": "Entered premium group housing; five premium projects launched from 2024 to FY26."
+      },
+      {
+       "period": "FY26 to FY27",
+       "event": "Commercial joint venture with RMZ Group and branded residences with Tonino Lamborghini."
+      }
+     ],
+     "awards": [
+      {
+       "award": "GRESB debut: overall score 84, and 100 in Leadership and Governance",
+       "by": "GRESB",
+       "year": "2025"
+      }
+     ],
+     "cities": [
+      "gurugram"
+     ],
+     "sources": [
+      {
+       "label": "Signatureglobal (India) Limited on NSE",
+       "url": "https://zerodha.com/markets/stocks/NSE/SIGNATURE/",
+       "accessed": "2026-12-09"
+      },
+      {
+       "label": "Signature Global: About",
+       "url": "https://www.signatureglobal.in/about",
+       "accessed": "2026-12-10"
+      },
+      {
+       "label": "Signature Global: Leadership",
+       "url": "https://signatureglobal.in/leadership",
+       "accessed": "2026-12-10"
+      },
+      {
+       "label": "Sarvam at DXP Estate record, HRERA Gurugram",
+       "url": "https://haryanarera.gov.in/view_project/searchprojectDetail/3750",
+       "accessed": "2026-12-10"
+      },
+      {
+       "label": "Cloverdale SPR record, HRERA Gurugram",
+       "url": "https://haryanarera.gov.in/view_project/searchprojectDetail/3498",
+       "accessed": "2026-12-10"
+      },
+      {
+       "label": "Spectrum Square record, HRERA Gurugram",
+       "url": "https://haryanarera.gov.in/view_project/searchprojectDetail/3351",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "verified_on": "2026-12-10",
+     "hide": false
+    }
+   },
+   {
+    "id": "developer-tata-housing",
+    "slug": "tata-housing",
+    "status": "published",
+    "data": {
+     "title": "Tata Housing",
+     "official_site": "https://www.tatahousing.com/",
+     "tagline": "",
+     "legal_name": "",
+     "parent_group": "",
+     "founded": "",
+     "headquarters": "",
+     "listed_on": "",
+     "stock_symbol": "",
+     "opener": "",
+     "about": "Tata Housing is a Tata group residential developer. Its website lists Gurgaon Gateway, La Vida, Primanti and Raisina Residency in Gurugram, and New Haven in Bahadurgarh.",
+     "business_lines": [],
+     "leadership": [
+      {
+       "name": "Dr. Praveer Sinha",
+       "role": "Chairman"
+      },
+      {
+       "name": "Gaurav Jain",
+       "role": "CEO and Managing Director"
+      }
+     ],
+     "milestones": [],
+     "awards": [],
+     "cities": [],
+     "sources": [
+      {
+       "label": "Tata Housing official website",
+       "url": "https://www.tatahousing.com/board-of-directors",
+       "accessed": "2026-12-09"
+      }
+     ],
+     "verified_on": "2026-12-09",
+     "hide": false
+    }
+   },
+   {
+    "id": "developer-sobha",
+    "slug": "sobha",
+    "status": "published",
+    "data": {
+     "title": "Sobha",
+     "official_site": "https://www.sobha.com/",
+     "tagline": "",
+     "legal_name": "",
+     "parent_group": "",
+     "founded": "1995",
+     "headquarters": "",
+     "listed_on": "NSE and BSE",
+     "stock_symbol": "",
+     "opener": "",
+     "about": "Sobha Limited was founded in 1995 by PNC Menon and is listed on the BSE and NSE. It builds residential, commercial and contracting projects. In Delhi NCR its website lists projects in Gurugram, including Sobha City, International City, Sobha Altus and Sobha Crescent, and in Greater Noida, including Sobha Aurum and Sobha Rivana.",
+     "business_lines": [
+      {
+       "title": "Business lines",
+       "detail": "Residential, commercial and contracting, with in-house manufacturing."
+      }
+     ],
+     "leadership": [
+      {
+       "name": "PNC Menon",
+       "role": "Founder"
+      }
+     ],
+     "milestones": [],
+     "awards": [],
+     "cities": [
+      "gurugram"
+     ],
+     "sources": [
+      {
+       "label": "Sobha official website",
+       "url": "https://sobha.com/",
+       "accessed": "2026-12-09"
+      },
+      {
+       "label": "Sobha: company information",
+       "url": "https://sobha.com/llms.txt",
+       "accessed": "2026-12-09"
+      },
+      {
+       "label": "Sobha Aranya Phase 1 record, HRERA Gurugram",
+       "url": "https://haryanarera.gov.in/view_project/searchprojectDetail/2820",
+       "accessed": "2026-12-10"
+      },
+      {
+       "label": "Sobha Crescent Phase 1 record, HRERA Gurugram",
+       "url": "https://haryanarera.gov.in/view_project/searchprojectDetail/3992",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "verified_on": "2026-12-09",
+     "hide": false
+    }
+   },
+   {
+    "id": "developer-lodha",
+    "slug": "lodha",
+    "status": "published",
+    "data": {
+     "title": "Lodha",
+     "official_site": "https://www.lodhagroup.com/",
+     "tagline": "",
+     "legal_name": "",
+     "parent_group": "",
+     "founded": "",
+     "headquarters": "",
+     "listed_on": "",
+     "stock_symbol": "",
+     "opener": "",
+     "about": "Lodha is a Mumbai-origin developer with a stated legacy of more than 40 years. Its website lists residential and commercial businesses, including offices, retail and industrial parks, and names Delhi NCR among its markets alongside London, Mumbai, Pune and Bengaluru.",
+     "business_lines": [
+      {
+       "title": "Business lines",
+       "detail": "Residential, offices, retail, industrial and logistics parks, and hospitality."
+      }
+     ],
+     "leadership": [],
+     "milestones": [],
+     "awards": [],
+     "cities": [],
+     "sources": [
+      {
+       "label": "Lodha official website",
+       "url": "https://www.lodhagroup.com/our-story",
+       "accessed": "2026-12-09"
+      }
+     ],
+     "verified_on": "2026-12-09",
+     "hide": false
+    }
+   },
+   {
+    "id": "developer-tata-realty",
+    "slug": "tata-realty",
+    "status": "published",
+    "data": {
+     "title": "Tata Realty and Infrastructure",
+     "official_site": "https://tatarealty.in/",
+     "tagline": "",
+     "legal_name": "",
+     "parent_group": "Tata Sons",
+     "founded": "2007",
+     "headquarters": "",
+     "listed_on": "",
+     "stock_symbol": "",
+     "opener": "",
+     "about": "Tata Realty and Infrastructure was set up in 2007 and is a wholly owned subsidiary of Tata Sons. It mainly develops commercial real estate, with Intellion as its office brand. In Gurugram its website lists Intellion Park and Intellion Edge.",
+     "business_lines": [
+      {
+       "title": "Business lines",
+       "detail": "Commercial offices under the Intellion brand, and selected residential projects outside NCR."
+      }
+     ],
+     "leadership": [],
+     "milestones": [],
+     "awards": [],
+     "cities": [],
+     "sources": [
+      {
+       "label": "Tata Realty and Infrastructure official website",
+       "url": "https://tatarealty.in/about-us",
+       "accessed": "2026-12-09"
+      }
+     ],
+     "verified_on": "2026-12-09",
+     "hide": false
+    }
+   },
+   {
+    "id": "developer-birla-estates",
+    "slug": "birla-estates",
+    "status": "published",
+    "data": {
+     "title": "Birla Estates",
+     "official_site": "https://www.birlaestates.com/",
+     "tagline": "Birla Estates takes forward the Birla legacy of excellence in real estate",
+     "legal_name": "",
+     "parent_group": "Aditya Birla Real Estate Limited (Aditya Birla Group)",
+     "founded": "",
+     "headquarters": "Mumbai",
+     "listed_on": "",
+     "stock_symbol": "",
+     "opener": "",
+     "about": "Birla Estates Private Limited is the real estate company of the Aditya Birla Group, held by Aditya Birla Real Estate Limited (formerly Century Textiles and Industries). The group entered real estate in 2016. The company is based in Mumbai, with regional offices in NCR, Bangalore and Pune.\n\nIt builds premium and higher mid-income homes, describes its design approach as LIFEDESIGNED, and has two Grade A office buildings in Worli, Mumbai. In Gurugram, Birla Arika in Sector 31-32A is registered with HRERA Gurugram.",
+     "business_lines": [
+      {
+       "title": "Residential",
+       "detail": "Premium and higher mid-income housing, with more than 10 lakh sq. m. under development, as stated by the company."
+      },
+      {
+       "title": "Commercial",
+       "detail": "Two Grade A office buildings in Worli, Mumbai, with about 6 lakh sq. ft. of leasable area."
+      }
+     ],
+     "leadership": [],
+     "milestones": [],
+     "awards": [],
+     "cities": [
+      "gurugram"
+     ],
+     "sources": [
+      {
+       "label": "Aditya Birla Real Estate on adityabirla.com",
+       "url": "https://www.adityabirla.com/businesses/companies/aditya-birla-real-estate/",
+       "accessed": "2026-12-09"
+      },
+      {
+       "label": "Birla Estates: Our organisation",
+       "url": "https://birlaestates.com/organisation.aspx",
+       "accessed": "2026-12-10"
+      },
+      {
+       "label": "Birla Arika record, HRERA Gurugram",
+       "url": "https://haryanarera.gov.in/view_project/searchprojectDetail/3235",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "verified_on": "2026-12-10",
+     "hide": false
+    }
+   },
+   {
+    "id": "developer-emaar-india",
+    "slug": "emaar-india",
+    "status": "published",
+    "data": {
+     "title": "Emaar India",
+     "official_site": "https://in.emaar.com/en/",
+     "tagline": "",
+     "legal_name": "",
+     "parent_group": "Emaar Properties PJSC",
+     "founded": "",
+     "headquarters": "",
+     "listed_on": "",
+     "stock_symbol": "",
+     "opener": "",
+     "about": "Emaar India Limited is part of the Dubai-based Emaar group. Its website describes three areas of work, residential, commercial and lifestyle, and lists Gurugram projects including Emaar Business District, Palm Hills, Marbella, Emerald Hills, Gurgaon Greens and Urban Ascent.",
+     "business_lines": [
+      {
+       "title": "Business lines",
+       "detail": "Residential and commercial, each listed as ongoing and completed."
+      }
+     ],
+     "leadership": [],
+     "milestones": [],
+     "awards": [],
+     "cities": [
+      "gurugram"
+     ],
+     "sources": [
+      {
+       "label": "Emaar India official website",
+       "url": "https://in.emaar.com/en/",
+       "accessed": "2026-12-09"
+      },
+      {
+       "label": "Serenity Hills Phase 2 record, HRERA Gurugram",
+       "url": "https://haryanarera.gov.in/view_project/searchprojectDetail/3690",
+       "accessed": "2026-12-10"
+      },
+      {
+       "label": "Urban Ascent record, HRERA Gurugram",
+       "url": "https://haryanarera.gov.in/view_project/searchprojectDetail/3218",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "verified_on": "2026-12-09",
+     "hide": false
+    }
+   },
+   {
+    "id": "developer-experion",
+    "slug": "experion",
+    "status": "published",
+    "data": {
+     "title": "Experion Developers",
+     "official_site": "https://www.experion.co/",
+     "tagline": "The Positive Side Of Life",
+     "legal_name": "",
+     "parent_group": "Experion Holding Pte. Limited, Singapore (AT Holdings group)",
+     "founded": "",
+     "headquarters": "8th Floor, Wing B, Milestone Experion Centre, Sector 15 Part 2, Gurugram 122001",
+     "listed_on": "",
+     "stock_symbol": "",
+     "opener": "",
+     "about": "Experion Developers is an FDI-funded real estate developer and a subsidiary of Experion Holding Pte. Limited, Singapore, the real estate investing arm of the AT Holdings group. It started its India business in 2006.\n\nIn Delhi NCR its website lists The Trillion (Sector 48), Windchants and Windchants Nova (Sector 112), The Westerlies and The Heartsong (Sector 108), Milestone Experion Centre (Sector 15 Part II) and HUB @ 108 in Gurugram, and Experion Saatori (Sector 151) and Experion Elements (Sector 45) in Noida.",
+     "business_lines": [
+      {
+       "title": "Residential",
+       "detail": "Apartments, villas and plotted developments in Gurugram and Noida."
+      },
+      {
+       "title": "Commercial",
+       "detail": "Offices and SCO plots, including Milestone Experion Centre and HUB @ 108 in Gurugram."
+      },
+      {
+       "title": "Townships",
+       "detail": "Integrated townships, including Experion Capital in Lucknow."
+      }
+     ],
+     "leadership": [],
+     "milestones": [],
+     "awards": [
+      {
+       "award": "Grohe Hurun India Industry Achievement Award in Real Estate, Pioneering Integrated Townships",
+       "by": "Hurun India",
+       "year": "2025"
+      },
+      {
+       "award": "Plotted Development Project (Completed: North)",
+       "by": "ET Real Estate Awards",
+       "year": "2025"
+      },
+      {
+       "award": "Design Project of the Year",
+       "by": "Realty Plus",
+       "year": "2019"
+      },
+      {
+       "award": "GRIHA 5 star provisional certificate, Milestone Experion Centre",
+       "by": "GRIHA",
+       "year": "2018"
+      },
+      {
+       "award": "Best Apartment India",
+       "by": "Asia Pacific Property Awards",
+       "year": "2014"
+      }
+     ],
+     "cities": [
+      "gurugram"
+     ],
+     "sources": [
+      {
+       "label": "Experion Developers: About us",
+       "url": "https://www.experion.co/about-us",
+       "accessed": "2026-12-10"
+      },
+      {
+       "label": "Experion Developers: home page",
+       "url": "https://www.experion.co/",
+       "accessed": "2026-12-10"
+      },
+      {
+       "label": "The Trillion record, HRERA Gurugram",
+       "url": "https://haryanarera.gov.in/view_project/searchprojectDetail/3155",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "verified_on": "2026-12-10",
+     "hide": false
+    }
+   },
+   {
+    "id": "developer-smartworld",
+    "slug": "smartworld",
+    "status": "published",
+    "data": {
+     "title": "Smartworld Developers",
+     "official_site": "https://smartworlddevelopers.com/",
+     "tagline": "The Future of Real Estate",
+     "legal_name": "Smartworld Developers Pvt. Ltd.",
+     "parent_group": "",
+     "founded": "2021",
+     "headquarters": "14th Floor, Tower 2, M3M International Financial Center, Sector 66, Gurugram 122002",
+     "listed_on": "",
+     "stock_symbol": "",
+     "opener": "",
+     "about": "Smartworld Developers was set up in 2021 and is based in Gurugram, with its office at M3M International Financial Center, Sector 66. It describes itself as a new-age real estate brand that combines promoter-led decision making with professional management.\n\nIts website lists ten projects, seven residential and three commercial or retail, in Gurugram and Noida, under a Live, Work, Play approach.",
+     "business_lines": [
+      {
+       "title": "Residential",
+       "detail": "Apartments and residences in Gurugram and Noida, including Smartworld One DXP on Dwarka Expressway and Elie Saab Residences in Sector 98, Noida."
+      },
+      {
+       "title": "Commercial and retail",
+       "detail": "Three commercial or retail projects, as listed on its website."
+      }
+     ],
+     "leadership": [],
+     "milestones": [],
+     "awards": [],
+     "cities": [
+      "gurugram"
+     ],
+     "sources": [
+      {
+       "label": "Smartworld Developers: About us",
+       "url": "https://smartworlddevelopers.com/about-us",
+       "accessed": "2026-12-10"
+      },
+      {
+       "label": "Smartworld Sky Arc record, HRERA Gurugram",
+       "url": "https://haryanarera.gov.in/view_project/searchprojectDetail/3075",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "verified_on": "2026-12-10",
+     "hide": false
+    }
+   },
+   {
+    "id": "developer-elan",
+    "slug": "elan",
+    "status": "published",
+    "data": {
+     "title": "Elan Group",
+     "official_site": "",
+     "tagline": "",
+     "legal_name": "",
+     "parent_group": "",
+     "founded": "",
+     "headquarters": "",
+     "listed_on": "",
+     "stock_symbol": "",
+     "opener": "",
+     "about": "",
+     "business_lines": [],
+     "leadership": [],
+     "milestones": [],
+     "awards": [],
+     "cities": [
+      "gurugram"
+     ],
+     "sources": [
+      {
+       "label": "Elan The Emperor record, HRERA Gurugram",
+       "url": "https://haryanarera.gov.in/view_project/searchprojectDetail/3157",
+       "accessed": "2026-12-10"
+      },
+      {
+       "label": "Elan The Statement record, HRERA Gurugram",
+       "url": "https://haryanarera.gov.in/view_project/searchprojectDetail/3720",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "verified_on": "2026-12-10",
+     "hide": false
+    }
+   },
+   {
+    "id": "developer-whiteland",
+    "slug": "whiteland",
+    "status": "published",
+    "data": {
+     "title": "Whiteland Corporation",
+     "official_site": "",
+     "tagline": "",
+     "legal_name": "",
+     "parent_group": "",
+     "founded": "",
+     "headquarters": "",
+     "listed_on": "",
+     "stock_symbol": "",
+     "opener": "",
+     "about": "",
+     "business_lines": [],
+     "leadership": [],
+     "milestones": [],
+     "awards": [],
+     "cities": [
+      "gurugram"
+     ],
+     "sources": [
+      {
+       "label": "Urban Resort Phase 4 record, HRERA Gurugram",
+       "url": "https://haryanarera.gov.in/view_project/searchprojectDetail/3423",
+       "accessed": "2026-12-10"
+      },
+      {
+       "label": "Urban Resort Phase 6 record, HRERA Gurugram",
+       "url": "https://haryanarera.gov.in/view_project/searchprojectDetail/3440",
+       "accessed": "2026-12-10"
+      }
+     ],
+     "verified_on": "2026-12-10",
+     "hide": false
+    }
+   }
+  ],
+  "projects": [
+   {
+    "id": "project-estate-105",
+    "slug": "estate-105",
+    "status": "published",
+    "data": {
+     "title": "Estate 105",
+     "developer": "max-estates",
+     "city": "noida",
+     "sector": "Sector 105, Noida-Greater Noida Expressway",
+     "project_type": "Residential",
+     "rera_number": "UPRERAPRJ529777/03/2026",
+     "rera_authority": "up",
+     "rera_record_url": "",
+     "homes_or_use": "4 bedroom, duplex, townhouse and sky villa residences",
+     "price_text": "From ₹10.51 Cr (4 bedroom units)",
+     "price_as_of": "2026-12-09",
+     "launch_date": "2026-03-19",
+     "official_page": "https://maxestates.in/residential-projects/noida/estate-105",
+     "details": [
+      {
+       "label": "Promoter",
+       "value": "Max Estates Noida Private Limited"
+      },
+      {
+       "label": "Promoter registration",
+       "value": "UPRERAPRM437118"
+      },
+      {
+       "label": "Amenities",
+       "value": "Over 72,000 sq. ft."
+      },
+      {
+       "label": "Green rating",
+       "value": "IGBC Platinum pre-certified"
+      }
+     ],
+     "checked_on": "",
+     "hide": false
+    }
+   },
+   {
+    "id": "project-estate-128",
+    "slug": "estate-128",
+    "status": "published",
+    "data": {
+     "title": "Estate 128",
+     "developer": "max-estates",
+     "city": "noida",
+     "sector": "Sector 128, Noida",
+     "project_type": "Residential",
+     "rera_number": "UPRERAPRJ446459",
+     "rera_authority": "up",
+     "rera_record_url": "",
+     "homes_or_use": "4 and 5 bedroom residences, townhouses and sky villas",
+     "price_text": "",
+     "price_as_of": "",
+     "launch_date": "",
+     "official_page": "https://maxestates.in/residential-projects/noida-residential-projects/estate-128",
+     "details": [
+      {
+       "label": "Promoter registration",
+       "value": "UPRERAPRM235248"
+      },
+      {
+       "label": "Phase II registration",
+       "value": "UPRERAPRJ294911/12/2024"
+      },
+      {
+       "label": "Unit sizes",
+       "value": "2,378 to 2,841 sq. ft. (221 to 264 sq. m.)"
+      },
+      {
+       "label": "Clubhouse",
+       "value": "About 46,000 sq. ft."
+      }
+     ],
+     "checked_on": "",
+     "hide": false
+    }
+   },
+   {
+    "id": "project-max-one",
+    "slug": "max-one",
+    "status": "published",
+    "data": {
+     "title": "Max One",
+     "developer": "max-estates",
+     "city": "noida",
+     "sector": "",
+     "project_type": "Residential",
+     "rera_number": "UPRERAPRJ9759",
+     "rera_authority": "up",
+     "rera_record_url": "",
+     "homes_or_use": "Bare-shell homes of about 10,000 sq. ft.",
+     "price_text": "",
+     "price_as_of": "",
+     "launch_date": "",
+     "official_page": "https://maxestates.in/residential-projects/noida-residential-projects/max-one",
+     "details": [
+      {
+       "label": "Name on RERA record",
+       "value": "Delhi One Tower B, FS Hotel, Resi 1,2,3 and Retail"
+      },
+      {
+       "label": "Promoter registration",
+       "value": "UPRERAPRM9075"
+      }
+     ],
+     "checked_on": "",
+     "hide": false
+    }
+   },
+   {
+    "id": "project-estate-360",
+    "slug": "estate-360",
+    "status": "published",
+    "data": {
+     "title": "Estate 360",
+     "developer": "max-estates",
+     "city": "gurugram",
+     "sector": "Sector 36A, Dwarka Expressway",
+     "project_type": "Residential",
+     "rera_number": "RC/REP/HARERA/GGM/860/592/2024/87",
+     "rera_authority": "hreraGgm",
+     "rera_record_url": "https://haryanarera.gov.in/view_project/searchprojectDetail/2993",
+     "homes_or_use": "3 and 4 bedroom residences",
+     "price_text": "",
+     "price_as_of": "",
+     "launch_date": "",
+     "official_page": "https://maxestates.in/residential-projects/gurgaon/estate-360",
+     "details": [
+      {
+       "label": "Promoter",
+       "value": "Max Estates Gurgaon Limited"
+      },
+      {
+       "label": "RERA registration date",
+       "value": "16 Aug 2024"
+      }
+     ],
+     "checked_on": "",
+     "hide": false
+    }
+   },
+   {
+    "id": "project-estate-361",
+    "slug": "estate-361",
+    "status": "published",
+    "data": {
+     "title": "Estate 361",
+     "developer": "max-estates",
+     "city": "gurugram",
+     "sector": "Sector 36A, Dwarka Expressway",
+     "project_type": "Residential",
+     "rera_number": "RC/REP/HARERA/GGM/1012/744/2025/115",
+     "rera_authority": "hreraGgm",
+     "rera_record_url": "",
+     "homes_or_use": "3 and 4 bedroom residences and double-storey penthouses",
+     "price_text": "",
+     "price_as_of": "",
+     "launch_date": "",
+     "official_page": "https://maxestates.in/residential-projects/gurgaon/estate-361",
+     "details": [
+      {
+       "label": "Green areas",
+       "value": "2,50,000+ sq. ft. as stated by the developer"
+      }
+     ],
+     "checked_on": "",
+     "hide": false
+    }
+   },
+   {
+    "id": "project-the-terraces",
+    "slug": "the-terraces",
+    "status": "published",
+    "data": {
+     "title": "The Terraces at Estate 361",
+     "developer": "max-estates",
+     "city": "gurugram",
+     "sector": "Sector 36A, Dwarka Expressway",
+     "project_type": "Residential",
+     "rera_number": "RC/REP/HARERA/GGM/1012/744/2025/115",
+     "rera_authority": "hreraGgm",
+     "rera_record_url": "",
+     "homes_or_use": "1.5 and 2 bedroom homes, 2 bedroom loft",
+     "price_text": "",
+     "price_as_of": "",
+     "launch_date": "",
+     "official_page": "https://maxestates.in/residential-projects/gurgaon/the-terraces",
+     "details": [],
+     "checked_on": "",
+     "hide": false
+    }
+   },
+   {
+    "id": "project-the-bungalows",
+    "slug": "the-bungalows",
+    "status": "published",
+    "data": {
+     "title": "The Bungalows",
+     "developer": "max-estates",
+     "city": "gurugram",
+     "sector": "Sector 59",
+     "project_type": "Residential",
+     "rera_number": "RC/REP/HARERA/GGM/1099/831/2026/71",
+     "rera_authority": "hreraGgm",
+     "rera_record_url": "",
+     "homes_or_use": "4 and 4.5 bedroom townhouses and penthouses",
+     "price_text": "",
+     "price_as_of": "",
+     "launch_date": "",
+     "official_page": "https://maxestates.in/residential-projects/gurgaon/the-bungalows",
+     "details": [
+      {
+       "label": "Homes",
+       "value": "243"
+      },
+      {
+       "label": "Site",
+       "value": "About 7.25 acres"
+      }
+     ],
+     "checked_on": "",
+     "hide": false
+    }
+   },
+   {
+    "id": "project-max-towers",
+    "slug": "max-towers",
+    "status": "published",
+    "data": {
+     "title": "Max Towers",
+     "developer": "max-estates",
+     "city": "noida",
+     "sector": "Sector 16B",
+     "project_type": "Commercial",
+     "rera_number": "",
+     "rera_authority": "",
+     "rera_record_url": "",
+     "homes_or_use": "Office space for lease, 21 floors",
+     "price_text": "",
+     "price_as_of": "",
+     "launch_date": "",
+     "official_page": "https://maxestates.in/commercial-projects/noida/max-towers",
+     "details": [
+      {
+       "label": "Space",
+       "value": "About 0.6 million sq. ft."
+      },
+      {
+       "label": "Green rating",
+       "value": "LEED Platinum certified"
+      }
+     ],
+     "checked_on": "",
+     "hide": false
+    }
+   },
+   {
+    "id": "project-max-square",
+    "slug": "max-square",
+    "status": "published",
+    "data": {
+     "title": "Max Square",
+     "developer": "max-estates",
+     "city": "noida",
+     "sector": "Sector 129, Noida-Greater Noida Expressway",
+     "project_type": "Commercial",
+     "rera_number": "",
+     "rera_authority": "",
+     "rera_record_url": "",
+     "homes_or_use": "Office space for lease",
+     "price_text": "",
+     "price_as_of": "",
+     "launch_date": "",
+     "official_page": "https://maxestates.in/commercial-projects/noida/max-square",
+     "details": [
+      {
+       "label": "Floor plate",
+       "value": "About 53,551 sq. ft."
+      }
+     ],
+     "checked_on": "",
+     "hide": false
+    }
+   },
+   {
+    "id": "project-max-square-two",
+    "slug": "max-square-two",
+    "status": "published",
+    "data": {
+     "title": "Max Square Two",
+     "developer": "max-estates",
+     "city": "noida",
+     "sector": "Sector 129",
+     "project_type": "Commercial",
+     "rera_number": "",
+     "rera_authority": "",
+     "rera_record_url": "",
+     "homes_or_use": "Office space for lease",
+     "price_text": "",
+     "price_as_of": "",
+     "launch_date": "",
+     "official_page": "https://maxestates.in/commercial-projects/delhi/max-square-two",
+     "details": [
+      {
+       "label": "Campus (with Max Square)",
+       "value": "About 6.6 acres, about 1.6 million sq. ft."
+      }
+     ],
+     "checked_on": "",
+     "hide": false
+    }
+   },
+   {
+    "id": "project-max-house",
+    "slug": "max-house",
+    "status": "published",
+    "data": {
+     "title": "Max House",
+     "developer": "max-estates",
+     "city": "delhi",
+     "sector": "Okhla",
+     "project_type": "Commercial",
+     "rera_number": "",
+     "rera_authority": "",
+     "rera_record_url": "",
+     "homes_or_use": "Office space for lease",
+     "price_text": "",
+     "price_as_of": "",
+     "launch_date": "",
+     "official_page": "https://maxestates.in/commercial-projects/delhi/max-house",
+     "details": [
+      {
+       "label": "Campus",
+       "value": "About 1.8 acres"
+      },
+      {
+       "label": "Floor plate",
+       "value": "About 13,000 sq. ft."
+      }
+     ],
+     "checked_on": "",
+     "hide": false
+    }
+   },
+   {
+    "id": "project-max-district",
+    "slug": "max-district",
+    "status": "published",
+    "data": {
+     "title": "Max District",
+     "developer": "max-estates",
+     "city": "gurugram",
+     "sector": "Sector 65, Golf Course Extension Road",
+     "project_type": "Commercial",
+     "rera_number": "",
+     "rera_authority": "",
+     "rera_record_url": "",
+     "homes_or_use": "Office campus across two towers",
+     "price_text": "",
+     "price_as_of": "",
+     "launch_date": "",
+     "official_page": "https://maxestates.in/commercial-projects/gurugram/max-district",
+     "details": [],
+     "checked_on": "",
+     "hide": false
+    }
+   },
+   {
+    "id": "project-privana-enclave",
+    "slug": "privana-enclave",
+    "status": "published",
+    "data": {
+     "title": "Privana Enclave",
+     "developer": "dlf",
+     "city": "gurugram",
+     "sector": "Sector 76/77",
+     "project_type": "Residential",
+     "rera_number": "GGM/1079/811/2026/51",
+     "rera_authority": "hreraGgm",
+     "rera_record_url": "https://haryanarera.gov.in/view_project/searchprojectDetail/4114",
+     "homes_or_use": "",
+     "price_text": "",
+     "price_as_of": "",
+     "launch_date": "",
+     "official_page": "",
+     "details": [
+      {
+       "label": "Promoter (as registered)",
+       "value": "DLF Limited"
+      },
+      {
+       "label": "Registration dated",
+       "value": "23 July 2026"
+      },
+      {
+       "label": "Format",
+       "value": "Residential plotted colony, Phase VII (per HRERA)"
+      }
+     ],
+     "checked_on": "2026-12-10",
+     "hide": false
+    }
+   },
+   {
+    "id": "project-godrej-sora",
+    "slug": "godrej-sora",
+    "status": "published",
+    "data": {
+     "title": "Godrej Sora",
+     "developer": "godrej-properties",
+     "city": "gurugram",
+     "sector": "Sector 53, Urban Estate II (site GH-21)",
+     "project_type": "Residential",
+     "rera_number": "GGM/976/708/2025/79",
+     "rera_authority": "hreraGgm",
+     "rera_record_url": "https://haryanarera.gov.in/view_project/searchprojectDetail/3510",
+     "homes_or_use": "",
+     "price_text": "",
+     "price_as_of": "",
+     "launch_date": "",
+     "official_page": "",
+     "details": [
+      {
+       "label": "Promoter (as registered)",
+       "value": "Godrej Properties Limited"
+      },
+      {
+       "label": "Registration dated",
+       "value": "25 August 2025"
+      },
+      {
+       "label": "Site",
+       "value": "Group housing site GH-21 (per HRERA)"
+      }
+     ],
+     "checked_on": "2026-12-10",
+     "hide": false
+    }
+   },
+   {
+    "id": "project-godrej-samaris",
+    "slug": "godrej-samaris",
+    "status": "published",
+    "data": {
+     "title": "Godrej Samaris",
+     "developer": "godrej-properties",
+     "city": "gurugram",
+     "sector": "Sector 53, Urban Estate (site GH-24)",
+     "project_type": "Residential",
+     "rera_number": "GGM/1059/791/2026/31",
+     "rera_authority": "hreraGgm",
+     "rera_record_url": "https://haryanarera.gov.in/view_project/searchprojectDetail/4069",
+     "homes_or_use": "",
+     "price_text": "",
+     "price_as_of": "",
+     "launch_date": "",
+     "official_page": "",
+     "details": [
+      {
+       "label": "Promoter (as registered)",
+       "value": "Godrej Properties Limited"
+      },
+      {
+       "label": "Registration dated",
+       "value": "4 May 2026"
+      },
+      {
+       "label": "Site",
+       "value": "Group housing site GH-24 (per HRERA)"
+      }
+     ],
+     "checked_on": "2026-12-10",
+     "hide": false
+    }
+   },
+   {
+    "id": "project-sarvam-dxp-estate",
+    "slug": "sarvam-dxp-estate",
+    "status": "published",
+    "data": {
+     "title": "Sarvam at DXP Estate",
+     "developer": "signature-global",
+     "city": "gurugram",
+     "sector": "Sector 37D, Village Gadauli Kalan",
+     "project_type": "Residential",
+     "rera_number": "GGM/1008/740/2025/111",
+     "rera_authority": "hreraGgm",
+     "rera_record_url": "https://haryanarera.gov.in/view_project/searchprojectDetail/3750",
+     "homes_or_use": "",
+     "price_text": "",
+     "price_as_of": "",
+     "launch_date": "",
+     "official_page": "",
+     "details": [
+      {
+       "label": "Promoter (as registered)",
+       "value": "Signatureglobal Homes Limited"
+      },
+      {
+       "label": "Registration dated",
+       "value": "7 November 2025"
+      }
+     ],
+     "checked_on": "2026-12-10",
+     "hide": false
+    }
+   },
+   {
+    "id": "project-cloverdale-spr",
+    "slug": "cloverdale-spr",
+    "status": "published",
+    "data": {
+     "title": "Cloverdale SPR",
+     "developer": "signature-global",
+     "city": "gurugram",
+     "sector": "Sector 71, Village Faizalpur Jharsa",
+     "project_type": "Residential",
+     "rera_number": "GGM/955/687/2025/58",
+     "rera_authority": "hreraGgm",
+     "rera_record_url": "https://haryanarera.gov.in/view_project/searchprojectDetail/3498",
+     "homes_or_use": "",
+     "price_text": "",
+     "price_as_of": "",
+     "launch_date": "",
+     "official_page": "https://www.signatureglobal.in/cloverdale-spr/",
+     "details": [
+      {
+       "label": "Promoter (as registered)",
+       "value": "Signatureglobal (India) Limited"
+      },
+      {
+       "label": "Registration dated",
+       "value": "10 June 2025"
+      }
+     ],
+     "checked_on": "2026-12-10",
+     "hide": false
+    }
+   },
+   {
+    "id": "project-spectrum-square",
+    "slug": "spectrum-square",
+    "status": "published",
+    "data": {
+     "title": "Spectrum Square",
+     "developer": "signature-global",
+     "city": "gurugram",
+     "sector": "Village Sidhrawali, NH 8",
+     "project_type": "Commercial",
+     "rera_number": "GGM/961/693/2025/64",
+     "rera_authority": "hreraGgm",
+     "rera_record_url": "https://haryanarera.gov.in/view_project/searchprojectDetail/3351",
+     "homes_or_use": "",
+     "price_text": "",
+     "price_as_of": "",
+     "launch_date": "",
+     "official_page": "",
+     "details": [
+      {
+       "label": "Promoter (as registered)",
+       "value": "Signatureglobal (India) Limited"
+      },
+      {
+       "label": "Registration dated",
+       "value": "27 June 2025"
+      },
+      {
+       "label": "Part of",
+       "value": "The City of Colors NH 8 (per HRERA)"
+      }
+     ],
+     "checked_on": "2026-12-10",
+     "hide": false
+    }
+   },
+   {
+    "id": "project-sobha-aranya-phase-1",
+    "slug": "sobha-aranya-phase-1",
+    "status": "published",
+    "data": {
+     "title": "Sobha Aranya Phase 1",
+     "developer": "sobha",
+     "city": "gurugram",
+     "sector": "Sector 80, Village Naurangpur",
+     "project_type": "Residential",
+     "rera_number": "GGM/808/540/2024/35",
+     "rera_authority": "hreraGgm",
+     "rera_record_url": "https://haryanarera.gov.in/view_project/searchprojectDetail/2820",
+     "homes_or_use": "",
+     "price_text": "",
+     "price_as_of": "",
+     "launch_date": "",
+     "official_page": "",
+     "details": [
+      {
+       "label": "Promoter (as registered)",
+       "value": "Sobha Limited"
+      },
+      {
+       "label": "Registration dated",
+       "value": "1 April 2024"
+      }
+     ],
+     "checked_on": "2026-12-10",
+     "hide": false
+    }
+   },
+   {
+    "id": "project-sobha-crescent-phase-1",
+    "slug": "sobha-crescent-phase-1",
+    "status": "published",
+    "data": {
+     "title": "Sobha Crescent Phase 1",
+     "developer": "sobha",
+     "city": "gurugram",
+     "sector": "Sector 63A, Village Behrampur",
+     "project_type": "Residential",
+     "rera_number": "GGM/1054/786/2026/26",
+     "rera_authority": "hreraGgm",
+     "rera_record_url": "https://haryanarera.gov.in/view_project/searchprojectDetail/3992",
+     "homes_or_use": "",
+     "price_text": "",
+     "price_as_of": "",
+     "launch_date": "",
+     "official_page": "",
+     "details": [
+      {
+       "label": "Promoter (as registered)",
+       "value": "Sobha Limited"
+      },
+      {
+       "label": "Registration dated",
+       "value": "3 April 2026"
+      }
+     ],
+     "checked_on": "2026-12-10",
+     "hide": false
+    }
+   },
+   {
+    "id": "project-birla-arika",
+    "slug": "birla-arika",
+    "status": "published",
+    "data": {
+     "title": "Birla Arika",
+     "developer": "birla-estates",
+     "city": "gurugram",
+     "sector": "Sector 31-32A",
+     "project_type": "Residential",
+     "rera_number": "GGM/914/646/2025/17",
+     "rera_authority": "hreraGgm",
+     "rera_record_url": "https://haryanarera.gov.in/view_project/searchprojectDetail/3235",
+     "homes_or_use": "",
+     "price_text": "",
+     "price_as_of": "",
+     "launch_date": "",
+     "official_page": "",
+     "details": [
+      {
+       "label": "Promoter (as registered)",
+       "value": "Birla Estates Private Limited"
+      },
+      {
+       "label": "Registration dated",
+       "value": "20 February 2025"
+      }
+     ],
+     "checked_on": "2026-12-10",
+     "hide": false
+    }
+   },
+   {
+    "id": "project-serenity-hills-phase-2",
+    "slug": "serenity-hills-phase-2",
+    "status": "published",
+    "data": {
+     "title": "Serenity Hills Phase 2",
+     "developer": "emaar-india",
+     "city": "gurugram",
+     "sector": "Sector 86",
+     "project_type": "Residential",
+     "rera_number": "GGM/994/726/2025/97",
+     "rera_authority": "hreraGgm",
+     "rera_record_url": "https://haryanarera.gov.in/view_project/searchprojectDetail/3690",
+     "homes_or_use": "",
+     "price_text": "",
+     "price_as_of": "",
+     "launch_date": "",
+     "official_page": "https://in.emaar.com/en/properties/emaar-serenity-hills/",
+     "details": [
+      {
+       "label": "Promoter (as registered)",
+       "value": "Emaar India Limited"
+      },
+      {
+       "label": "Registration dated",
+       "value": "16 October 2025"
+      }
+     ],
+     "checked_on": "2026-12-10",
+     "hide": false
+    }
+   },
+   {
+    "id": "project-urban-ascent",
+    "slug": "urban-ascent",
+    "status": "published",
+    "data": {
+     "title": "Urban Ascent",
+     "developer": "emaar-india",
+     "city": "gurugram",
+     "sector": "Sector 112",
+     "project_type": "Residential",
+     "rera_number": "GGM/898/630/2025/01",
+     "rera_authority": "hreraGgm",
+     "rera_record_url": "https://haryanarera.gov.in/view_project/searchprojectDetail/3218",
+     "homes_or_use": "",
+     "price_text": "",
+     "price_as_of": "",
+     "launch_date": "",
+     "official_page": "",
+     "details": [
+      {
+       "label": "Promoter (as registered)",
+       "value": "Emaar India Limited"
+      },
+      {
+       "label": "Registration dated",
+       "value": "8 January 2025"
+      }
+     ],
+     "checked_on": "2026-12-10",
+     "hide": false
+    }
+   },
+   {
+    "id": "project-the-trillion",
+    "slug": "the-trillion",
+    "status": "published",
+    "data": {
+     "title": "The Trillion",
+     "developer": "experion",
+     "city": "gurugram",
+     "sector": "Sector 48 (plot GH3)",
+     "project_type": "Residential",
+     "rera_number": "GGM/911/643/2025/14",
+     "rera_authority": "hreraGgm",
+     "rera_record_url": "https://haryanarera.gov.in/view_project/searchprojectDetail/3155",
+     "homes_or_use": "",
+     "price_text": "",
+     "price_as_of": "",
+     "launch_date": "",
+     "official_page": "",
+     "details": [
+      {
+       "label": "Promoter (as registered)",
+       "value": "Experion Developers Private Limited"
+      },
+      {
+       "label": "Registration dated",
+       "value": "11 February 2025"
+      }
+     ],
+     "checked_on": "2026-12-10",
+     "hide": false
+    }
+   },
+   {
+    "id": "project-smartworld-sky-arc",
+    "slug": "smartworld-sky-arc",
+    "status": "published",
+    "data": {
+     "title": "Smartworld Sky Arc",
+     "developer": "smartworld",
+     "city": "gurugram",
+     "sector": "Sector 69",
+     "project_type": "Residential",
+     "rera_number": "GGM/878/610/2024/105",
+     "rera_authority": "hreraGgm",
+     "rera_record_url": "https://haryanarera.gov.in/view_project/searchprojectDetail/3075",
+     "homes_or_use": "",
+     "price_text": "",
+     "price_as_of": "",
+     "launch_date": "",
+     "official_page": "",
+     "details": [
+      {
+       "label": "Promoter (as registered)",
+       "value": "Riverday Infrastructure Private Limited"
+      },
+      {
+       "label": "Registration dated",
+       "value": "11 October 2024"
+      }
+     ],
+     "checked_on": "2026-12-10",
+     "hide": false
+    }
+   },
+   {
+    "id": "project-elan-the-emperor",
+    "slug": "elan-the-emperor",
+    "status": "published",
+    "data": {
+     "title": "Elan The Emperor",
+     "developer": "elan",
+     "city": "gurugram",
+     "sector": "Sector 106, Village Pawala Khusrupur",
+     "project_type": "Residential",
+     "rera_number": "GGM/902/634/2025/05",
+     "rera_authority": "hreraGgm",
+     "rera_record_url": "https://haryanarera.gov.in/view_project/searchprojectDetail/3157",
+     "homes_or_use": "",
+     "price_text": "",
+     "price_as_of": "",
+     "launch_date": "",
+     "official_page": "",
+     "details": [
+      {
+       "label": "Promoter (as registered)",
+       "value": "Elan Avenue Limited"
+      },
+      {
+       "label": "Registration dated",
+       "value": "17 January 2025"
+      },
+      {
+       "label": "Licence",
+       "value": "Group housing colony (per HRERA)"
+      }
+     ],
+     "checked_on": "2026-12-10",
+     "hide": false
+    }
+   },
+   {
+    "id": "project-elan-the-statement",
+    "slug": "elan-the-statement",
+    "status": "published",
+    "data": {
+     "title": "Elan The Statement",
+     "developer": "elan",
+     "city": "gurugram",
+     "sector": "Sector 49",
+     "project_type": "Residential",
+     "rera_number": "GGM/1022/754/2025/125",
+     "rera_authority": "hreraGgm",
+     "rera_record_url": "https://haryanarera.gov.in/view_project/searchprojectDetail/3720",
+     "homes_or_use": "",
+     "price_text": "",
+     "price_as_of": "",
+     "launch_date": "",
+     "official_page": "",
+     "details": [
+      {
+       "label": "Promoter (as registered)",
+       "value": "Elan Enclave Private Limited"
+      },
+      {
+       "label": "Registration dated",
+       "value": "12 December 2025"
+      }
+     ],
+     "checked_on": "2026-12-10",
+     "hide": false
+    }
+   },
+   {
+    "id": "project-urban-resort-phase-4",
+    "slug": "urban-resort-phase-4",
+    "status": "published",
+    "data": {
+     "title": "Urban Resort Phase 4",
+     "developer": "whiteland",
+     "city": "gurugram",
+     "sector": "Sector 103, Revenue Estate of Dhanwapur",
+     "project_type": "Residential",
+     "rera_number": "GGM/949/681/2025/52",
+     "rera_authority": "hreraGgm",
+     "rera_record_url": "https://haryanarera.gov.in/view_project/searchprojectDetail/3423",
+     "homes_or_use": "",
+     "price_text": "",
+     "price_as_of": "",
+     "launch_date": "",
+     "official_page": "",
+     "details": [
+      {
+       "label": "Promoter (as registered)",
+       "value": "Whiteland Corporation Pvt. Ltd."
+      },
+      {
+       "label": "Registration dated",
+       "value": "16 May 2025"
+      }
+     ],
+     "checked_on": "2026-12-10",
+     "hide": false
+    }
+   },
+   {
+    "id": "project-urban-resort-phase-6",
+    "slug": "urban-resort-phase-6",
+    "status": "published",
+    "data": {
+     "title": "Urban Resort Phase 6",
+     "developer": "whiteland",
+     "city": "gurugram",
+     "sector": "Sector 103, Revenue Estate of Dhanwapur",
+     "project_type": "Residential",
+     "rera_number": "GGM/950/682/2025/53",
+     "rera_authority": "hreraGgm",
+     "rera_record_url": "https://haryanarera.gov.in/view_project/searchprojectDetail/3440",
+     "homes_or_use": "",
+     "price_text": "",
+     "price_as_of": "",
+     "launch_date": "",
+     "official_page": "",
+     "details": [
+      {
+       "label": "Promoter (as registered)",
+       "value": "Whiteland Corporation Pvt. Ltd."
+      },
+      {
+       "label": "Registration dated",
+       "value": "16 May 2025"
+      }
+     ],
+     "checked_on": "2026-12-10",
+     "hide": false
     }
    }
   ]

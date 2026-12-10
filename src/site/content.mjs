@@ -1,4 +1,4 @@
-// Loads blog posts and news from EmDash, then renders the whole site in memory.
+// Loads blog posts, news, developers and projects from EmDash, then renders the whole site in memory.
 // The rendered site is memoised per isolate and rebuilt only when CMS content changes.
 // If the CMS is empty or unreachable, the versioned copies in data/ are used, so the site never goes blank.
 import { getEmDashCollection } from 'emdash';
@@ -6,6 +6,8 @@ import { buildSite } from './build.mjs';
 import { ptToBlocks } from './pt.mjs';
 import { POSTS, AUTHORS } from './data/blog.mjs';
 import { PHOTOS } from './photo-index.mjs';
+import { DEVELOPERS } from './data/developers.mjs';
+import { mergeDirectory } from './cms-directory.mjs';
 
 const okImage = (v) => { const m = /^(.+)-([12])$/.exec(v || ''); return m && PHOTOS.has(m[1]) ? v : null; };
 const ymd = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(v || '') ? v : null);
@@ -29,25 +31,26 @@ function mapNews(e) {
 const order = (slug) => POSTS.findIndex((p) => p.slug === slug);
 
 let memo = { key: null, site: null };
+const fetchAll = async (name) => {
+  try { const r = await getEmDashCollection(name, { limit: 1000 }); return r?.error ? null : r; }
+  catch { return null; }
+};
+// Cheap change key from ids and update times, so content is only mapped and rendered when it changes.
+const stamp = (r) => (r ? (r.entries || []).map((e) => `${e.id}:${+new Date(e.data?.updatedAt || 0)}`).join(',') : 'x');
+
 export async function loadSite() {
-  let p = null, n = null;
-  try {
-    [p, n] = await Promise.all([getEmDashCollection('posts', { limit: 500 }), getEmDashCollection('news', { limit: 500 })]);
-    if (p.error) throw p.error;
-  } catch (err) {
-    console.error('[site] CMS content unavailable, using versioned content:', err?.message || err);
-    p = n = null;
-  }
-  // Cheap change key from ids and update times, so content is only mapped and rendered when it changes.
-  const stamp = (r) => (r?.entries || []).map((e) => `${e.id}:${+new Date(e.data?.updatedAt || 0)}`).join(',');
-  const key = p?.entries?.length ? stamp(p) + '|' + (n?.error ? 'x' : stamp(n)) : 'versioned';
+  const [p, n, dv, pj] = await Promise.all(['posts', 'news', 'developers', 'projects'].map(fetchAll));
+  if (!p) console.error('[site] CMS posts unavailable, using versioned content');
+  const key = [p, n, dv, pj].map(stamp).join('|');
   if (memo.key !== key) {
     let posts = POSTS, news = null;
-    if (key !== 'versioned') {
+    if (p?.entries?.length) {
       posts = p.entries.map(mapPost).filter((x) => x.slug && x.title).sort((a, b) => b.date.localeCompare(a.date) || order(a.slug) - order(b.slug));
-      if (!n?.error) news = (n.entries || []).map(mapNews).filter((x) => x.slug && x.title && x.developer);
+      if (n) news = (n.entries || []).map(mapNews).filter((x) => x.slug && x.title && x.developer);
     }
-    const { files } = buildSite({ posts, authors: AUTHORS, news });
+    // Developers and projects edited in the admin are laid over the versioned directory.
+    const developers = dv || pj ? mergeDirectory(DEVELOPERS, dv?.entries || [], pj?.entries || []) : DEVELOPERS;
+    const { files } = buildSite({ posts, authors: AUTHORS, news, developers });
     memo = { key, site: files };
   }
   return memo.site;

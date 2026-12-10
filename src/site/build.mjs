@@ -3,7 +3,7 @@
 //   node build.mjs --preview  -> preview/ (relative links, opens from any folder)
 import { SITE, RERA } from './data/site.mjs';
 import { CITIES } from './data/cities.mjs';
-import { DEVELOPERS } from './data/developers.mjs';
+import { DEVELOPERS as BASE_DEVELOPERS } from './data/developers.mjs';
 import { POSTS as DEFAULT_POSTS, AUTHORS as DEFAULT_AUTHORS } from './data/blog.mjs';
 import { PHOTOS } from './photo-index.mjs';
 import { layout, crumbs, pageHead, img, table, esc, tbc, val, fmtDate, MARK, ORG_LD } from './lib/html.mjs';
@@ -13,10 +13,10 @@ import { citySVG, monogramSVG } from './lib/art.mjs';
 // request time in the Worker (EmDash supplies blog posts and news) and in Node for previews.
 // Illustrations do not depend on CMS content, so they are drawn once per isolate.
 let artCache = null;
-const ART = () => artCache || (artCache = [...CITIES.map((c) => [`img/cities/${c.slug}.svg`, citySVG(c)]), ...DEVELOPERS.map((d) => [`img/developers/${d.slug}.svg`, monogramSVG(d)])]);
+const ART = () => artCache || (artCache = [...CITIES.map((c) => [`img/cities/${c.slug}.svg`, citySVG(c)]), ...BASE_DEVELOPERS.map((d) => [`img/developers/${d.slug}.svg`, monogramSVG(d)])]);
 
-export function buildSite({ posts = DEFAULT_POSTS, authors = DEFAULT_AUTHORS, news = null, preview = false } = {}) {
-const POSTS = posts, AUTHORS = authors, PREVIEW = preview;
+export function buildSite({ posts = DEFAULT_POSTS, authors = DEFAULT_AUTHORS, news = null, developers = BASE_DEVELOPERS, preview = false } = {}) {
+const POSTS = posts, AUTHORS = authors, PREVIEW = preview, DEVELOPERS = developers;
 const files = new Map();
 for (const d of DEVELOPERS) { if (!d._news) d._news = d.news; d.news = news ? news.filter((n) => n.developer === d.slug) : d._news; }
 const pages = [];
@@ -81,6 +81,8 @@ const reraCheck = (p) => (p.rera ? `<a href="${esc(p.reraUrl || RERA[p.reraBody]
 
 // ---------- static assets ----------
 for (const [k, v] of ART()) write(k, v);
+// Developers added in the admin get a monogram drawn on the fly.
+for (const d of DEVELOPERS) if (!files.has(`/img/developers/${d.slug}.svg`)) write(`img/developers/${d.slug}.svg`, monogramSVG(d));
 write('favicon.svg', MARK.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
 write('logo.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 64" width="330" height="64">${MARK.replace(/<svg[^>]*>/, '<g>').replace('</svg>', '</g>')}<text x="78" y="31" font-family="Archivo, Inter, Arial, sans-serif" font-stretch="118%" font-weight="600" font-size="23" letter-spacing="-0.4" fill="#15161c">Delhi Real Estate</text><rect x="79" y="43" width="16" height="2" fill="#a2482a"/><text x="102" y="48" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="10.5" letter-spacing="2.8" fill="#5b5d68">DEVELOPERS</text></svg>`);
 
@@ -698,7 +700,10 @@ ${AI_BOTS.map((b) => `User-agent: ${b}\nAllow: /`).join('\n\n')}
 
 Sitemap: ${D}/sitemap.xml
 `);
-const pageImgs = (p) => [...new Set([...p.html.matchAll(/<img[^>]+src="(\/assets\/(?:photos|cities|logos)\/[^"]+)"/g)].map((m) => m[1]).filter((x) => !x.includes('-sm.')))].slice(0, 8);
+const pageImgs = (p) => { const out = [], h = p.html; let i = 0;
+  while (out.length < 8 && (i = h.indexOf(' src="/assets/', i)) !== -1) { const j = h.indexOf('"', i + 6); const u = h.slice(i + 6, j); i = j;
+    if (/^\/assets\/(?:photos|cities|logos)\//.test(u) && !u.includes('-sm.') && !out.includes(u)) out.push(u); }
+  return out; };
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${indexable.map((p) => `  <url><loc>${D}${p.path}</loc><lastmod>${U}</lastmod>${pageImgs(p).map((i) => `<image:image><image:loc>${D}${i}</image:loc></image:image>`).join('')}</url>`).join('\n')}\n</urlset>\n`);
 const rr = (p) => p.rera ? `${p.rera} (${RERA[p.reraBody].short})` : 'no RERA number shown';
 write('llms.txt', `# ${SITE.name}
