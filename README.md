@@ -27,7 +27,7 @@ Every public page is server-rendered HTML with its own H1, facts, image and JSON
 - Logos: `public/assets/logos/{developer-slug}.webp`, with the pixel size in `LOGOS` in `developers.mjs`.
 
 ## Design
-Design system v6, based on the "Mercury" style from Refero Styles, adapted to a light canvas: flat surfaces with hairline borders, one sandstone accent for primary actions, pill buttons and inputs, 12px cards, Archivo (expanded) for headings and Inter for text, onyx for dark bands. Logo: an ivory Mughal arch on an onyx tile with a three-tower skyline in the doorway.
+Design system v7, based on the Superhuman "golden hour editorial" style from Refero Styles: warm parchment canvas, white cards, Midnight Wine (#421d24) as the single action colour, Deep Lagoon (#0c4243) for the featured band, brass details, Inter with 460-weight headlines, 16px radii, no shadows, full-bleed photography with glass cards. Logo: a line-drawn Mughal jharokha arch with a brass inner arch and three towers in the doorway; wine tile version for the favicon.
 
 ## Local commands
 - `npm run dev`: EmDash dev server.

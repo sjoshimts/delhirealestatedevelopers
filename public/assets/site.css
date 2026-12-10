@@ -391,3 +391,124 @@ code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.88em
 .phero .credit{top:14px;bottom:auto}
 .sbar select{padding-left:14px}
 @media(max-width:560px){.sbar label{min-width:130px}.sbar label.grow{flex-basis:100%}}
+
+/* ==========================================================================
+   v7: "Golden hour editorial", based on the Superhuman style in Refero Styles.
+   Warm parchment canvas, white cards, Midnight Wine as the single action colour,
+   Deep Lagoon for the featured band only, brass for small marks, one sans (Inter)
+   with headlines at weight 460 and tight tracking, 16px radii, no drop shadows,
+   full-bleed warm photography with floating glass cards.
+   ========================================================================== */
+:root{
+  --bg:#f2f0eb;--surface:#fff;--alt:#e9e5dc;--ink:#292827;--soft:#45423f;--muted:#666;--line:#e3e3e2;--line-2:#d3cfc6;
+  --sand:#421d24;--sand-d:#2d1217;--sand-t:#f1e7e4;--brass:#a8834e;--link:#5a2a33;
+  --dark:#421d24;--dark-2:#55262f;--lagoon:#0c4243;--on-dark:#e9dfe0;--on-dark-2:#c2aeb1;--line-dark:rgba(255,255,255,.16);
+  --display:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;--sans:var(--display);--serif:var(--display);
+  --r:16px;--r-lg:16px;--gap:96px;
+}
+body{font-size:16px;line-height:1.6;font-feature-settings:"ss01","cv11"}
+h1,h2,h3{font-family:var(--display);font-stretch:normal;font-weight:460;letter-spacing:-.027em;line-height:1.02}
+h1{font-size:clamp(40px,5.2vw,64px);letter-spacing:-.028em;line-height:.98}
+h2{font-size:clamp(30px,3.6vw,48px)}
+h3{font-weight:540;letter-spacing:-.012em;line-height:1.25}
+.wrap{max-width:1200px}
+.eyebrow{font-size:12.5px;font-weight:540;letter-spacing:.02em;text-transform:none;color:var(--soft)}
+.eyebrow::before{width:18px;height:1.5px;border-radius:0;background:var(--brass)}
+a{color:var(--link)}a:hover{color:var(--ink)}
+
+/* Utility strip as a wine announcement bar */
+.util{background:var(--dark);color:var(--on-dark)}
+.util .rera span{color:var(--on-dark-2)}
+
+/* Header: parchment with blur, wine primary button */
+.top{background:rgba(242,240,235,.86);border-bottom:1px solid var(--line)}
+.top .wrap{min-height:72px}
+.logo svg{width:46px;height:46px}
+.logo .wm b{font-family:var(--display);font-stretch:normal;font-weight:600;font-size:19px;letter-spacing:-.025em}
+.logo .wm span{font-size:9.5px;font-weight:500;letter-spacing:.22em;color:var(--muted);margin-top:6px}
+.logo .wm span::before{width:12px;background:var(--brass)}
+.nav a{font-weight:460;font-size:15px;color:var(--ink);border-radius:10px}
+.nav a:hover,.nav a[aria-current=page]{background:rgba(66,29,36,.06);color:var(--ink)}
+.cta{border-radius:12px;background:var(--sand);font-weight:500}
+.cta:hover{background:var(--sand-d)}
+
+/* Buttons: 12-16px radius, wine primary only */
+.btn{border-radius:14px;font-weight:500;min-height:50px}
+.btn.primary{background:var(--sand)}.btn.primary:hover{background:var(--sand-d)}
+.btn.line{border-color:var(--ink)}.btn.line:hover{background:var(--ink);color:#fff}
+.more{border-radius:12px;border-color:var(--line-2);font-weight:500}
+
+/* Hero: full-bleed golden-hour photo, floating glass card */
+.hero{margin:0;border-radius:0}
+.hero::after{background:linear-gradient(90deg,rgba(28,14,16,.78) 0%,rgba(28,14,16,.5) 45%,rgba(28,14,16,.05) 100%),linear-gradient(0deg,rgba(28,14,16,.45),transparent 40%)}
+.hero .wrap{padding-top:clamp(88px,11vw,160px);padding-bottom:clamp(64px,8vw,112px)}
+.hero h1{max-width:12ch;font-size:clamp(44px,6vw,76px);font-weight:460}
+.hero .lede{color:#f3ece6}
+.hero .eyebrow{color:#f3ece6}.hero .eyebrow::before{background:#d9b77e}
+.finder{background:rgba(255,255,255,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--ink);border:1px solid rgba(255,255,255,.5);border-radius:16px}
+.finder h2{color:var(--ink);font-size:24px}
+.finder p{color:var(--muted)}
+.finder .grp>span{color:var(--muted);letter-spacing:.06em}
+.finder .chips a{background:#fff;border-color:var(--line);color:var(--ink)}
+.finder .chips a:hover{border-color:var(--ink);background:#fff;color:var(--ink)}
+.finder .chips a.on{background:var(--sand);border-color:var(--sand);color:#fff}
+.hero .sbar{background:rgba(255,255,255,.92);border-radius:16px}
+.sbar{border-radius:16px}
+.sbar select,.sbar input{border-radius:12px;background:#fff}
+.sbar button{border-radius:12px;background:var(--sand)}.sbar button:hover{background:var(--sand-d)}
+.credit{color:rgba(255,255,255,.82)}
+
+/* Stats as an editorial row */
+.stats b{font-family:var(--display);font-stretch:normal;font-weight:460;letter-spacing:-.03em;font-size:clamp(40px,4.4vw,60px)}
+
+/* Cards: white on parchment, 16px, hairline, no shadow */
+.pcard,.dtile,.ctile,.box,.steps>div,.auths a,.seg div,.people li,.faq details,.tablewrap,.facts-box,.idbar,.empty-state,.hstrip{border-radius:16px}
+.pcard h3,.ctile h3,.post-card h3{font-family:var(--display);font-stretch:normal;font-weight:500;letter-spacing:-.018em}
+.pcard .pr{color:var(--sand)}
+.badge{border-radius:8px;font-weight:540}
+.badge.dark{background:var(--sand)}
+.dtile.feat{border-color:var(--sand)}
+.star{color:var(--brass)}
+.post-card .cat{color:var(--brass);letter-spacing:.04em;text-transform:none;font-size:12.5px;font-weight:600}
+.idbar b,.auths b,.price{font-family:var(--display);font-stretch:normal;font-weight:500}
+.steps>div::before{font-family:var(--display);font-stretch:normal;color:var(--sand);border-color:var(--line-2)}
+.timeline li::before{background:var(--sand)}
+.note{border-left-color:var(--brass)}
+.chips a,.cloud a{border-radius:10px}
+.chips a.on{background:var(--sand);border-color:var(--sand)}
+
+/* Featured band: Deep Lagoon, the one full-bleed dark feature band */
+.feature{background:var(--lagoon);color:#d6e3e3}
+.feature p{color:#d6e3e3}
+.feature .eyebrow{color:#b9d0d0}.feature .eyebrow::before{background:#d9b77e}
+.feature dt{color:#9fbcbc}
+.feature dl div{border-color:rgba(255,255,255,.16)}
+.feature .btn.primary{background:#fff;color:var(--lagoon)}.feature .btn.primary:hover{background:#f2f0eb;color:var(--lagoon)}
+.feature .btn.line{border-color:rgba(255,255,255,.5)}
+.mosaic a{border-radius:16px}
+.mosaic span{background:rgba(255,255,255,.88);color:var(--ink)}
+
+/* Page heads and project hero */
+.phead{padding-bottom:clamp(40px,5vw,72px)}
+.phead .meta span{border-radius:8px;background:#fff}
+.phero{margin:0;border-radius:0;min-height:min(76vh,700px)}
+.phero::after{background:linear-gradient(180deg,rgba(28,14,16,.4) 0%,rgba(28,14,16,.12) 35%,rgba(28,14,16,.82))}
+.phero .eyebrow{color:#f3ece6}.phero .eyebrow::before{background:#d9b77e}
+.hstrip{border-radius:16px}
+.box.dark{background:var(--sand);border-color:var(--sand)}
+
+/* Tables and FAQ */
+.tbl th{background:#faf9f6;letter-spacing:.04em;text-transform:none;font-size:12.5px;font-weight:600;color:var(--soft)}
+.faq summary{font-weight:540}
+.faq details[open] summary::after{background:var(--sand);border-color:var(--sand)}
+
+/* Footer: Midnight Wine */
+.foot{background:var(--dark);color:var(--on-dark)}
+.foot a{color:rgba(255,255,255,.78)}.foot a:hover{color:#fff}
+.foot h2{color:#fff;letter-spacing:.02em;text-transform:none;font-size:14px;font-weight:700}
+.foot .about p{color:var(--on-dark-2)}
+.foot .bar{color:var(--on-dark-2)}
+.foot .logo svg path[stroke="#421d24"]{stroke:#f2f0eb}
+.foot .logo svg path[fill="#421d24"]{fill:#f2f0eb}
+.foot .logo .wm span{color:var(--on-dark-2)}
+.byline svg{width:40px;height:40px}
