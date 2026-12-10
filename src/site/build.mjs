@@ -44,6 +44,9 @@ const devsOrdered = [featured, ...others];
 const devsAZ = [...DEVELOPERS].sort((a, b) => a.name.localeCompare(b.name));
 const allProjects = DEVELOPERS.flatMap((d) => d.projects.map((p) => ({ ...p, dev: d })));
 const allNews = DEVELOPERS.flatMap((d) => d.news.map((n) => ({ ...n, dev: d }))).sort((a, b) => b.date.localeCompare(a.date));
+// Date used to order "latest" lists: launch date, else RERA registration date, else the year in the RERA number.
+const pdate = (p) => p.launchDate || p.registered || (/\/(20\d\d)\//.exec(p.rera || '') || [])[1] || '';
+const latestIn = (city, n = 6) => allProjects.filter((p) => p.city === city).sort((a, b) => pdate(b).localeCompare(pdate(a))).slice(0, n);
 const launches = allProjects.filter((p) => p.launchDate).sort((a, b) => b.launchDate.localeCompare(a.launchDate));
 const devsInCity = (slug) => devsOrdered.filter((d) => d.cities.includes(slug));
 const hasData = (d) => d.projects.length > 0;
@@ -52,9 +55,21 @@ const updatedMeta = `Updated ${fmtDate(U)}`;
 const record = `<a href="${SITE.sister.record.url}">${SITE.sister.record.name}</a>`;
 const reraLink = (k) => `<a href="${RERA[k].url}">${esc(RERA[k].short)}</a>`;
 const host = (u) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '');
+// SEO titles and descriptions built from page facts. Titles aim for 60 characters, descriptions for 155.
+const fit = (opts, max = 60) => opts.find((t) => t && t.length <= max) || opts[opts.length - 1];
+const clip = (parts, max = 158) => parts.filter(Boolean).reduce((t, x) => { for (const o of [].concat(x)) { const n = t ? t + ' ' + o : o; if (n.length <= max) return n; } return t; }, '');
+const secShort = (p) => (/Sector[s]?\s?[\dA-Z]+(?:[-\/]\d+[A-Z]?)?/.exec(p.sector || '') || [''])[0];
+const projSeoTitle = (p, d, c) => p.seoTitle || fit([
+  `${p.name} ${secShort(p)} ${c.name} by ${d.name}`.replace(/\s+/g, ' '),
+  `${p.name} ${secShort(p)} ${c.name} | ${d.name}`.replace(/\s+/g, ' '),
+  `${p.name}, ${c.name} | ${d.name}`, `${p.name}, ${c.name}`]);
+const projSeoDesc = (p, d, c) => p.seoDescription || clip([`${p.name} by ${d.name} in ${p.sector ? (secShort(p) || p.sector) + ', ' : ''}${c.name}.`, p.config && `${p.config}.`, p.rera && `${RERA[p.reraBody].short} ${p.rera}.`, p.price && `${p.price.text}, as listed.`, p.launchDate && `Launched ${fmtDate(p.launchDate)}.`, p.rera ? ['Location, facts and how to check it on RERA.', 'Location, facts and RERA check.'] : ['Location and project facts.']]);
+const devSeoTitle = (d) => d.seoTitle || fit([
+  `${d.name} Projects in Delhi NCR: RERA List and Profile`, `${d.name} Projects in Delhi NCR | RERA and Profile`, `${d.name} Projects in Delhi NCR`, d.name]);
+const devSeoDesc = (d) => d.seoDescription || clip([`${d.name}${d.founded ? ', established ' + d.founded : ''}${d.hq ? ', based in ' + d.hq.split(',').slice(-2).join(',').trim() : ''}.`, d.projects.length && `${d.projects.length} Delhi NCR project${d.projects.length === 1 ? '' : 's'} on file in ${[...new Set(d.projects.map((p) => cityBy[p.city].name))].join(', ')}, with RERA details.`, !d.projects.length && 'Delhi NCR projects are being checked against RERA records.', 'Profile with ' + [d.officialSite && 'official website', d.profile?.leadership && 'leadership', 'sources'].filter(Boolean).join(', ').replace(/, ([^,]+)$/, ' and $1') + '.']);
 
 // Photos come from the developer's official website and are credited on every use.
-const COVER = { 'estate-105': 1, 'estate-128': 1, 'estate-360': 1, 'estate-361': 2, 'max-district': 1, 'max-house': 2, 'max-one': 1, 'max-square': 1, 'max-square-two': 1, 'max-towers': 2, 'the-bungalows': 2, 'the-terraces': 2 };
+const COVER = { 'estate-105': 1, 'estate-128': 1, 'estate-360': 1, 'estate-361': 2, 'max-district': 1, 'max-house': 2, 'max-one': 1, 'max-square': 1, 'max-square-two': 1, 'max-towers': 2, 'the-bungalows': 1, 'the-terraces': 2 };
 const hasPhoto = (slug) => PHOTOS.has(slug);
 const photo = (slug, n = COVER[slug] || 1, sm = false) => `/assets/photos/${slug}-${n}${sm ? '-sm' : ''}.webp`;
 const photoImg = (slug, alt, { n = COVER[slug] || 1, eager = false, cls = '' } = {}) =>
@@ -110,7 +125,7 @@ const newsList = (items, empty) => items.length
   : `<div class="empty-state"><p>${empty}</p></div>`;
 const sourcesList = (s) => s.length ? `<ol>${s.map((x) => `<li><a href="${esc(x.url)}" rel="noopener">${esc(x.label)}</a>, accessed ${fmtDate(x.accessed)}</li>`).join('')}</ol>`
   : `<p>Sources are listed here with access dates once the facts on this page are confirmed. Primary references: ${reraLink('delhi')}, ${reraLink('hreraGgm')}, ${reraLink('up')}.</p>`;
-const mosaic = (slugs) => `<div class="mosaic">${featured.projects.filter((p) => slugs.includes(p.slug)).map((p) => ({ ...p, dev: featured })).map((p) => `<a href="${projUrl(p)}">${img(photo(p.slug, COVER[p.slug], true), `${p.name}, ${cityBy[p.city].name}`, 800, 450)}<span>${esc(p.name)}, ${esc(cityBy[p.city].name)}</span></a>`).join('')}</div>`;
+const mosaic = (slugs) => `<div class="mosaic">${slugs.map((sl) => featured.projects.find((p) => p.slug === sl)).filter(Boolean).map((p) => ({ ...p, dev: featured })).map((p) => `<a href="${projUrl(p)}">${img(photo(p.slug, COVER[p.slug], true), `${p.name}, ${cityBy[p.city].name}`, 800, 450)}<span>${esc(p.name)}, ${esc(cityBy[p.city].name)}</span></a>`).join('')}</div>`;
 
 const FEATURE = `<section class="feature" aria-labelledby="feat-h"><div class="wrap">
   <div>
@@ -121,11 +136,12 @@ const FEATURE = `<section class="feature" aria-labelledby="feat-h"><div class="w
       <div><dt>Established</dt><dd>${esc(featured.founded)}</dd></div>
       <div><dt>Listed on</dt><dd>${esc(featured.listed.exchange)}</dd></div>
       <div><dt>NCR projects on file</dt><dd>${featured.projects.length}</dd></div>
+      ${launches.find((p) => p.dev === featured || p.dev.slug === featured.slug) ? `<div><dt>Latest launch</dt><dd><a href="${projUrl(launches.find((p) => p.dev.slug === featured.slug))}">${esc(launches.find((p) => p.dev.slug === featured.slug).name)}</a></dd></div>` : ''}
       <div><dt>Cities</dt><dd>${featured.cities.map((c) => cityBy[c].name).join(', ')}</dd></div>
     </dl>
     <div class="actions"><a class="btn primary" href="/developers/${featured.slug}/">View ${esc(featured.name)} profile</a><a class="btn line" href="/blog/max-estates-projects-delhi-ncr-rera/">Projects with RERA numbers</a></div>
   </div>
-  ${mosaic(['estate-105', 'estate-361', 'max-square-two'])}
+  ${mosaic(['the-bungalows', 'estate-105', 'estate-361'])}
 </div></section>`;
 
 // ---------- Home ----------
@@ -286,7 +302,7 @@ for (const d of DEVELOPERS) {
     <div><dt>NCR projects on file</dt><dd>${ps.length ? `${ps.length} (${res.length} residential, ${com.length} commercial)` : tbc()}</dd></div>
   </dl></section>
   ${companySections(d)}
-  ${ps.length ? `<section aria-labelledby="pg-h"><h2 id="pg-h">Featured ${esc(d.name)} projects</h2><div class="grid g2">${(d.featured ? ps.filter((p) => ['estate-105', 'estate-361', 'the-bungalows', 'estate-128'].includes(p.slug)) : ps.slice(0, 4)).map(pcard).join('')}</div></section>` : ''}
+  ${ps.length ? `<section aria-labelledby="pg-h"><h2 id="pg-h">Featured ${esc(d.name)} projects</h2><div class="grid g2">${(d.featured ? ['the-bungalows', 'estate-105', 'estate-361', 'estate-128'].map((sl) => ps.find((p) => p.slug === sl)).filter(Boolean) : ps.slice(0, 4)).map(pcard).join('')}</div></section>` : ''}
   <section aria-labelledby="res-h"><h2 id="res-h">Residential projects in Delhi NCR</h2>
   ${table(['Project', 'Location', 'Homes', 'RERA registration'], rows(res), 'Projects will be listed after each RERA registration is matched to the portal record.')}</section>
   ${com.length ? `<section aria-labelledby="com-h"><h2 id="com-h">Office and commercial projects</h2>${table(['Project', 'Location', 'Use', 'RERA registration'], rows(com))}</section>` : ''}
@@ -310,8 +326,8 @@ for (const d of DEVELOPERS) {
     ...(ps.length ? [[`Which ${esc(d.name)} projects are in Delhi NCR?`, `${ps.length} projects are on file: ${ps.map((p) => `<a href="${projUrl(p)}">${esc(p.name)}</a> (${esc(cityBy[p.city].name)})`).join(', ')}.`]] : []),
     ...(ps.some((p) => p.rera) ? [[`How do I check a ${esc(d.name)} project on RERA?`, `Each project page lists its registration number. Search that number on the ${[...new Set(ps.filter((p) => p.rera).map((p) => p.reraBody))].map((k) => reraLink(k)).join(' or ')} portal. See the <a href="/rera/">RERA guide</a>.`]] : []),
   ];
-  page(`/developers/${d.slug}/`, { faq: dfaq, faqTitle: `${esc(d.name)}: common questions`, title: `${d.name} Projects in Delhi NCR | RERA, Profile and News`, active: '/developers/', crumbs: cr, feature: d.featured ? '' : FEATURE, inHero: d.featured,
-    description: d.featured ? `${d.name} projects in Noida, Gurugram and New Delhi with RERA numbers, homes offered, company facts and news.` : `${d.name} in Delhi NCR: official website, company facts, RERA-registered projects and news.`,
+  page(`/developers/${d.slug}/`, { faq: dfaq, faqTitle: `${esc(d.name)}: common questions`, title: devSeoTitle(d), active: '/developers/', crumbs: cr, feature: d.featured ? '' : FEATURE, inHero: d.featured,
+    description: devSeoDesc(d),
     body, noindex: !hasData(d) && !d.officialSite, image: d.featured ? photo('max-towers', 2) : '/img/og-default.jpg',
     ld: [{ '@context': 'https://schema.org', '@type': 'Organization', name: d.name, ...(d.officialSite ? { url: d.officialSite, sameAs: [d.officialSite] } : {}), ...(d.logo ? { logo: D + d.logo.src } : {}), ...(d.profile?.legalName ? { legalName: d.profile.legalName } : {}), ...(d.profile?.tagline ? { slogan: d.profile.tagline } : {}),
       ...(d.profile?.about ? { description: d.profile.about[0] } : {}), ...(d.profile?.parent ? { parentOrganization: { '@type': 'Organization', name: d.profile.parent } } : {}),
@@ -335,7 +351,7 @@ for (const d of DEVELOPERS) {
       ...(p.extra || []).map(([k, v]) => [esc(k), esc(v)]),
     ];
     const pbody = `<section class="phero">${projImg(p, true)}<div class="wrap">${pcr.html}<div class="eyebrow" style="color:#e2c39b">${esc(p.type)} · ${esc(c.name)}</div><h1>${esc(p.name)} by ${esc(d.name)}, ${esc(c.name)}</h1>
-<p class="lede">${esc(p.name)} is a ${esc(p.type.toLowerCase())} project by ${esc(d.name)} in ${esc(p.sector ? p.sector + ', ' : '')}${esc(c.name)}.${p.rera ? ` It is registered with ${esc(RERA[p.reraBody].short)} under ${esc(p.rera)}.` : ''}</p></div><span class="credit">${hasPhoto(p.slug) ? credit(d) : c.photo ? `${esc(c.photo.caption || c.name)}. ${cityCredit(c)}` : ''}</span></section>
+<p class="lede">${esc(p.name)} is a ${esc(p.type.toLowerCase())} project by ${esc(d.name)} in ${esc(p.sector ? p.sector + ', ' : '')}${esc(c.name)}.${p.rera ? ` It is registered with ${esc(RERA[p.reraBody].short)} under ${esc(p.rera)}.` : ''}</p>${isRera(p.source) ? '' : `<div class="actions" style="margin-top:18px"><a class="btn light" href="${esc(p.source)}" rel="noopener">Official ${esc(p.name)} website</a>${p.rera ? `<a class="btn ghost" href="${esc(p.reraUrl || RERA[p.reraBody].url)}" rel="noopener">Check on ${esc(RERA[p.reraBody].short)}</a>` : ''}</div>`}</div><span class="credit">${hasPhoto(p.slug) ? credit(d) : c.photo ? `${esc(c.photo.caption || c.name)}. ${cityCredit(c)}` : ''}</span></section>
 <div class="wrap"><ul class="hstrip">
   <li><span>Project type</span><b>${esc(p.type)}</b></li>
   <li><span>Location</span><b>${esc(p.sector || c.name)}</b></li>
@@ -367,8 +383,8 @@ for (const d of DEVELOPERS) {
       ...(p.price ? [[`What is the starting price of ${esc(p.name)}?`, `${esc(p.price.text)}, as listed on the developer's project page on ${fmtDate(p.price.asOf)}. Confirm the current price with the developer.`]] : []),
       ...(p.launchDate ? [[`When was ${esc(p.name)} launched?`, `${fmtDate(p.launchDate)}, according to the developer.`]] : []),
     ];
-    page(projUrl(p), { faq: pfaq, faqTitle: `${esc(p.name)}: common questions`, title: `${p.name} by ${d.name}, ${c.name} | RERA and Project Facts`, active: '/projects/', crumbs: pcr, inHero: true,
-      description: `${p.name} by ${d.name} in ${p.sector ? p.sector + ', ' : ''}${c.name}: ${p.config ? p.config + '. ' : ''}${p.rera ? 'RERA ' + p.rera + '.' : ''}`.slice(0, 158), body: pbody,
+    page(projUrl(p), { faq: pfaq, faqTitle: `${esc(p.name)}: common questions`, title: projSeoTitle(p, d, c), active: '/projects/', crumbs: pcr, inHero: true,
+      description: projSeoDesc(p, d, c), body: pbody,
       image: hasPhoto(p.slug) ? photo(p.slug) : c.photo ? c.photo.src : '/img/og-default.jpg',
       ld: [{ '@context': 'https://schema.org', '@type': p.type === 'Residential' ? 'ApartmentComplex' : 'Place', name: p.name, url: D + projUrl(p),
         address: { '@type': 'PostalAddress', addressLocality: c.name, addressRegion: c.rera === 'up' ? 'Uttar Pradesh' : c.rera === 'delhi' ? 'Delhi' : 'Haryana', addressCountry: 'IN', ...(p.sector ? { streetAddress: p.sector } : {}) },
@@ -410,7 +426,9 @@ for (const c of CITIES) {
 <div class="band"><div class="wrap cols"><div class="prose">
   <section aria-labelledby="cf-h"><h2 id="cf-h">${esc(c.name)} at a glance</h2><dl class="facts-box"><div><dt>District</dt><dd>${esc(c.district)}</dd></div><div><dt>Development authority</dt><dd>${esc(c.authority)}</dd></div><div><dt>RERA authority</dt><dd>${reraLink(c.rera)}</dd></div><div><dt>On file here</dt><dd>${ps.length} projects, ${ds.length} developer${ds.length === 1 ? '' : 's'}</dd></div></dl></section>
   ${c.note ? `<div class="note"><p>${esc(c.note)}</p></div>` : ''}
-  ${ps.length ? `<section><h2>Projects in ${esc(c.name)}</h2><div class="grid g2">${ps.map(pcard).join('')}</div></section>` : ''}
+  ${ps.length ? `<section aria-labelledby="lp-h"><h2 id="lp-h">Latest projects in ${esc(c.name)}</h2><p class="muted">Newest first, by launch date or RERA registration date on file.</p><div class="grid g2">${latestIn(c.slug).map(pcard).join('')}</div>
+  ${table(['Project', 'Developer', 'Date on file', 'Basis'], latestIn(c.slug).map((p) => [`<a href="${projUrl(p)}">${esc(p.name)}</a>`, `<a href="/developers/${p.dev.slug}/">${esc(p.dev.name)}</a>`, pdate(p).length === 4 ? pdate(p) : pdate(p) ? fmtDate(pdate(p)) : tbc(), p.launchDate ? 'Launch' : p.registered ? 'RERA registration' : pdate(p) ? 'Year in RERA number' : tbc()]))}
+  ${ps.length > 6 ? `<p style="margin-top:12px">All ${ps.length} projects in ${esc(c.name)} are listed under RERA registrations below.</p>` : ''}</section>` : ''}
   <section><h2>Developers active in ${esc(c.name)}</h2>${table(['Developer', 'Projects here', 'Official website', ''], ds.map((d) => [`<strong>${esc(d.name)}</strong>`, String(d.projects.filter((p) => p.city === c.slug).length), d.officialSite ? `<a href="${esc(d.officialSite)}" rel="noopener">${esc(host(d.officialSite))}</a>` : tbc(), `<a href="/developers/${d.slug}/">Profile</a>`]), 'The developer list for this city is being checked against RERA records.')}</section>
   <section><h2>RERA registrations on file</h2>${table(['Project', 'Location', 'Developer', 'RERA registration'], ps.map((p) => [`<a href="${projUrl(p)}">${esc(p.name)}</a>`, val(p.sector), esc(p.dev.name), reraOf(p)]), 'Projects appear here once their RERA registration is confirmed.')}</section>
   <section><h2>Latest launches in ${esc(c.name)}</h2>${newsList(allNews.filter((n) => n.city === c.slug), 'No launch news for this city yet.')}<p style="margin-top:14px"><a href="/new-launches/${c.slug}/">New launch projects in ${esc(c.name)}</a></p></section>
@@ -434,7 +452,7 @@ const launchTable = (rows) => table(['Project', 'Developer', 'City', 'RERA regis
   'No launches listed yet. A project is added after the developer announces it officially and the RERA registration is confirmed.');
 {
   const cr = crumbs([['/new-launches/', 'New launches']]);
-  const body = pageHead({ figure: fig('estate-105', 2), eyebrow: 'New launches', h1: 'New Launch Projects in Delhi NCR', lede: 'Projects launched by developers in Delhi NCR, each with its RERA registration and the source of the launch date. Reviewed weekly.', meta: [updatedMeta] }) + `
+  const body = pageHead({ figure: fig(launches[0] && hasPhoto(launches[0].slug) && launches[0].dev.slug === featured.slug ? launches[0].slug : 'estate-105', 2), eyebrow: 'New launches', h1: 'New Launch Projects in Delhi NCR', lede: 'Projects launched by developers in Delhi NCR, each with its RERA registration and the source of the launch date. Reviewed weekly.', meta: [updatedMeta] }) + `
 <div class="band tight"><div class="wrap">
   ${launches.length ? `<div class="grid g3" style="margin-bottom:44px">${launches.map(pcard).join('')}</div>` : ''}
   <h2>Launch register</h2>${launchTable(launches)}
