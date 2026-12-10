@@ -136,7 +136,7 @@ const SBAR = (q = {}) => `<form class="sbar" action="/projects/" method="get" ro
   <button type="submit">Search</button></form>`;
 const FILTER_JS = `<script>(()=>{const f=document.querySelector('.sbar');if(!f)return;const P=new URLSearchParams(location.search);['city','type','q'].forEach(k=>{if(P.get(k))f.elements[k].value=P.get(k)});const cards=[...document.querySelectorAll('.pcard[data-city]')],out=document.getElementById('sres');
 const run=e=>{e&&e.preventDefault();const c=f.elements.city.value,t=f.elements.type.value,q=f.elements.q.value.trim().toLowerCase();let n=0;cards.forEach(x=>{const ok=(!c||x.dataset.city===c)&&(!t||x.dataset.type===t)&&(!q||x.dataset.q.includes(q));x.hidden=!ok;if(ok)n++});document.querySelectorAll('[data-sec]').forEach(s=>s.hidden=![...s.querySelectorAll('.pcard')].some(x=>!x.hidden));if(out)out.textContent=n+' of '+cards.length+' projects shown';if(e)history.replaceState(null,'','?'+new URLSearchParams(new FormData(f)))};f.addEventListener('submit',run);f.addEventListener('change',run);run()})();</script>`;
-const dtile = (d) => `<div class="dtile${d.featured ? ' feat' : ''}">${devImg(d)}<div class="tx"><h3><a href="/developers/${d.slug}/">${esc(d.name)}</a></h3><p>${d.featured ? '<span class="star">Featured</span> · ' : ''}${hasData(d) ? `${d.projects.length} NCR projects` : d.officialSite ? esc(host(d.officialSite)) : 'Profile in verification'}</p></div></div>`;
+const dtile = (d) => `<div class="dtile${d.featured ? ' feat' : ''}">${devImg(d)}<div class="tx"><h3><a href="/developers/${d.slug}/">${esc(d.name)}</a></h3><p>${d.featured ? '<span class="star">Featured</span> · ' : ''}${hasData(d) ? `${d.projects.length} NCR project${d.projects.length === 1 ? '' : 's'}` : d.officialSite ? esc(host(d.officialSite)) : 'Profile in verification'}</p></div></div>`;
 const ctile = (c) => { const pc = allProjects.filter((p) => p.city === c.slug).length;
   return `<div class="ctile">${cityThumb(c)}<div class="bd"><h3><a href="/cities/${c.slug}/">${esc(c.name)}</a></h3><p>${esc(RERA[c.rera].short)} · ${pc ? `${pc} projects on file` : 'Projects in verification'}</p></div></div>`; };
 const bimg = (p, eager = false) => { const m = p.image.match(/^(.*)-(\d)$/); return photoImg(m[1], p.imageAlt, { n: +m[2], eager }); };
@@ -177,7 +177,7 @@ const FEATURE = `<section class="feature" aria-labelledby="feat-h"><div class="w
     <div>
       <div class="eyebrow">Delhi · Gurugram · Noida · Ghaziabad · Faridabad</div>
       <h1 id="h1">Real Estate Developers in Delhi NCR</h1>
-      <p class="lede">Profiles of the developers building across the capital region, their RERA-registered projects and their latest launches. Every fact is taken from a RERA portal or an official source, and dated.</p>
+      <p class="lede">Profiles of the developers building across the capital region, their RERA-registered projects and their latest launches. Every fact is taken from a RERA portal or an official source.</p>
       <div class="actions"><a class="btn light" href="/developers/">Explore developers</a><a class="btn ghost" href="/projects/">View projects</a></div>
     </div>
     <div class="finder">
@@ -527,7 +527,7 @@ ${table(['City', 'Photograph', 'Author and licence'], CITIES.filter((c) => c.pho
   const when = (e) => e.start === e.end ? fmtDate(e.start) : `${fmtDate(e.start)} to ${fmtDate(e.end)}`;
   const evLd = (e) => ({ '@context': 'https://schema.org', '@type': 'Event', name: e.name, startDate: e.start, endDate: e.end, eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     location: { '@type': 'Place', name: e.venue, address: { '@type': 'PostalAddress', addressLocality: cityBy[e.city]?.name || 'New Delhi', addressCountry: 'IN' } }, organizer: { '@type': 'Organization', name: e.organiser }, url: e.source.url, description: e.about });
-  const evTable = (list) => list.length ? `<div class="tbl"><table><thead><tr><th scope="col">Dates</th><th scope="col">Event</th><th scope="col">Venue</th><th scope="col">Organiser</th><th scope="col">Source</th></tr></thead><tbody>${list.map((e) => `<tr><td><time datetime="${e.start}">${when(e)}</time></td><td><b>${esc(e.name)}</b><br><span class="muted">${esc(e.about)}</span></td><td>${esc(e.venue)}</td><td>${esc(e.organiser)}</td><td><a href="${esc(e.source.url)}" rel="noopener">${esc(e.source.label)}</a></td></tr>`).join('')}</tbody></table></div>`
+  const evTable = (list) => list.length ? `<div class="tablewrap"><table class="tbl stack"><thead><tr><th scope="col">Dates</th><th scope="col">Event</th><th scope="col">Venue</th><th scope="col">Organiser</th><th scope="col">Source</th></tr></thead><tbody>${list.map((e) => `<tr><td data-l="Dates"><time datetime="${e.start}">${when(e)}</time></td><td data-l="Event"><b>${esc(e.name)}</b><br><span class="muted">${esc(e.about)}</span></td><td data-l="Venue">${esc(e.venue)}</td><td data-l="Organiser">${esc(e.organiser)}</td><td data-l="Source"><a href="${esc(e.source.url)}" rel="noopener">${esc(e.source.label)}</a></td></tr>`).join('')}</tbody></table></div>`
     : '<div class="empty-state"><p>No upcoming events on file. Events are added once the organiser publishes dates.</p></div>';
   const kinds = ['Policy', 'Launch', 'Sales'];
   const tagged = (items) => newsList(items, 'News items appear here as they are verified.');
