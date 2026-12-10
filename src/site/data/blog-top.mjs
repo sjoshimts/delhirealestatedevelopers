@@ -58,7 +58,7 @@ export const TOP_POSTS = [
       FEATURED('below'),
       ['h2', 'The list'],
       ranked(['godrej', 'prestige', 'dlf', 'signature', 'abrel', 'sobha', 'oberoi', 'max', 'embassy', 'mahindra']),
-      ['p', 'Lodha Developers reported higher FY26 bookings (₹20,530 crore) but is not on this list: by 10 December 2026 we found announced plans for Gurugram housing, not a registered residential project in the region. Brigade Enterprises, Puravankara and Kalpataru also reported higher bookings than some developers above; we did not find a launched residential project of theirs in Delhi NCR.'],
+      ['p', 'Lodha Developers reported higher FY26 bookings (₹20,530 crore) but is not on this list: we found announced plans for Gurugram housing, not a registered residential project in the region. Brigade Enterprises, Puravankara and Kalpataru also reported higher bookings than some developers above; we did not find a launched residential project of theirs in Delhi NCR.'],
       ...METHOD('Delhi NCR (Delhi, Gurugram, Noida, Greater Noida, Ghaziabad or Faridabad)'),
       ['h2', 'Large unlisted developers in Delhi NCR'],
       ['p', 'Several of the region\'s most active developers are privately held and publish no audited sales figures, so they are not ranked here. Profiles on this site include ' + [['m3m', 'M3M'], ['emaar-india', 'Emaar India'], ['experion', 'Experion'], ['smartworld', 'Smartworld'], ['elan', 'Elan'], ['whiteland', 'Whiteland'], ['tata-housing', 'Tata Housing']].map(([s, n]) => L(`/developers/${s}/`, n)).join(', ') + '.'],

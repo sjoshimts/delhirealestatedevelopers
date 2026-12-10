@@ -99,7 +99,6 @@ ${feature}
         <a class="logo" href="/">${LOGO}</a>
         <p>A directory of real estate developers in Delhi NCR: who they are, what they have registered with RERA and what they are launching. Facts come from RERA portals and official sources.</p>
         <a class="foot-btn" href="/contact/">Contact the editorial team</a>
-        <p class="upd">Data checked ${fmtDate(SITE.updated)}</p>
       </div>
       <div><h2>Explore</h2><ul>
         <li><a href="/developers/">Developers A to Z</a></li>
@@ -147,7 +146,7 @@ export const pageHead = ({ h1, lede, meta = [], figure = '', eyebrow = '' }) => 
     ${eyebrow ? `<div class="eyebrow">${esc(eyebrow)}</div>` : ''}
     <h1>${esc(h1)}</h1>
     ${lede ? `<p class="lede">${lede}</p>` : ''}
-    ${meta.length ? `<div class="meta">${meta.map((m) => `<span>${m}</span>`).join('')}</div>` : ''}
+    ${(meta = meta.filter(Boolean)).length ? `<div class="meta">${meta.map((m) => `<span>${m}</span>`).join('')}</div>` : ''}
   </div>
   ${figure}
 </div></div>`;
