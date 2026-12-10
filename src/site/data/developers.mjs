@@ -119,7 +119,8 @@ export const DEVELOPERS = [
 
 // Logos supplied by the site owner (assets/logos/). Width and height are the file's pixel size.
 const LOGOS = { 'birla-estates': [421, 200], dlf: [520, 187], 'emaar-india': [512, 200], 'godrej-properties': [520, 107], lodha: [520, 82],
-  m3m: [406, 200], 'max-estates': [418, 200], 'signature-global': [520, 135], sobha: [172, 200], 'tata-realty': [298, 16] };
+  m3m: [406, 200], 'max-estates': [418, 200], 'signature-global': [520, 135], sobha: [172, 200], 'tata-realty': [298, 16],
+  'tata-housing': [495, 49], experion: [204, 91], smartworld: [351, 75] };
 for (const d of DEVELOPERS) if (LOGOS[d.slug]) d.logo = { src: `/assets/logos/${d.slug}.webp`, w: LOGOS[d.slug][0], h: LOGOS[d.slug][1] };
 
 
